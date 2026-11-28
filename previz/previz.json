@@ -6,12 +6,12 @@
       "part": 1,
       "scene": "63·64",
       "title": "마이바흐 배달 오토바이 추격씬",
-      "description": "청주 오송 v2_2 · 오송서점 앞 사이드미러 접촉 → KTX 고가 드론 → 봉산2길 골목 추격 → 8로 유턴 → 12로 공원 앞 사고 · 실측 도로·건물",
-      "updated": "2026.11.16",
-      "cover": "./pyramid/part1/scene63-64-maybach-chase/v11/thumbs/cheongju/64C-01.jpg",
+      "description": "청주 오송 v12 · 콘티 작가 그림콘티(#64 54컷) 반영 · SPOT1 오송서점 신호(2차로 두 번째 마이바흐 미러 접촉) → SPOT2 KTX 고가 밑 8로 지그재그 → 유턴 → SPOT3 12로 우회전 뒤 전도·조우 · 영상 옆 콘티 대조",
+      "updated": "2026.11.29",
+      "cover": "./pyramid/part1/scene63-64-maybach-chase/v12/thumbs/64-23.jpg",
       "latest": {
-        "version": "v11",
-        "url": "./pyramid/part1/scene63-64-maybach-chase/v11/player.html"
+        "version": "v12",
+        "url": "./pyramid/part1/scene63-64-maybach-chase/v12/player.html"
       }
     },
     {
