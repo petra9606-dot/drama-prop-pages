@@ -2,9 +2,11 @@
 // 멤버(DISOLVE_SITE_PASSWORD) / 손님(DISOLVE_GUEST_PASSWORD) 비밀번호 중 하나를 넣어야 사이트를 볼 수 있다.
 //  - "비밀번호 기억하기"를 끄면: 브라우저를 닫을 때까지만
 //  - 켜면: 멤버는 계속(1년), 손님은 하루
+// 프리비즈 전용(DISOLVE_PREVIZ_PASSWORD)으로 들어오면 /previz/ 만 볼 수 있다.
+//  - 다른 페이지 주소로 들어가면 /previz/ 로 돌려보내고, 그 밖의 파일은 403
 // /admin/ 은 자체 관리자 로그인이 있으므로 그대로 열어 둔다.
 import { getStore } from "@netlify/blobs";
-import { gateEnabled, gateOK, matchPassword, makeSiteCookie, clearSiteCookie } from "../lib/site-gate-edge.js";
+import { gateEnabled, gateKind, matchPassword, makeSiteCookie, clearSiteCookie, previzPathOK, PREVIZ_HOME } from "../lib/site-gate-edge.js";
 
 const OPEN = [/^\/admin(\/|$)/, /^\/sw\.js$/, /^\/robots\.txt$/, /^\/favicon\.ico$/];
 const MAX_FAILS = 10;               // 같은 IP에서
@@ -81,7 +83,8 @@ export default async (request, context) => {
     if (kind) {
       if (st && st.v.n) { try { await st.s.delete(st.key); } catch {} }
       const remember = form.get("remember") === "1";
-      return new Response(null, { status: 303, headers: { Location: next, "Set-Cookie": await makeSiteCookie(kind, remember), "Cache-Control": "no-store" } });
+      const to = kind === "p" && !previzPathOK(new URL(next, url).pathname) ? PREVIZ_HOME : next;
+      return new Response(null, { status: 303, headers: { Location: to, "Set-Cookie": await makeSiteCookie(kind, remember), "Cache-Control": "no-store" } });
     }
     if (st) { st.v.n += 1; try { await st.s.setJSON(st.key, st.v); } catch {} }
     await new Promise((r) => setTimeout(r, 600));
@@ -89,11 +92,31 @@ export default async (request, context) => {
   }
 
   if (OPEN.some((r) => r.test(url.pathname))) return;
-  if (await gateOK(request)) return;
+  const kind = await gateKind(request);
+  if (kind && kind !== "p") return; // 멤버·손님: 전부 통과
 
-  // 페이지 이동이면 입장 화면, 그 밖의 파일 요청은 그냥 401
   const accept = request.headers.get("accept") || "";
-  if (request.method === "GET" && accept.includes("text/html")) return page(url.pathname + url.search);
+  const isPage = request.method === "GET" && accept.includes("text/html");
+
+  if (kind === "p") {
+    if (!previzPathOK(url.pathname)) {
+      if (isPage) return new Response(null, { status: 303, headers: { Location: PREVIZ_HOME, "Cache-Control": "no-store" } });
+      return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
+    }
+    // 프리비즈 목록에서 다른 페이지(피라밋)로 가는 링크는 빼고 보여 준다
+    if (/^\/previz\/?(index\.html)?$/.test(url.pathname)) {
+      const res = await context.next();
+      if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
+      const html = (await res.text()).replace(/<a class="back" href="\/pyramid\/">[\s\S]*?<\/a>/, "");
+      const h = new Headers(res.headers); h.delete("content-length"); h.set("Cache-Control", "no-store");
+      return new Response(html, { status: res.status, headers: h });
+    }
+    return;
+  }
+
+  // 입장 전: 페이지 이동이면 입장 화면, 그 밖의 파일 요청은 그냥 401
+
+  if (isPage) return page(url.pathname + url.search);
   return new Response("Unauthorized", { status: 401, headers: { "Cache-Control": "no-store" } });
 };
 

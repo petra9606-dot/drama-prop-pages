@@ -84,3 +84,18 @@ Netlify → Project configuration → Environment variables
 - 같은 IP에서 15분 안에 10번 틀리면 잠시 잠깁니다.
 - 로그아웃(입장 해제): `https://내주소/__gate?logout=1`
 - 관리자 비밀번호는 `DISOLVE_ADMIN_PASSWORD` 값을 바꾸고 다시 배포하면 됩니다.
+
+## 프리비즈 전용 비밀번호
+다른 사람에게 프리비즈만 보여 줄 때 쓰는 세 번째 비밀번호입니다. 서버(Edge Function)에서 확인하므로 주소를 직접 입력해도 다른 페이지·파일은 열리지 않습니다.
+
+Netlify → Project configuration → Environment variables
+- `DISOLVE_PREVIZ_PASSWORD` = 프리비즈 전용 비밀번호
+
+저장 후 새 Deploy.
+
+- 이 비밀번호로 들어오면 `/previz/` 아래만 볼 수 있습니다.
+- 다른 페이지 주소로 들어가면 `/previz/` 로 돌아가고, 다른 파일(이미지·APK 등)은 403으로 막힙니다.
+- 프리비즈 목록의 "← 피라밋" 링크는 이 사람들에게는 보이지 않습니다.
+- "비밀번호 기억하기"를 켜면 7일 동안 기억합니다.
+- 비밀번호를 바꾸면 기존에 프리비즈 비밀번호로 들어온 사람은 모두 다시 입력해야 합니다.
+- 공유 주소 예: `https://disolveworks.netlify.app/previz/`
