@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>달림콜 라이더 v17 · 화면 미리보기</title>
+<title>달림콜 라이더 v18 · 64씬 웹 체험</title>
 <link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="rider-v13.css">
 <style>
@@ -197,15 +197,29 @@
 </style>
 <link rel="stylesheet" href="rider-v15.css?v=15">
 <link rel="stylesheet" href="rider-v16.css?v=16">
+<style>
+.r .tbig{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation}
+.r .tbig:focus-visible,.r .btn:focus-visible{outline:2px solid #087d6c;outline-offset:3px}
+.r .tlive.ready{color:#28564b;background:#e3efeb}
+.r .time-dialog{width:min(310px,calc(100% - 32px));padding:20px;border-radius:16px;background:#fff;color:#132a32}
+.r .time-dialog h3{margin:0 0 16px;font-size:19px}
+.r .time-fields{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:9px}
+.r .time-fields label{display:grid;gap:5px;font-size:12px;font-weight:700}
+.r .time-fields input{width:100%;min-width:0;height:48px;border:1px solid #bdd2cb;border-radius:9px;background:#f3f6f5;color:#132a32;text-align:center;font-family:inherit;font-size:22px;font-weight:800}
+.r .time-fields span{line-height:48px;font-weight:900}
+.r .time-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.r .time-dialog footer button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:#e3efeb;color:#132a32;font-weight:800;cursor:pointer}
+.r .time-dialog footer button[type=submit]{background:#087d6c;color:white}
+</style>
 <!-- DW-SITE --><meta name="robots" content="noindex,nofollow,noarchive"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script><!-- DW-GA --><script>(function(){try{if(localStorage.getItem('dw-noga'))return;}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-ZMQZ7X9F3J');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZMQZ7X9F3J';(document.head||document.documentElement).appendChild(s);})();</script>
 <!-- DW-STAT --><script src="/dw-stat.js" defer></script></head>
 <body class="rider-preview">
 <header class="pv-top">
   <a class="pv-back" href="../showcase/index.html">← 촬영용 앱 화면</a>
-  <div class="pv-title">달림콜 라이더 <span>v17 · 관악구 주소 반영 / 상단 경고 바</span></div>
+  <div class="pv-title">달림콜 라이더 <span>v18 · 64씬</span></div>
   <div class="pv-links">
     <a href="../showcase/index.html">화면 캡처 보기</a>
-    <a class="solid" href="../dallim-rider-v17-1022-names.apk" download>v17 APK 내려받기</a>
+    <a class="solid" href="../dallim-rider-v18-scene64.apk" download>v18 APK 내려받기</a>
   </div>
 </header>
 <main class="pv-main">
@@ -226,32 +240,46 @@
   </aside>
 </main>
 <script src="phone.js"></script>
-<script src="rider-v15-cues.js?v=15"></script>
+<script src="rider-v18-cues.js?v=18"></script>
 <script>
 const cfg = {
   store: '예담손만두', address: '관악구 태희로 200-12 제일빌라 302호',
-  standardStore: '온기분식 관악점', nextAddress: '관악구 달빛로 28',
+  standardStore: '민진분식 강남점', nextAddress: '관악구 달빛로 28',
   specialStore: '달빛치킨 관악점', specialAddress: '관악구 은하수길 17',
   callFee: 3000, bonus: 2000, standardFee: 2800, specialFee: 4000,
-  vehicle: '오토바이', film: '백서로', km: '1.2 km', mins: '약 3분', firstDelay: 6, specialGap: 5
+  vehicle: '오토바이', film: '백서로', km: '6.1 km', mins: '약 14분', firstDelay: 6, specialGap: 5, popupMode: 'standard'
 };
 const total = cfg.callFee + cfg.bonus;
-let st = { phase: 'accepted', seconds: 540, moving: false, waiting: false, blackStage: 0 };
+const takeStart = 420;
+const st = { phase: 'waiting', seconds: takeStart, moving: false, running: false, waiting: true, routeSeconds: 0, standardVisible: false, specialVisible: false };
 let ticker = null;
 let blackTimers = [], bonusDelay = null;
-let timerCycleIndex = -1, guideOrigin = 'settings', holdCancel = [];
+let guideOrigin = 'settings', panelOrigin = 'waiting', holdCancel = [], editingTime = false;
 const presets = RIDER_CUES.presets.map(item => item.seconds);
-function jumpTimer(seconds) { st.seconds = seconds; timerCycleIndex = presets.indexOf(seconds); setPhase('timer'); }
-function cycleTimer() { timerCycleIndex = (timerCycleIndex + 1) % presets.length; st.seconds = presets[timerCycleIndex]; setPhase('timer'); }
+function jumpTimer(seconds, running = true) { st.seconds = seconds; st.running = running; setPhase('timer'); }
+function prepareTake() { st.moving = false; st.routeSeconds = 0; jumpTimer(takeStart, false); }
+function lowerMinute() {
+  const next = (Math.ceil(st.seconds / 60) - 1) * 60;
+  if (next > 0) jumpTimer(next, st.running);
+}
+function startMove() { st.moving = true; st.running = true; setPhase('timer'); }
+function openTimeEditor() { editingTime = true; stopTicker(); paint(); app.querySelector('[name=minutes]')?.focus(); }
+function closeTimeEditor() { editingTime = false; setPhase('timer'); }
+function openPanel(phase) { panelOrigin = st.phase; setPhase(phase); }
+function popupSummary() {
+  const standard = `${PV.money(cfg.standardFee)}원 표준 콜`;
+  const special = `${PV.money(cfg.specialFee)}원 특별 콜`;
+  return `${cfg.firstDelay}초 후 ${cfg.popupMode === 'special' ? special : standard}${cfg.popupMode === 'both' ? ` · ${cfg.specialGap}초 뒤 ${special}` : ''}`;
+}
 function openGuide() { guideOrigin = st.phase; setPhase('cueGuide'); }
 function hold(node, delay, action) {
   let pending = null, startX = 0, startY = 0;
   const cancel = () => { clearTimeout(pending); pending = null; };
   node.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    cancel(); startX = e.clientX; startY = e.clientY;
+    cancel(); node.dataset.didHold = ''; startX = e.clientX; startY = e.clientY;
     node.setPointerCapture(e.pointerId);
-    pending = setTimeout(() => { pending = null; action(); }, delay);
+    pending = setTimeout(() => { pending = null; node.dataset.didHold = '1'; action(); }, delay);
   });
   node.addEventListener('pointermove', e => { if (Math.hypot(e.clientX-startX,e.clientY-startY) > 12) cancel(); });
   ['pointerup','pointercancel','lostpointercapture'].forEach(name => node.addEventListener(name, cancel));
@@ -262,8 +290,8 @@ function hiddenControls() {
 }
 
 /* ── 가상 지명 지도 (SVG · 외부 지도 없이 그린다) ───────────── */
-const ROUTE = 'M 34 176 L 104 176 L 104 64 L 358 64';
-function mapSvg() {
+const ROUTE = 'M 34 176 H 104 V 120 H 244 V 64 H 358';
+function mapSvg(idle) {
   return `<svg viewBox="0 0 390 212" preserveAspectRatio="xMidYMid slice">
     <rect width="390" height="212" fill="#eaf0ec"/>
     <g stroke="#d3ddd8" stroke-width="20"><path d="M0 64 H390 M0 120 H390 M0 176 H390 M34 0 V212 M104 0 V212 M168 0 V212 M244 0 V212 M316 0 V212"/></g>
@@ -279,7 +307,7 @@ function mapSvg() {
       <rect x="276" y="140" width="32" height="24" rx="3"/>
     </g>
     <g font-size="9" fill="#7d8c86" font-family="'Malgun Gothic',sans-serif">
-      <text x="120" y="42">청운빌딩</text><text x="190" y="152">서연고등학교</text><text x="260" y="44">나래타워</text>
+      <text x="120" y="42">청운빌딩</text><text x="190" y="152">연지고등학교</text><text x="260" y="44">나래타워</text>
       <text x="47" y="112">온기시장</text><text x="332" y="156">달빛공원</text><text x="6" y="30" fill="#6f9fae">은하수천</text>
       <text x="200" y="88" font-size="8">한길우체국</text>
     </g>
@@ -287,14 +315,12 @@ function mapSvg() {
       <text x="8" y="60">달빛로</text><text x="8" y="116">서연대로</text><text x="8" y="172">노을대로</text>
       <text x="108" y="14">은하수길</text><text x="248" y="14">한별로</text><text x="320" y="208">솔밭길</text>
     </g>
-    <path d="${ROUTE}" stroke="#fff" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="${ROUTE}" stroke="#13B89A" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    ${idle ? '' : `<path d="${ROUTE}" stroke="#fff" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${ROUTE}" data-route-path stroke="#13B89A" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="104" cy="176" r="11" fill="#132A32"/><text x="100" y="180" font-size="9" fill="#fff" font-weight="bold">P</text>
-    <circle cx="358" cy="64" r="11" fill="#D94B45"/><text x="354" y="68" font-size="9" fill="#fff" font-weight="bold">D</text>
-    <circle cx="${st.moving ? 34.2 : 34}" cy="176" r="17" fill="#1577ef33"/>
-    <circle cx="${st.moving ? 34.2 : 34}" cy="176" r="9" fill="#1577ef" stroke="#fff" stroke-width="3.5"/>
-  </svg>
-  <div class="mapchip">FILM LOCATION · ${cfg.film} · 가상 지명</div>`;
+    <circle cx="358" cy="64" r="11" fill="#D94B45"/><text x="354" y="68" font-size="9" fill="#fff" font-weight="bold">D</text>`}
+    <g data-route-marker transform="translate(34 176)"><circle r="17" fill="#1577ef33"/><circle r="9" fill="#1577ef" stroke="#fff" stroke-width="3.5"/></g>
+  </svg>`;
 }
 
 /* ── 부분 화면 ─────────────────────────────── */
@@ -303,14 +329,23 @@ const header = idle => `<div class="hd"><div class="brand">달림<b>콜</b></div
 
 const timerDock = () => {
   const tone = st.seconds <= 60 ? '#D94B45' : st.seconds <= 180 ? '#F29A2E' : '#13B89A';
-  const pct = Math.max(0, Math.min(100, st.seconds / 600 * 100));
+  const pct = Math.max(0, Math.min(100, st.seconds / takeStart * 100));
   return `<div class="dock"><div class="timer">
-    <div class="between"><div><div class="teyebrow">도착 보너스 남은 시간</div><div class="tbonus">+${PV.money(cfg.bonus)}원 적용 중</div></div><div class="timer-tools"><button class="time-hotspot" data-act="time-edit" aria-label="숨은 시간 순환 변경"></button><div class="tlive">LIVE</div></div></div>
-    <div class="tbig" style="color:${tone}">${PV.clock(st.seconds)}</div>
+    <div class="between"><div><div class="teyebrow">도착 보너스 남은 시간</div><div class="tbonus">+${PV.money(cfg.bonus)}원 적용 중</div></div><div class="tlive ${st.running ? '' : 'ready'}">${st.running ? 'LIVE' : '대기'}</div></div>
+    <button class="tbig" type="button" data-act="lower-time" style="color:${tone}" title="탭해서 분 변경, 길게 눌러 분·초 입력">${PV.clock(st.seconds)}</button>
     <div class="track"><i style="width:${pct}%;background:${tone}"></i></div>
     <div class="money-grid"><div class="money-cell"><div class="money-label">배달 수수료</div><div class="money-value">${PV.money(cfg.callFee)}<i>원</i></div></div><div class="money-div"></div><div class="money-cell"><div class="money-label">도착 보너스</div><div class="money-value bonus">${PV.money(cfg.bonus)}<i>원</i></div></div></div>
     <div class="money-total"><span>보너스 포함 예상 수입</span><b>${PV.money(total)}원</b></div></div></div>`;
 };
+
+function timeEditor() {
+  const [minutes, seconds] = PV.clock(st.seconds).split(':');
+  return `<div class="veil mid"><form class="time-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-time-title">
+    <h3 id="edit-time-title">남은 시간 설정</h3>
+    <div class="time-fields"><label>분<input name="minutes" type="number" inputmode="numeric" min="0" max="99" required value="${minutes}"></label><span>:</span><label>초<input name="seconds" type="number" inputmode="numeric" min="0" max="59" required value="${seconds}"></label></div>
+    <footer><button type="button" data-act="cancel-time">취소</button><button type="submit">적용</button></footer>
+  </form></div>`;
+}
 
 const waitCard = () => `<div class="wait">
   <div class="pulse"><i></i><b>●</b></div>
@@ -355,7 +390,7 @@ const slides = (special, acceptLabel) => `<div class="slides">
     <div class="sl-knob">←</div></div></div>`;
 
 const bottomBar = () => {
-  if (st.phase === 'waiting' || st.phase === 'fee' || (st.waiting && ['offer','special'].includes(st.phase))) return `<div class="bottom"><div><div class="cap">운행 중 · 콜이 오면 바로 알려드립니다</div><div class="st">${cfg.vehicle} · ${cfg.film}</div></div><button class="btn dark" data-go="accepted">운행 중</button></div>`;
+  if (st.phase === 'waiting' || st.phase === 'fee' || (st.waiting && ['offer','special'].includes(st.phase))) return `<div class="bottom"><div><div class="cap">운행 중 · 콜이 오면 바로 알려드립니다</div><div class="st">${cfg.vehicle} · ${cfg.film}</div></div><button class="btn dark" data-act="prepare-take" title="길게 눌러 보너스 화면 열기">운행 중</button></div>`;
   const first = st.phase === 'accepted';
   return `<div class="bottom"><div><div class="cap">${first ? '매장에서 상품을 확인한 뒤 눌러주세요' : '안전 운행 중 · 도착지까지 ' + cfg.mins}</div>
     <div class="st">${first ? '픽업 준비 완료' : '픽업 완료 · 전달지 이동'}</div></div>
@@ -366,11 +401,11 @@ const bottomBar = () => {
 function mainScreen() {
   const idle = st.phase === 'waiting' || st.phase === 'fee' || (st.waiting && ['offer', 'special'].includes(st.phase));
   const timed = st.phase === 'timer';
-  let html = header(idle) + `<div class="map${timed ? ' small' : ''}">${mapSvg()}</div>`;
+  let html = header(idle) + `<div class="map${timed ? ' small' : ''}">${mapSvg(idle)}</div>`;
   if (timed) html += timerDock();
   html += '<div class="body">';
   html += idle ? waitCard() : stageCard() + jobCard();
-  if (!timed) html += feeCard();
+  if (!idle && !timed) html += feeCard();
   if (!idle) html += reqCard();
   html += '</div>' + bottomBar();
 
@@ -404,17 +439,24 @@ function mainScreen() {
       ${slides(sp, sp ? '밀어서 특별콜 수락' : '밀어서 수락')}</div></div>`;
     if (sp) html += '<div class="special-banner">배달료 특! 4,000원</div>';
   }
-  return html + hiddenControls();
+  return html + hiddenControls() + (editingTime ? timeEditor() : '');
 }
 
 function lockScreen() {
   const card = sp => `<div class="black-card ${sp ? 'special' : ''}" data-go="${sp ? 'special' : 'offer'}"><div class="black-app"><div class="black-icon">달</div><span class="black-name">달림콜</span><span class="black-now">지금</span></div><div class="black-title">${sp ? '배달료 특!' : '새 배달 요청'}<span class="black-tag">${sp ? '우선 배차' : '주변 주문'}</span></div><div class="black-amount">${PV.money(sp ? cfg.specialFee : cfg.standardFee)}<i>원</i></div><div class="black-route"><span>픽업</span><b>${sp ? cfg.specialStore : cfg.standardStore}</b></div><div class="black-route"><span>전달</span><b>${sp ? cfg.specialAddress : cfg.nextAddress}</b></div><div class="black-footer">눌러서 배달 요청 확인<i>›</i></div></div>`;
-  return `<div class="blackstage"><div class="black-cards">${st.blackStage >= 2 ? card(true) : ''}${st.blackStage >= 1 ? card(false) : ''}</div><button class="black-exit" aria-label="검은 화면 촬영 종료"></button></div>`;
+  return `<div class="blackstage"><div class="black-cards">${st.specialVisible ? card(true) : ''}${st.standardVisible ? card(false) : ''}</div><button class="black-exit" aria-label="검은 화면 촬영 종료"></button></div>`;
 }
 
 function blackSettingsScreen() {
   const choices = (values, key) => `<div class="popup-options ${key === 'specialGap' ? 'gap' : ''}">${values.map(v => `<button data-delay="${key}" data-value="${v}" class="${cfg[key] === v ? 'on' : ''}">${v}초</button>`).join('')}</div>`;
-  return `<div class="set"><div class="top"><div class="back" data-go="settings">‹</div><h3>검은 화면 팝업 시간</h3></div><div class="help">촬영 시작 버튼을 누르면 화면이 검게 바뀌고 두 번의 팝업이 나타납니다. 화면은 켜둔 채 촬영하며 전원 버튼으로 잠그지 마세요.</div><div class="lab">첫 2,800원 알림</div><div class="help">버튼을 누른 뒤 몇 초 후에 받을지 선택</div>${choices([5,6,7], 'firstDelay')}<div class="lab">4,000원 특별 알림 간격</div><div class="help">첫 알림이 온 뒤 몇 초 후에 받을지 선택</div>${choices([2,3,5,7,10,15], 'specialGap')}<div class="popup-order">${cfg.firstDelay}초 후 · 새 배달 요청 2,800원<br><span style="color:#d87813">${cfg.firstDelay+cfg.specialGap}초 후 · 우선 배차 4,000원</span></div><button class="arrival-confirm" data-go="notify">이 시간으로 검은 화면 촬영 시작</button><button class="primary" data-go="settings" style="background:#e9efed;color:#132a32">시간 설정만 저장</button><div class="help">검은 화면 하단 빈 공간을 누르면 종료합니다. 팝업을 누르면 해당 배달콜 화면이 열립니다.</div></div>`;
+  const modes = [['standard', '표준 2,800원만'], ['special', '특별 4,000원만'], ['both', '둘 다']];
+  return `<div class="set"><div class="top"><div class="back" data-go="settings">‹</div><h3>검은 화면 팝업</h3></div>
+    <div class="lab">띄울 팝업</div><div class="popup-options">${modes.map(([mode,label]) => `<button data-popup-mode="${mode}" class="${cfg.popupMode === mode ? 'on' : ''}" aria-pressed="${cfg.popupMode === mode}">${label}</button>`).join('')}</div>
+    <div class="lab">팝업 시작 지연</div>${choices([5,6,7], 'firstDelay')}
+    ${cfg.popupMode === 'both' ? `<div class="lab">두 팝업 사이 간격</div>${choices([2,3,5,7,10,15], 'specialGap')}` : ''}
+    <div class="popup-order">${popupSummary()}</div><button class="arrival-confirm" data-go="notify">검은 화면 촬영 시작</button>
+    <button class="primary" data-go="settings" style="background:#e9efed;color:#132a32">설정만 저장</button>
+    <div class="help">검은 화면 하단 빈 공간을 길게 누르면 종료합니다. 팝업을 누르면 해당 배달콜 화면이 열립니다.</div></div>`;
 }
 
 function controlScreen() {
@@ -425,7 +467,7 @@ function controlScreen() {
       <div class="big">${PV.clock(st.seconds)}</div><span>${cfg.film} · 원격 꺼짐</span></div>
     <div class="csec">기본 흐름</div>
     <div class="cgrid">
-      <button class="cbtn" data-go="accepted">초기 상태</button><button class="cbtn" data-go="accepted">접수 완료</button>
+      <button class="cbtn" data-go="waiting">초기 상태</button><button class="cbtn" data-go="accepted">접수 화면</button>
       <button class="cbtn acc" data-go="bonus">보너스 +${PV.money(cfg.bonus)}원</button>
       <button class="cbtn acc" data-go="earnings">${PV.money(cfg.callFee)} + ${PV.money(cfg.bonus)}원</button>
       <button class="cbtn" data-go="waiting">콜 대기 화면</button>
@@ -444,7 +486,7 @@ function controlScreen() {
       <button class="cbtn acc" data-go="notify">30초 뒤 콜</button><button class="cbtn acc" data-go="notify">1분 뒤 콜</button>
       <button class="cbtn acc" data-go="notify">3분 뒤 콜</button><button class="cbtn acc" data-go="notify">5분 뒤 콜</button>
       <button class="cbtn warn">예약 모두 취소</button></div>
-    <div class="csec">검은 화면 팝업 촬영</div><div class="cgrid"><button class="cbtn acc" data-go="notify">검은 화면 시작<br>${cfg.firstDelay}초 뒤 2,800원 → +${cfg.specialGap}초 4,000원</button><button class="cbtn" data-go="blackSettings">팝업 시간 설정</button></div>
+    <div class="csec">검은 화면 팝업 촬영</div><div class="cgrid"><button class="cbtn acc" data-go="notify">검은 화면 시작<br>${popupSummary()}</button><button class="cbtn" data-go="blackSettings">팝업 종류·시간 설정</button></div>
     <div class="chint">시작하면 검은 화면에서 팝업이 자동으로 등장합니다. 전원 버튼은 누르지 마세요.</div>
     <div class="chint">예약 알림은 앱을 닫거나 화면을 꺼도 잠금화면에 뜹니다. 알림을 누르면 바로 콜 화면이 열립니다. 시간이 밀리면 휴대폰 설정에서 달림콜을 배터리 최적화 제외로 두세요.</div>
     <button class="guide-link" data-act="guide">숨은 버튼 사용법 · 위치와 조작 안내</button><div class="chint">앱 로고를 0.8초 길게 누르면 언제든 이 화면이 열립니다. 웹 미리보기의 예약 알림은 탭이 열려 있을 때만 재현됩니다.</div></div>`;
@@ -457,13 +499,13 @@ function settingsScreen() {
   return `<div class="set">
     <div class="top"><div class="back">‹</div><h3>촬영 설정</h3></div>
     <div class="help">설정은 이 휴대폰에만 저장됩니다. 앱 로고를 길게 누르면 촬영 컨트롤이 열립니다.</div>
-    <div class="lab">현재 위치 방식</div>
-    <div class="choices"><div class="choice on">촬영용 좌표</div><div class="choice">실제 GPS</div></div>
-    <div class="link"><div><b>FILM LOCATION</b><span>${cfg.film} · 37.49800, 127.02700</span></div><i>›</i></div>
+    <div class="lab">지도 이동 속도</div>
+    <div class="choices"><div class="choice on">GPS 속도만 반영</div><div class="choice">일정 속도</div></div>
+    <div class="link"><div><b>촬영 지도 위치</b><span>${cfg.film} · 37.49800, 127.02700</span></div><i>›</i></div>
     <div class="lab">가상 이동 수단</div>
     <div class="choices"><div class="choice">도보</div><div class="choice">자전거</div><div class="choice on">오토바이</div><div class="choice">자동차</div></div>
     <button class="guide-link" data-act="guide">숨은 버튼 사용법 · 별도 화면에서 보기</button>
-    <div class="link tap" data-go="blackSettings"><div><b>검은 화면 팝업 촬영</b><span>${cfg.firstDelay}초 후 2,800원 → ${cfg.specialGap}초 간격 → 4,000원</span></div><i>›</i></div>
+    <div class="link tap" data-go="blackSettings"><div><b>검은 화면 팝업 촬영</b><span>${popupSummary()}</span></div><i>›</i></div>
     ${field('앱 이름', '달림콜')}
     ${field('픽업 상호', cfg.store)}
     ${field('전달지', cfg.address)}
@@ -475,12 +517,12 @@ function settingsScreen() {
     ${field('특별 콜 수수료 (원)', '4000', 1, 1)}
     ${field('단순 경로 우회 크기 (m)', '700', 1)}
     ${field('타이머 배속', '1', 1)}
-    <div class="help">가상 이동은 12분 동안 경로의 약 1.5%만 움직입니다. 지도 카메라는 고정되어 있습니다.</div></div>`;
+    <div class="help">웹에서는 지도 이동을 일정 속도로 재현합니다. 촬영폰에서는 Android 앱이 GPS 속도만 반영합니다.</div></div>`;
 }
 
 function cueGuideScreen() {
   const marker = (number,style) => `<span class="cue-marker" style="${style}">${number}</span>`;
-  return `<div class="set cue-guide"><div class="top"><button class="back" data-act="guide-back" aria-label="안내 닫기">‹</button><h3>숨은 버튼 사용법</h3></div><div class="help">안내를 읽는 동안 타이머는 멈춥니다. 뒤로 돌아가면 원래 화면에서 이어집니다.</div><div class="cue-diagram"><div class="diagram-header">달림콜</div><div class="diagram-map">지도 영역</div><div class="diagram-timer">도착 보너스 남은 시간<br><b>05:00</b><span>LIVE</span></div>${marker('1','left:8%;top:5%')}${marker('2','left:2%;top:17%')}${marker('3','left:2%;top:38%')}${marker('4','right:9%;top:43%')}${marker('5','left:2%;top:51%')}${marker('6','left:2%;bottom:15%')}${marker('7','right:2%;bottom:15%')}${marker('8','left:45%;bottom:2%')}</div><div class="cue-sequence">5분 → 4분 → 3분 → 2분 → 1분 → 30초 → 10초 → 5분</div>${RIDER_CUES.guide.map(item=>`<section class="cue-item"><div class="cue-num">${item.number}</div><div><h4>${PV.esc(item.title)}</h4><div class="cue-gesture">${PV.esc(item.gesture)}</div><b>${PV.esc(item.action)}</b><p>${PV.esc(item.detail)}</p></div></section>`).join('')}<div class="help">⑨는 검은 화면 촬영에서만 작동합니다. APK에서는 촬영 설정의 이 휴대폰에서 숨은 버튼 사용 옵션을 켜야 가장자리 조작을 사용할 수 있습니다.</div></div>`;
+  return `<div class="set cue-guide"><div class="top"><button class="back" data-act="guide-back" aria-label="안내 닫기">‹</button><h3>촬영 조작 안내</h3></div><div class="help">안내를 읽는 동안 타이머는 멈춥니다.</div><div class="cue-diagram"><div class="diagram-header">달림콜</div><div class="diagram-map">지도 영역</div><div class="diagram-timer">도착 보너스 남은 시간<br><b>07:00</b><span>대기</span></div>${marker('1','left:8%;top:5%')}${marker('2','left:2%;top:17%')}${marker('4','left:16%;top:50%')}${marker('3 · 5','right:10%;bottom:4%')}${marker('6','left:2%;bottom:15%')}${marker('7','right:2%;bottom:15%')}${marker('8','left:45%;bottom:2%')}</div><div class="cue-sequence">07:00 → 06:00 → 05:00 → 04:00 → 03:00 → 02:00</div>${RIDER_CUES.guide.map(item=>`<section class="cue-item"><div class="cue-num">${item.number}</div><div><h4>${PV.esc(item.title)}</h4><div class="cue-gesture">${PV.esc(item.gesture)}</div><b>${PV.esc(item.action)}</b><p>${PV.esc(item.detail)}</p></div></section>`).join('')}</div>`;
 }
 
 /* ── 렌더 & 조작 ────────────────────────────── */
@@ -488,6 +530,14 @@ const app = document.getElementById('app');
 const sbar = document.getElementById('sbar');
 
 function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+function positionMarker() {
+  const line = app.querySelector('[data-route-path]');
+  const marker = app.querySelector('[data-route-marker]');
+  if (!line || !marker) return;
+  const point = line.getPointAtLength(line.getTotalLength() * Math.min(1, st.routeSeconds / 840));
+  marker.setAttribute('transform', `translate(${point.x} ${point.y})`);
+}
 
 function paint() {
   holdCancel.forEach(cancel=>cancel()); holdCancel = [];
@@ -500,19 +550,46 @@ function paint() {
   else html = mainScreen();
   sbar.className = bar;
   app.innerHTML = html;
+  positionMarker();
   wire();
 }
 
 function wire() {
   app.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => setPhase(b.dataset.go)));
   app.querySelectorAll('[data-timer]').forEach(b => b.addEventListener('click', () => jumpTimer(Number(b.dataset.timer))));
-  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', e => {
+    if (b.dataset.didHold === '1') return;
     if (b.dataset.act === 'bonus') { b.disabled = true; b.textContent = '확인 중…'; bonusDelay = setTimeout(() => { bonusDelay = null; st.seconds = 600; setPhase('bonus'); }, 850); return; }
-    if (b.dataset.act === 'move') { st.moving = true; paint(); }
-    if (b.dataset.act === 'time-edit') cycleTimer();
+    if (b.dataset.act === 'prepare-take' && e.detail === 0) prepareTake();
+    if (b.dataset.act === 'move') startMove();
+    if (b.dataset.act === 'lower-time') lowerMinute();
+    if (b.dataset.act === 'cancel-time') closeTimeEditor();
     if (b.dataset.act === 'guide') openGuide();
     if (b.dataset.act === 'guide-back') setPhase(guideOrigin);
   }));
+  const waitingButton = app.querySelector('[data-act=prepare-take]');
+  if (waitingButton) hold(waitingButton, 600, prepareTake);
+  const displayedTime = app.querySelector('[data-act=lower-time]');
+  if (displayedTime) {
+    hold(displayedTime, 600, openTimeEditor);
+    displayedTime.addEventListener('contextmenu', e => { e.preventDefault(); openTimeEditor(); });
+  }
+  const moveButton = app.querySelector('.bottom [data-act=move]');
+  if (moveButton && st.phase === 'timer') hold(moveButton, 600, () => setPhase('bonusFailed'));
+  const timeForm = app.querySelector('.time-dialog');
+  if (timeForm) {
+    timeForm.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeTimeEditor(); });
+    timeForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const minutes = timeForm.elements.minutes, seconds = timeForm.elements.seconds;
+      const value = Number(minutes.value) * 60 + Number(seconds.value);
+      if (!value) { seconds.setCustomValidity('00:01 이상 입력하세요.'); seconds.reportValidity(); return; }
+      st.seconds = value;
+      closeTimeEditor();
+    });
+    timeForm.addEventListener('input', () => timeForm.elements.seconds.setCustomValidity(''));
+  }
+  app.querySelectorAll('[data-popup-mode]').forEach(b => b.addEventListener('click', () => { cfg.popupMode = b.dataset.popupMode; paint(); }));
   app.querySelectorAll('[data-delay]').forEach(b => b.addEventListener('click', () => { cfg[b.dataset.delay] = Number(b.dataset.value); paint(); }));
   const accept = app.querySelector('[data-slide="accept"]');
   const reject = app.querySelector('[data-slide="reject"]');
@@ -525,17 +602,17 @@ function wire() {
     setPhase(st.phase === 'fee' || st.waiting ? 'waiting' : 'timer');
   } });
   const logo = app.querySelector('.brand');
-  if (logo) hold(logo,800,()=>setPhase('control'));
-  const cues = { bonus:()=>{st.seconds=600;setPhase('bonus')}, timeMenu:cycleTimer, tenSeconds:()=>jumpTimer(10), standard:()=>setPhase('offer'), special:()=>setPhase('special'), waiting:()=>{st.moving=false;setPhase('waiting')} };
+  if (logo) hold(logo,800,()=>openPanel('control'));
+  const cues = { bonus:()=>{st.seconds=600;setPhase('bonus')}, standard:()=>setPhase('offer'), special:()=>setPhase('special'), waiting:()=>setPhase('waiting') };
   app.querySelectorAll('[data-cue]').forEach(b=>hold(b,650,cues[b.dataset.cue]));
   const blackExit = app.querySelector('.black-exit');
   if (blackExit) hold(blackExit,800,()=>setPhase('blackSettings'));
   const dots = app.querySelector('.dots');
-  if (dots) dots.addEventListener('click', () => setPhase('settings'));
+  if (dots) dots.addEventListener('click', () => openPanel('settings'));
   const close = app.querySelector('.ctl .close');
-  if (close) close.addEventListener('click', () => setPhase('timer'));
+  if (close) close.addEventListener('click', () => setPhase(panelOrigin));
   const back = app.querySelector('.set .back');
-  if (back && !back.dataset.go && !back.dataset.act) back.addEventListener('click', () => setPhase('timer'));
+  if (back && !back.dataset.go && !back.dataset.act) back.addEventListener('click', () => setPhase(panelOrigin));
   const noti = app.querySelector('.noti');
   if (noti) noti.addEventListener('click', () => setPhase('call'));
 }
@@ -544,17 +621,28 @@ function setPhase(next) {
   stopTicker();
   blackTimers.forEach(clearTimeout); blackTimers = [];
   if (bonusDelay) { clearTimeout(bonusDelay); bonusDelay = null; }
-  if (['waiting','accepted','bonus','notify'].includes(next)) timerCycleIndex = -1;
+  if (next === 'waiting') {
+    st.seconds = takeStart;
+    st.moving = false;
+    st.running = false;
+    st.routeSeconds = 0;
+  }
+  if (next === 'bonus') st.running = true;
+  if (next === 'bonusFailed' || next === 'notify') { st.running = false; st.moving = false; }
+  if (next === 'bonusFailed') st.seconds = 0;
   if (['waiting', 'call', 'notify'].includes(next)) st.waiting = true;
   if (['accepted', 'timer', 'delivery', 'bonus'].includes(next)) st.waiting = false;
   if (next === 'call') { st.phase = 'fee'; }
   else if (next === 'waiting') { st.phase = 'waiting'; }
   else st.phase = next;
   if (st.phase === 'notify') {
-    st.blackStage = document.body.classList.contains('shot') ? 2 : 0;
-    if (!document.body.classList.contains('shot')) blackTimers = [setTimeout(() => { st.blackStage = 1; paint(); }, cfg.firstDelay*1000), setTimeout(() => { st.blackStage = 2; paint(); }, (cfg.firstDelay+cfg.specialGap)*1000)];
+    const shot = document.body.classList.contains('shot');
+    st.standardVisible = shot && cfg.popupMode !== 'special';
+    st.specialVisible = shot && cfg.popupMode !== 'standard';
+    if (!shot && cfg.popupMode !== 'special') blackTimers.push(setTimeout(() => { st.standardVisible = true; paint(); }, cfg.firstDelay * 1000));
+    if (!shot && cfg.popupMode !== 'standard') blackTimers.push(setTimeout(() => { st.specialVisible = true; paint(); }, (cfg.firstDelay + (cfg.popupMode === 'both' ? cfg.specialGap : 0)) * 1000));
   }
-  if (st.phase === 'timer' && !document.body.classList.contains('shot')) {
+  if (st.phase === 'timer' && st.running && !document.body.classList.contains('shot')) {
     ticker = setInterval(() => {
       st.seconds = Math.max(0, st.seconds - 1);
       if (st.phase !== 'timer') return stopTicker();
@@ -562,7 +650,8 @@ function setPhase(next) {
       const tone = st.seconds <= 60 ? '#D94B45' : st.seconds <= 180 ? '#F29A2E' : '#13B89A';
       const clock = app.querySelector('.tbig'), track = app.querySelector('.track i');
       if (clock) { clock.textContent = PV.clock(st.seconds); clock.style.color = tone; }
-      if (track) { track.style.width = Math.min(100,st.seconds/600*100)+'%'; track.style.background = tone; }
+      if (track) { track.style.width = Math.min(100,st.seconds/takeStart*100)+'%'; track.style.background = tone; }
+      if (st.moving) { st.routeSeconds++; positionMarker(); }
     }, 1000);
   }
   paint();
@@ -570,29 +659,31 @@ function setPhase(next) {
 
 PV.boot({
   scenes: [
-    { id: 'waiting', label: '콜 대기 중', cap: '운행을 시작하면 콜이 올 때까지 대기 화면이 유지됩니다. 오늘 배달·수입·수락률이 함께 보입니다.' },
+    { id: 'waiting', label: '콜 대기 중', cap: '운행 중 버튼을 0.6초 길게 누르면 07:00에 멈춘 보너스 화면이 열립니다.' },
     { id: 'call', label: '콜 수신 · 수락/거절', cap: '콜이 들어오면 수수료와 경로가 시트로 올라옵니다. 초록 슬라이더를 오른쪽으로 끝까지 밀면 수락, 아래 슬라이더를 왼쪽으로 밀면 거절입니다.' },
     { id: 'accepted', label: '배달 접수 확인', cap: '수락 직후 화면. 픽업·전달지와 이동거리·예상시간·배달수단이 한눈에 정리됩니다.' },
     { id: 'bonus', label: '도착 보너스 팝업', cap: '접수 완료를 누르면 10분 이내 도착 보너스가 안내되고, 확인을 누르면 타이머가 시작됩니다.' },
-    { id: 'timer', label: '타이머 진행 중', cap: 'LIVE 바로 위 빈칸을 누르면 5분 → 4분 → 3분 → 2분 → 1분 → 30초 → 10초로 즉시 바뀝니다. 선택창은 뜨지 않습니다.' },
-    { id: 'timerEnd', label: '종료 직전 00:10', cap: '숨겨진 버튼으로 종료 직전까지 한 번에 점프할 수 있습니다. 촬영에서 긴박한 컷을 바로 찍을 때 씁니다.' },
+    { id: 'timer', label: '보너스 타이머', cap: '숫자를 탭하면 분 단위로 내리고, 길게 누르면 분·초를 설정합니다. 이동 시작을 짧게 눌러 카운트다운을 시작하고, 길게 눌러 보너스 실패 화면을 엽니다.' },
+    { id: 'timerEnd', label: '종료 직전 00:10', cap: '타이머를 10초에 맞춘 화면입니다. 이동 시작을 누르면 카운트다운이 시작됩니다.' },
     { id: 'earnings', label: '예상 수입 정산', cap: '수수료와 보너스가 합쳐진 예상 수입 시트입니다.' },
     { id: 'offer', label: '표준 콜 알림', cap: '배달 중에 다음 콜이 들어오는 장면입니다.' },
     { id: 'special', label: '특별 콜 알림', cap: '고수익 특별 콜은 앰버 색으로 구분되고 슬라이더도 함께 바뀝니다.' },
-    { id: 'notify', label: '검은 화면 · 두 팝업', cap: '검은 화면에서 2,800원 → 4,000원 팝업이 나타납니다. 등장 시간은 설정 메뉴에서 선택합니다. 실제 촬영에서는 전원 버튼을 누르지 않습니다.' },
+    { id: 'notify', label: '검은 화면 팝업', cap: '설정에서 표준 콜, 특별 콜, 둘 다를 선택할 수 있습니다. 기본은 민진분식 강남점 2,800원 표준 콜입니다.' },
     { id: 'control', label: '촬영 CONTROL 패널', cap: '앱 로고를 0.8초 길게 누르면 열립니다. 장면·타이머·콜 알림·콜 예약을 여기서 한 번에 조작합니다.' },
     { id: 'settings', label: '설정 · 숨은 버튼 안내', cap: '숨은 버튼 위치와 기능을 확인하고 검은 화면 촬영 메뉴를 열 수 있습니다.' },
     { id: 'bonusFailed', label: '보너스 실패 · 상단 경고 바', cap: '4번째 후보 적용: 상단 시간 초과 바에 빛이 지나갑니다. 하단에 보너스 미적용·유지되는 수수료와 반짝이는 배달 이어하기 버튼을 표시합니다.' },
     { id: 'delivery', label: '배달 이어하기', cap: '보너스 종료 후에도 기존 배달을 계속 수행합니다.' },
-    { id: 'blackSettings', label: '검은 화면 팝업 시간', cap: '첫 팝업은 5·6·7초 중 선택하고 두 번째 팝업 간격은 2·3·5·7·10·15초 중 선택합니다.' },
-    { id: 'cueGuide', label: '숨은 버튼 사용법', cap: '별도 화면에서 9개 숨은 조작의 위치와 누르는 방법을 확인합니다.' }
+    { id: 'blackSettings', label: '팝업 종류·시간', cap: '콜 팝업을 각각 띄우거나 순서대로 띄울 수 있습니다.' },
+    { id: 'cueGuide', label: '촬영 조작 안내', cap: '운행 버튼, 시간 숫자, 이동 버튼의 조작을 확인합니다.' }
   ],
   render: scene => {
     stopTicker();
     st.moving = false;
-    timerCycleIndex = -1;
-    if (scene.id === 'timerEnd') { st.seconds = 10; setPhase('timer'); }
-    else if (scene.id === 'timer') { st.seconds = 540; setPhase('timer'); }
+    st.running = false;
+    st.routeSeconds = 0;
+    editingTime = false;
+    if (scene.id === 'timerEnd') jumpTimer(10, false);
+    else if (scene.id === 'timer') prepareTake();
     else if (scene.id === 'earnings') { st.seconds = 480; setPhase('earnings'); }
     else if (scene.id === 'offer' || scene.id === 'special') { st.seconds = 420; setPhase(scene.id); }
     else if (scene.id === 'bonus') { st.seconds = 600; setPhase('bonus'); }
