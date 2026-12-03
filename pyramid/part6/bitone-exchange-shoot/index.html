@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="비트원">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>비트원</title>
+<style>
+:root{
+  --brand:#5b3df5; --brand2:#7c62ff; --ink:#14112b; --bg:#f3f3f7; --card:#fff; --line:#e6e6ee;
+  --txt:#1d1d2b; --sub:#80809a; --up:#e0262f; --down:#1f5fe0; --upbg:#fdecee; --downbg:#e9f0fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--txt)}
+.view{display:none;height:100%}
+.view.on{display:flex}
+
+/* ---------- logo ---------- */
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.3px}
+.logo .mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7c62ff,#4a2ee0);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;position:relative;box-shadow:0 2px 6px rgba(91,61,245,.35)}
+.logo .mark::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#2fe0b4;border:2px solid var(--ink)}
+.logo .word{font-size:18px}
+.logo .word small{font-size:11px;font-weight:600;opacity:.6;margin-left:6px;letter-spacing:1px}
+
+/* ---------- PC ---------- */
+#v-pc{flex-direction:column}
+.pc-top{height:56px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 24px;gap:40px;flex-shrink:0}
+.pc-top nav{display:flex;gap:28px;font-size:14px;font-weight:600}
+.pc-top nav a{opacity:.6}.pc-top nav a.on{opacity:1;position:relative}
+.pc-top nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:3px;background:var(--brand2)}
+.pc-top .right{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:12px;opacity:.85}
+.pc-top .clock{font-size:13px;opacity:.9}
+.pc-main{flex:1;display:grid;grid-template-columns:1fr 400px;gap:10px;padding:10px;min-height:0;max-width:1680px;width:100%;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:0}
+.pc-left{display:grid;grid-template-rows:auto 1fr 330px;gap:10px;min-height:0}
+.sum{display:flex;align-items:center;gap:28px;padding:14px 18px}
+.sum .name{display:flex;align-items:center;gap:10px}
+.sum .name b{font-size:19px}
+.sum .name span{color:var(--sub);font-size:12px}
+.cicon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px;flex-shrink:0}
+.sum .px{font-size:28px;font-weight:800}
+.sum .chg{font-size:13px;font-weight:600;margin-top:2px}
+.sum .stats{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;font-size:12px;margin-left:auto}
+.sum .stats dt{color:var(--sub)} .sum .stats dd{text-align:right;font-weight:600}
+.badge{font-size:11px;padding:3px 7px;border-radius:3px;font-weight:700}
+.badge.wait{background:#fff4d6;color:#a26b00}
+.badge.warn{background:#ffe5e5;color:#c4161f}
+.chartwrap{position:relative;display:flex;flex-direction:column}
+.charttabs{display:flex;gap:2px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub)}
+.charttabs span{padding:3px 8px;border-radius:3px}.charttabs span.on{background:#f0eefe;color:var(--brand);font-weight:700}
+.charttabs .legend{margin-left:auto;display:flex;gap:12px;align-items:center}
+.charttabs .legend i{display:inline-block;width:12px;height:2px;margin-right:4px;vertical-align:middle}
+.chartbox{flex:1;position:relative;min-height:0}
+.chartbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.overlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.85);z-index:2;text-align:center}
+.overlay.on{display:flex}
+.overlay .t1{font-size:15px;color:var(--sub);font-weight:600}
+.overlay .t2{font-size:44px;font-weight:800;color:var(--brand);margin-top:6px}
+.pc-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.ob{display:flex;flex-direction:column;overflow:hidden}
+.boxhead{display:flex;border-bottom:1px solid var(--line);font-weight:700;font-size:13px}
+.boxhead span{flex:1;text-align:center;padding:10px 0;color:var(--sub)}
+.boxhead span.on{color:var(--txt);border-bottom:2px solid var(--brand)}
+.ob-rows{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.obr{display:grid;grid-template-columns:1fr 1fr 1fr;height:20px;align-items:center;font-size:12px}
+.obr .q{position:relative;padding:0 8px;height:100%;display:flex;align-items:center}
+.obr .q i{position:absolute;top:2px;bottom:2px;opacity:.22}
+.obr.ask{background:#f1f5fe}.obr.bid{background:#fef2f3}
+.obr.ask .q:first-child{justify-content:flex-end}.obr.ask .q:first-child i{right:0;background:var(--down)}
+.obr.bid .q:last-child i{left:0;background:var(--up)}
+.obr .p{text-align:center;font-weight:700;height:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.obr .p small{font-weight:500;font-size:11px}
+.obr.cur .p{outline:2px solid var(--txt);outline-offset:-2px}
+.order{display:flex;flex-direction:column}
+.order .tabs span:nth-child(1).on{color:var(--up);border-color:var(--up)}
+.order .tabs span:nth-child(2).on{color:var(--down);border-color:var(--down)}
+.ofrm{padding:12px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ofrm .row{display:flex;align-items:center;gap:10px}
+.ofrm .row label{width:70px;color:var(--sub);font-size:12px;flex-shrink:0}
+.ofrm .row .v{flex:1;text-align:right;font-weight:600}
+.ofrm .inp{flex:1;border:1px solid var(--line);border-radius:3px;padding:7px 10px;text-align:right;font-weight:600;background:#fafafd}
+.ofrm .pct{display:flex;gap:4px;flex:1}
+.ofrm .pct button{flex:1;border:1px solid var(--line);border-radius:3px;padding:5px 0;font-size:11px;color:var(--sub)}
+.ofrm .pct button.on{border-color:var(--txt);color:var(--txt);font-weight:700}
+.ofrm .kinds{display:flex;gap:14px;font-size:12px}
+.ofrm .kinds span{color:var(--sub)}.ofrm .kinds span.on{color:var(--txt);font-weight:700}
+.ofrm .kinds span.on::before{content:"● ";color:var(--brand)}
+.bigbtn{margin-top:auto;height:44px;border-radius:4px;color:#fff;font-size:15px;font-weight:800;transition:filter .1s,transform .05s}
+.bigbtn:active{transform:scale(.99);filter:brightness(.9)}
+.bigbtn.buy{background:var(--up)}.bigbtn.sell{background:var(--down)}
+.pc-right{display:flex;flex-direction:column;min-height:0}
+.search{margin:10px;border:1px solid var(--line);border-radius:3px;padding:8px 10px;color:var(--sub);font-size:12px}
+.mkt-tabs{display:flex;border-bottom:1px solid var(--line)}
+.mkt-tabs span{flex:1;text-align:center;padding:9px 0;color:var(--sub);font-weight:700;font-size:12px}
+.mkt-tabs span.on{color:var(--brand);border-bottom:2px solid var(--brand)}
+.clist{flex:1;overflow:hidden}
+.clh,.clr{display:grid;grid-template-columns:1.4fr 1fr .8fr 1fr;padding:0 12px;align-items:center}
+.clh{height:30px;background:#f8f8fb;color:var(--sub);font-size:11px;border-bottom:1px solid var(--line)}
+.clh span:not(:first-child),.clr>div:not(:first-child){text-align:right}
+.clr{height:52px;border-bottom:1px solid #f1f1f5;font-size:12px}
+.clr.sel{background:#f4f2ff}
+.clr .nm b{display:block;font-size:13px}.clr .nm span{color:var(--sub);font-size:11px}
+.clr .pr{font-weight:700}
+.clr .vol{color:var(--sub)}
+.tag{display:inline-block;font-size:10px;padding:1px 4px;border-radius:2px;margin-left:4px;vertical-align:1px;font-weight:700}
+.tag.new{background:#efeaff;color:var(--brand)}.tag.caution{background:#ffefef;color:#d0111b}
+.flash-up{animation:fu .35s}.flash-down{animation:fd .35s}
+@keyframes fu{from{box-shadow:inset 0 0 0 1px var(--up)}}
+@keyframes fd{from{box-shadow:inset 0 0 0 1px var(--down)}}
+.trades{border-top:1px solid var(--line);height:210px;display:flex;flex-direction:column;flex-shrink:0}
+.trades .ttl{padding:8px 12px;font-weight:700;font-size:12px}
+.tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 12px;font-size:11.5px;height:19px;align-items:center}
+.tr div:not(:first-child){text-align:right}
+.tr .tm{color:var(--sub)}
+
+/* ---------- Mobile shell ---------- */
+#v-app{justify-content:center;align-items:center;background:#d9d9e3}
+.phone{width:100%;max-width:430px;height:100%;max-height:932px;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media (min-width:700px){.phone{height:92%;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.25);border:10px solid #111}}
+.sbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:700;font-size:14px;flex-shrink:0}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.sbar .bat{width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;padding:1px}
+.sbar .bat::before{content:"";display:block;height:100%;width:75%;background:currentColor;border-radius:1px}
+.sig{display:flex;gap:1.5px;align-items:flex-end;height:11px}.sig i{width:3px;background:currentColor;border-radius:1px}
+.a-head{display:flex;align-items:center;padding:6px 18px 10px;gap:10px;flex-shrink:0}
+.a-head .logo .word{font-size:20px}
+.a-head .ico{margin-left:auto;display:flex;gap:16px}
+.ico svg{width:22px;height:22px;stroke:#333;fill:none;stroke-width:1.8}
+.a-tabs{display:flex;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);flex-shrink:0}
+.a-tabs span{padding:10px 0;color:var(--sub);font-weight:700;font-size:15px}
+.a-tabs span.on{color:var(--txt);border-bottom:2px solid var(--txt)}
+.a-sub{display:flex;gap:6px;padding:10px 18px;flex-shrink:0}
+.a-sub span{padding:5px 11px;border-radius:14px;background:#f2f2f6;font-size:12px;color:var(--sub);font-weight:600}
+.a-sub span.on{background:var(--ink);color:#fff}
+.a-list{flex:1;overflow:auto}
+.alh,.alr{display:grid;grid-template-columns:1.5fr 1fr .8fr;padding:0 18px;align-items:center}
+.alh{font-size:11px;color:var(--sub);height:28px}
+.alh span:not(:first-child),.alr>div:not(:first-child){text-align:right}
+.alr{height:62px;border-bottom:1px solid #f3f3f6}
+.alr .nm{display:flex;align-items:center;gap:10px}
+.alr .nm b{font-size:14px;display:block}.alr .nm span{font-size:11px;color:var(--sub)}
+.alr .pr{font-weight:700;font-size:14px}
+.alr .cg span{display:inline-block;min-width:62px;text-align:center;padding:5px 6px;border-radius:4px;font-weight:700;font-size:12.5px;color:#fff}
+.alr .cg .up{background:var(--up);color:#fff}.alr .cg .down{background:var(--down);color:#fff}.alr .cg .flat{background:#b9b9c6;color:#fff}
+.a-nav{height:72px;border-top:1px solid var(--line);display:flex;flex-shrink:0;padding-bottom:12px}
+.a-nav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--sub)}
+.a-nav span.on{color:var(--brand);font-weight:700}
+.a-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+/* detail */
+.d-head{display:flex;align-items:center;padding:4px 14px 8px;gap:10px;flex-shrink:0}
+.d-head .back{font-size:24px;width:28px}
+.d-head .t{font-weight:800;font-size:16px}.d-head .t span{color:var(--sub);font-size:12px;margin-left:5px;font-weight:600}
+.d-head .ico{margin-left:auto}
+.d-px{padding:6px 18px 10px;flex-shrink:0}
+.d-px .px{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.d-px .chg{font-weight:700;margin-top:2px;font-size:14px}
+.d-px .mini{display:flex;gap:16px;margin-top:8px;font-size:11.5px;color:var(--sub)}
+.d-px .mini b{color:var(--txt);margin-left:4px}
+.d-tabs{display:flex;border-bottom:1px solid var(--line);flex-shrink:0}
+.d-tabs span{flex:1;text-align:center;padding:9px 0;color:var(--sub);font-weight:700;font-size:13px}
+.d-tabs span.on{color:var(--txt);border-bottom:2px solid var(--txt)}
+.d-chart{flex:1;position:relative;min-height:0}
+.d-chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.d-ob{height:180px;border-top:6px solid #f3f3f6;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.d-ob .obr{height:18px;font-size:11.5px}
+.d-btns{display:flex;gap:8px;padding:10px 14px 26px;flex-shrink:0;border-top:1px solid var(--line)}
+.d-btns button{flex:1;height:50px;border-radius:10px;color:#fff;font-size:16px;font-weight:800}
+.d-btns .b{background:var(--up)}.d-btns .s{background:var(--down)}
+/* bottom sheet order */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.2);padding:18px 18px 28px;transform:translateY(110%);transition:transform .25s;z-index:5}
+.sheet.on{transform:none}
+.sheet h3{font-size:17px;margin-bottom:12px}
+.sheet .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f2f2f5;font-size:14px}
+.sheet .r span{color:var(--sub)}
+.sheet .r b{font-weight:700}
+.sheet .pct{display:flex;gap:6px;margin:12px 0}
+.sheet .pct button{flex:1;padding:9px 0;border-radius:8px;background:#f2f2f6;font-weight:700;font-size:13px}
+.sheet .pct button.on{background:var(--ink);color:#fff}
+.sheet .go{width:100%;height:52px;border-radius:12px;color:#fff;font-weight:800;font-size:16px;margin-top:8px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.dim.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%) translateY(-20px);background:rgba(20,17,43,.94);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (hover:none) and (pointer:coarse){#cp-btn{bottom:calc(92px + env(safe-area-inset-bottom))}#cp{bottom:calc(132px + env(safe-area-inset-bottom));right:8px;left:8px;width:auto;max-height:70%}.sbar{display:none}.phone{padding-top:env(safe-area-inset-top)}.a-nav,.d-btns{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+/* ---------- Control panel ---------- */
+#cp-btn{position:fixed;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,17,43,.75);color:#fff;z-index:90;font-size:16px;opacity:.18;transition:opacity .2s}
+#cp-btn:hover{opacity:1}
+#cp{position:fixed;right:12px;bottom:54px;width:340px;max-height:calc(100% - 70px);overflow:auto;background:#1a1733;color:#e9e8f5;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:91;font-size:12.5px;display:none}
+#cp.on{display:block}
+#cp .h{padding:12px 14px;font-weight:800;display:flex;align-items:center;border-bottom:1px solid #2e2a52;position:sticky;top:0;background:#1a1733}
+#cp .h small{margin-left:auto;font-weight:500;opacity:.5;font-size:11px}
+#cp .sec{padding:10px 14px;border-bottom:1px solid #2e2a52}
+#cp .sec>b{display:block;font-size:11px;opacity:.55;margin-bottom:7px;letter-spacing:.5px}
+#cp .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#cp .grid.two{grid-template-columns:1fr 1fr}
+#cp button.c{background:#2b2750;border-radius:6px;padding:7px 4px;font-size:12px;text-align:center;line-height:1.3}
+#cp button.c:hover{background:#3a3570}
+#cp button.c.on{background:var(--brand);color:#fff;font-weight:700}
+#cp button.c small{display:block;opacity:.6;font-size:10.5px}
+#cp .scn{display:flex;flex-direction:column;gap:5px}
+#cp .scn button.c{text-align:left;padding:8px 10px}
+#cp .now{background:#110f24;border-radius:6px;padding:9px 10px;margin-bottom:7px;line-height:1.5}
+#cp .now em{font-style:normal;color:#ffd166;font-weight:700}
+#cp .row{display:flex;gap:6px;align-items:center;margin-top:6px}
+#cp input{background:#110f24;border:1px solid #3a3570;color:#fff;border-radius:6px;padding:6px 8px;width:100%;font:inherit}
+#cp .row label{white-space:nowrap;opacity:.7;width:56px}
+#cp .row button.c{white-space:nowrap;flex-shrink:0}
+#cp .hint{opacity:.5;font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- ======================= PC 거래소 ======================= -->
+<section class="view" id="v-pc">
+  <header class="pc-top">
+    <div class="logo"><div class="mark">B1</div><div class="word">비트원<small>BITONE</small></div></div>
+    <nav><a class="on">거래소</a><a>입출금</a><a>투자내역</a><a>코인동향</a><a>고객센터</a></nav>
+    <div class="right"><span class="clock num" data-clock></span><span>마이페이지</span><span>로그아웃</span></div>
+  </header>
+  <div class="pc-main">
+    <div class="pc-left">
+      <div class="card sum">
+        <div class="name"><div class="cicon" style="background:linear-gradient(135deg,#f5b941,#e0721a)">HVN</div><div><b>헤븐코인</b> <span>HVN/KRW</span></div><span class="badge" data-badge></span></div>
+        <div><div class="px num" data-px></div><div class="chg num" data-chg></div></div>
+        <dl class="stats num">
+          <dt>고가</dt><dd class="up" data-high></dd><dt>거래량(24H)</dt><dd data-vol></dd>
+          <dt>저가</dt><dd class="down" data-low></dd><dt>거래대금(24H)</dt><dd data-amt></dd>
+        </dl>
+      </div>
+      <div class="card chartwrap">
+        <div class="charttabs"><span>1분</span><span class="on">3분</span><span>15분</span><span>1시간</span><span>일</span><span>주</span>
+          <div class="legend"><span><i style="background:#f0a500"></i>MA 5</span><span><i style="background:#c447d6"></i>MA 20</span></div></div>
+        <div class="chartbox"><canvas id="c-pc"></canvas>
+          <div class="overlay" data-ov><div class="t1">헤븐코인 거래지원 개시까지</div><div class="t2 num" data-cd>00:00</div></div></div>
+      </div>
+      <div class="pc-bottom">
+        <div class="card ob"><div class="boxhead"><span class="on">일반호가</span><span>누적호가</span><span>호가주문</span></div><div class="ob-rows num" id="ob-pc"></div></div>
+        <div class="card order">
+          <div class="boxhead tabs" id="otabs"><span class="on" data-side="buy">매수</span><span data-side="sell">매도</span><span>간편주문</span><span>거래내역</span></div>
+          <div class="ofrm">
+            <div class="kinds"><span>지정가</span><span class="on">시장가</span><span>예약-지정가</span></div>
+            <div class="row"><label>주문가능</label><div class="v num" id="o-avail"></div></div>
+            <div class="row"><label>주문가격</label><input class="inp num" id="o-price" readonly></div>
+            <div class="row"><label>주문수량</label><input class="inp num" id="o-qty" readonly></div>
+            <div class="row"><label></label><div class="pct" id="o-pct"><button>10%</button><button>25%</button><button>50%</button><button class="on">100%</button></div></div>
+            <div class="row"><label>주문총액</label><input class="inp num" id="o-total" readonly></div>
+            <button class="bigbtn buy" id="o-go">전액 현재가 매수</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card pc-right">
+      <div class="search">코인명/심볼 검색</div>
+      <div class="mkt-tabs"><span class="on">원화</span><span>BTC</span><span>USDT</span><span>보유</span><span>관심</span></div>
+      <div class="clist">
+        <div class="clh"><span>한글명</span><span>현재가</span><span>전일대비</span><span>거래대금</span></div>
+        <div id="cl-pc"></div>
+      </div>
+      <div class="trades"><div class="ttl">체결</div><div id="tr-pc" class="num"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 모바일 앱 ======================= -->
+<section class="view" id="v-app">
+  <div class="phone">
+    <div class="sbar"><span class="num" data-hm></span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span>&nbsp;5G&nbsp;<span class="bat"></span></span></div>
+    <!-- list -->
+    <div id="a-listview" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="a-head"><div class="logo"><div class="mark">B1</div><div class="word">비트원</div></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg></div></div>
+      <div class="a-tabs"><span class="on">원화</span><span>BTC</span><span>USDT</span><span>보유</span><span>관심</span></div>
+      <div class="a-sub"><span class="on">거래대금순</span><span>상승률순</span><span>신규상장</span></div>
+      <div class="alh"><span>코인명</span><span>현재가</span><span>전일대비</span></div>
+      <div class="a-list num" id="al"></div>
+    </div>
+    <!-- detail -->
+    <div id="a-detail" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="d-head"><button class="back" id="a-back">‹</button><div class="t">헤븐코인<span>HVN/KRW</span></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div></div>
+      <div class="d-px"><div class="px num" data-px></div><div class="chg num" data-chg></div>
+        <div class="mini num"><span>고가<b class="up" data-high></b></span><span>저가<b class="down" data-low></b></span><span>거래대금<b data-amt></b></span></div></div>
+      <div class="d-tabs"><span>호가</span><span class="on">차트</span><span>시세</span><span>정보</span></div>
+      <div class="d-chart"><canvas id="c-app"></canvas>
+        <div class="overlay" data-ov><div class="t1">거래지원 개시까지</div><div class="t2 num" data-cd>00:00</div></div></div>
+      <div class="d-ob num" id="ob-app"></div>
+      <div class="d-btns"><button class="b" id="a-buy">매수</button><button class="s" id="a-sell">매도</button></div>
+    </div>
+    <div class="a-nav" id="a-nav"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>거래소</span><span><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg>코인동향</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>투자내역</span><span><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>입출금</span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>더보기</span></div>
+    <div class="dim" id="dim"></div>
+    <div class="sheet" id="sheet">
+      <h3 id="sh-t">헤븐코인 매수</h3>
+      <div class="r"><span>주문 유형</span><b>시장가</b></div>
+      <div class="r"><span>주문 가능</span><b class="num" id="sh-avail"></b></div>
+      <div class="r"><span>현재가</span><b class="num" id="sh-px"></b></div>
+      <div class="pct"><button>10%</button><button>25%</button><button>50%</button><button class="on">최대</button></div>
+      <div class="r"><span>주문 총액</span><b class="num" id="sh-total"></b></div>
+      <button class="go" id="sh-go">매수</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- ======================= 촬영 모드 패널 ======================= -->
+<button id="cp-btn" title="촬영 모드 ( ` 키 )">⚙</button>
+<div id="cp">
+  <div class="h">촬영 모드 <small>` 키로 열고 닫기</small><button id="cp-x" style="margin-left:10px;font-size:18px;line-height:1;padding:2px 6px;opacity:.8">✕</button></div>
+  <div class="sec"><b>화면</b><div class="grid" id="cp-views">
+    <button class="c" data-v="pc">PC 거래소</button><button class="c" data-v="app">모바일 앱</button><button class="c" id="cp-fs">전체화면</button></div></div>
+  <div class="sec"><b>씬 재생</b>
+    <div class="now" id="cp-now">-</div>
+    <div class="grid two"><button class="c" id="cp-play">⏸ 일시정지</button><button class="c" id="cp-next">다음 단계 ▶</button><button class="c" id="cp-reset">⟲ 처음부터</button><button class="c" id="cp-speed">속도 ×1</button></div>
+    <div class="scn" style="margin-top:8px" id="cp-scenes"></div></div>
+  <div class="sec"><b>직접 조작</b>
+    <div class="grid"><button class="c" data-act="pump">급등<small>+20%</small></button><button class="c" data-act="dump">급락<small>−35%</small></button><button class="c" data-act="hold">보합<small>현재가 유지</small></button></div>
+    <div class="row"><label>목표가</label><input id="cp-target" type="number" placeholder="예: 1480"><button class="c" id="cp-go" style="padding:6px 12px">이동</button></div>
+    <div class="row"><label>시계</label><input id="cp-clock" placeholder="08:59:50"><button class="c" id="cp-setclock" style="padding:6px 12px">설정</button></div>
+    <div class="row"><label>전일종가</label><input id="cp-prev" type="number" placeholder="등락률 기준"><button class="c" id="cp-setprev" style="padding:6px 12px">설정</button></div>
+  </div>
+  <div class="sec hint">단축키 — ` 또는 Esc 패널 닫기 · Space 일시정지 · N 다음 단계 · R 처음부터 · H 패널·버튼 숨김<br>‘대기’ 단계에서는 화면의 매수/매도 버튼을 누르면 다음 단계로 넘어갑니다.<br>등락 색상: 상승 빨강 / 하락 파랑 (국내 거래소 관례)</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(n,d=0)=>Number(n).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const pad=n=>String(n).padStart(2,'0');
+const hms=ms=>{ms=((ms%864e5)+864e5)%864e5;const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const parseT=t=>{const p=t.split(':').map(Number);return ((p[0]||0)*3600+(p[1]||0)*60+(p[2]||0))*1000};
+
+/* ---------------- 상태 ---------------- */
+const S={price:1240,prev:1180,open:1240,high:1240,low:1240,vol:0,amt:0,
+  candles:[],cur:null,candleMs:3000,candleAcc:0,
+  clock:parseT('10:20:00'),speed:1,playing:true,
+  listed:true,listAt:null,
+  steps:[],si:0,st:null,noiseP:0,
+  balance:3_000_000_000, holdQty:0};
+
+/* 다른 코인 (가상 + 일반) */
+const COINS=[
+ {k:'HVN',n:'헤븐코인',c:'linear-gradient(135deg,#f5b941,#e0721a)',tag:'new'},
+ {k:'BTC',n:'비트코인',c:'#f7931a',p:142_850_000,prev:141_200_000,a:'4,812억'},
+ {k:'ETH',n:'이더리움',c:'#627eea',p:5_284_000,prev:5_310_000,a:'2,176억'},
+ {k:'LUZI',n:'루지',c:'#22b8a7',p:318,prev:301,a:'986억',tag:'caution'},
+ {k:'AUR',n:'오로라체인',c:'#9b5cf6',p:1_742,prev:1_768,a:'612억'},
+ {k:'NOVA',n:'노바페이',c:'#ef4f86',p:86.4,prev:84.1,a:'544억',d:1},
+ {k:'SKY',n:'스카이링크',c:'#3aa0ff',p:2_915,prev:2_950,a:'433억'},
+ {k:'PLS',n:'펄스네트워크',c:'#ff8a3d',p:12.88,prev:13.02,a:'391억',d:2},
+ {k:'MDX',n:'메디엑스',c:'#3cc46b',p:447,prev:439,a:'287억'},
+ {k:'ORB',n:'오르빗',c:'#5866f2',p:6_120,prev:6_180,a:'254억'},
+ {k:'KLV',n:'클로버',c:'#1bbf8a',p:92.7,prev:93.5,a:'198억',d:1},
+ {k:'TERA',n:'테라포트',c:'#c3912e',p:3_380,prev:3_301,a:'166억'},
+];
+
+/* ---------------- 씬 프리셋 ---------------- */
+// step: {to, dur(sec), ease, vol, label, wait:'buy'|'sell'|'next', until:'HH:MM:SS'}
+const SCENES=[
+ {id:'free',t:'자유 시세',s:'현재가 1,240원 근처에서 잔잔하게 움직임',
+  setup:{price:1240,prev:1180,clock:'10:20:00',hist:{from:1205,to:1240,v:.004}},
+  steps:[{to:1240,dur:1e9,vol:.0025,label:'잔잔한 시세 (직접 조작 가능)'}]},
+ {id:'6-62',t:'6부 62씬 · 9시 정각 상장 급등',s:'호가창 대기 → 09:00 붉은 그래프 급등',view:'pc',
+  setup:{price:500,prev:500,clock:'08:59:45',listAt:'09:00:00',hist:null,candleMs:1000},
+  steps:[{to:560,dur:2,ease:'out',vol:.01,label:'09:00 거래 개시'},
+         {to:820,dur:7,ease:'in',vol:.008,label:'급등 1'},
+         {to:1060,dur:8,vol:.008,label:'급등 2'},
+         {to:1380,dur:10,ease:'in',vol:.008,label:'급등 3 (끝을 모르고 솟구침)'},
+         {to:1380,dur:1e9,vol:.004,label:'고점 유지'}]},
+ {id:'7-9',t:'7부 8·9씬 · 1,240→1,480 펌핑, 매도',s:'상승 → 목표가에서 매도 버튼 → 1,240원대 급락',view:'pc',
+  setup:{price:1240,prev:1180,clock:'10:31:00',hist:{from:1228,to:1240,v:.003},candleMs:2000},
+  steps:[{to:1240,dur:3,vol:.002,label:'현재 시세 1,240원'},
+         {to:1480,dur:24,ease:'inout',vol:.004,label:'펌핑 (리딩방 몽타주)'},
+         {to:1482,dur:1e9,vol:.0015,wait:'sell',label:'목표가 도달 — 매도 버튼을 누르세요'},
+         {to:1246,dur:3.5,ease:'out',vol:.006,label:'매도 → 순식간에 하락'},
+         {to:1244,dur:1e9,vol:.003,label:'원래가 1,240원 근처'}]},
+ {id:'7-43',t:'7부 43·44씬 · 헤븐코인 수직 하락',s:'폭포수처럼 내리꽂히는 그래프',view:'pc',
+  setup:{price:1310,prev:1240,clock:'15:42:00',hist:{from:1240,to:1310,v:.003},candleMs:1500},
+  steps:[{to:1305,dur:3,vol:.002,label:'잠잠한 시세'},
+         {to:1120,dur:4,ease:'in',vol:.006,label:'하락 시작'},
+         {to:760,dur:7,ease:'in',vol:.009,label:'수직 하락'},
+         {to:640,dur:6,ease:'out',vol:.008,label:'매물 쏟아짐'},
+         {to:640,dur:1e9,vol:.006,label:'지지선 근처'}]},
+ {id:'7-53',t:'7부 53·54씬 · 9시 하락 → 500 매수 → 반등',s:'57·58·59초 → 600→500 → 전액 매수 → 힘싸움 → 1,000 돌파',view:'pc',
+  setup:{price:600,prev:640,clock:'08:59:48',hist:{from:612,to:600,v:.003},candleMs:1500},
+  steps:[{to:600,until:'09:00:00',vol:.0012,label:'9시 정각까지 대기'},
+         {to:550,dur:2.2,vol:.002,label:'하락 600→550'},
+         {to:530,dur:1.6,vol:.002,label:'530'},
+         {to:510,dur:1.6,vol:.002,label:'510'},
+         {to:500,dur:1.4,vol:.001,label:'500'},
+         {to:500,dur:1e9,vol:.0015,wait:'buy',label:'500원 — 전액 현재가 매수 버튼을 누르세요'},
+         {to:527,dur:1.5,ease:'out',vol:.004,label:'꿈틀하며 반등'},
+         {to:516,dur:14,vol:.012,label:'보합 힘싸움 (피라밋 사내들 매수)'},
+         {to:1035,dur:20,ease:'in',vol:.006,label:'상승 시작 → 1,000원 돌파'},
+         {to:1035,dur:1e9,vol:.004,label:'상승빔 유지'}]},
+];
+
+/* ---------------- 엔진 ---------------- */
+const ease={linear:t=>t,in:t=>t*t*t,out:t=>1-Math.pow(1-t,3),inout:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+let scene=SCENES[0];
+
+function newCandle(p,t){S.cur={o:p,h:p,l:p,c:p,v:0,t};S.candles.push(S.cur);if(S.candles.length>240)S.candles.shift()}
+function buildHistory(h,p){
+  S.candles=[];const n=90;let x=h?h.from:p;
+  for(let i=0;i<n;i++){const tgt=h?h.from+(h.to-h.from)*(i/(n-1)):p;const v=h?h.v:.003;
+    const o=x;let c=o+(tgt-o)*.35+gauss()*o*v;const hi=Math.max(o,c)*(1+Math.random()*v*1.2),lo=Math.min(o,c)*(1-Math.random()*v*1.2);
+    S.candles.push({o,h:hi,l:lo,c,v:rnd(.3,1),t:S.clock-(n-i)*60000});x=c}
+  if(h&&S.candles.length){S.candles[S.candles.length-1].c=p}
+  newCandle(p,S.clock);
+}
+function loadScene(sc,keepView){
+  scene=sc;const u=sc.setup;S.price=u.price;S.prev=u.prev;S.candleMs=u.candleMs||3000;S.candleAcc=0;S.clock=parseT(u.clock);
+  S.listAt=u.listAt?parseT(u.listAt):null;S.listed=!S.listAt;
+  S.high=S.low=S.open=u.price;S.vol=rnd(8e6,2e7);S.amt=S.vol*u.price;
+  S.steps=sc.steps;S.si=0;startStep();S.noiseP=0;S.playing=true;
+  if(S.listed)buildHistory(u.hist,u.price);else{S.candles=[];S.cur=null}
+  trades.length=0;
+  if(sc.view&&!keepView)setView(sc.view);
+  $$('#cp-scenes .c').forEach(b=>b.classList.toggle('on',b.dataset.id===sc.id));
+  updPlay();renderAll(true);
+}
+function startStep(){const st=S.steps[S.si];if(!st)return;S.st={from:S.price,t:0,...st}}
+function nextStep(){if(S.si<S.steps.length-1){S.si++;startStep()}}
+function adhoc(to,dur,label,vol=.004,e='inout'){S.steps=[{to,dur,ease:e,vol,label},{to,dur:1e9,vol:.003,label:'유지'}];S.si=0;startStep()}
+
+let last=performance.now();
+function tick(now){
+  const realDt=Math.min(100,now-last);last=now;
+  if(S.playing){
+    const dt=realDt*S.speed;S.clock+=dt;
+    if(!S.listed){
+      if(S.clock>=S.listAt){S.listed=true;S.clock=S.listAt;S.candles=[];newCandle(S.price,S.clock);S.open=S.high=S.low=S.price;S.st.t=0;}
+    }else{
+      const st=S.st;
+      if(st){
+        st.t+=dt/1000;let base;
+        if(st.until){base=st.to;if(S.clock>=parseT(st.until)){S.clock=parseT(st.until);nextStep()}}
+        else{const k=Math.min(1,st.t/st.dur);base=st.from+(st.to-st.from)*(ease[st.ease||'linear'])(k);
+          if(k>=1&&!st.wait&&st.dur<1e8)nextStep()}
+        // noise (smoothed)
+        S.noiseP=S.noiseP*.86+gauss()*.14*(st.vol||.003)*base*1.8;
+        let p=Math.max(1,base+S.noiseP);
+        S.price=p;
+      }
+      // candle
+      S.candleAcc+=dt;
+      const c=S.cur||newCandle(S.price,S.clock)||S.cur;
+      c.c=S.price;c.h=Math.max(c.h,S.price);c.l=Math.min(c.l,S.price);
+      const vv=rnd(.02,.08)*(1+Math.abs(S.price-c.o)/c.o*60);c.v+=vv;
+      if(S.candleAcc>=S.candleMs){S.candleAcc=0;newCandle(S.price,S.clock)}
+      S.high=Math.max(S.high,S.price);S.low=Math.min(S.low,S.price);
+      const q=rnd(200,4000)*(1+Math.abs(S.noiseP)/S.price*400);S.vol+=q*dt/60;S.amt+=q*S.price*dt/60;
+      if(Math.random()<.18*S.speed)pushTrade();
+    }
+    COINS.forEach(c=>{if(c.p){c.p*=1+gauss()*.00025;}});
+  }
+  renderAll();
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- 체결 ---------------- */
+const trades=[];
+function pushTrade(){const side=Math.random()<(S.st&&S.st.to>S.price?.62:.4)?'b':'s';
+  trades.unshift({t:S.clock,p:Math.round(S.price),q:rnd(20,9000),s:side});if(trades.length>12)trades.pop()}
+
+/* ---------------- 렌더 ---------------- */
+let view='pc';
+const chgCls=()=>S.price>S.prev+.0001?'up':S.price<S.prev-.0001?'down':'flat';
+function pxStr(p){return fmt(Math.round(p))}
+let lastShown=null,lastRender=0;
+function renderAll(force){
+  const now=performance.now();if(!force&&now-lastRender<60)return;lastRender=now;
+  const clk=hms(S.clock);
+  $$('[data-clock]').forEach(e=>e.textContent=clk);
+  $$('[data-hm]').forEach(e=>e.textContent=clk.slice(0,5));
+  const cls=chgCls(),diff=S.price-S.prev,pct=diff/S.prev*100,sgn=diff>0?'▲':diff<0?'▼':'';
+  $$('[data-px]').forEach(e=>{e.textContent=S.listed?pxStr(S.price):'-';e.className=e.className.replace(/\b(up|down|flat)\b/g,'').trim()+' '+(S.listed?cls:'flat')});
+  $$('[data-chg]').forEach(e=>{e.textContent=S.listed?`${diff>=0?'+':''}${pct.toFixed(2)}%  ${sgn} ${fmt(Math.abs(Math.round(diff)))}`:'거래지원 개시 전';e.className=e.className.replace(/\b(up|down|flat)\b/g,'').trim()+' '+(S.listed?cls:'flat')});
+  $$('[data-high]').forEach(e=>e.textContent=S.listed?pxStr(S.high):'-');
+  $$('[data-low]').forEach(e=>e.textContent=S.listed?pxStr(S.low):'-');
+  $$('[data-vol]').forEach(e=>e.textContent=S.listed?fmt(S.vol)+' HVN':'-');
+  $$('[data-amt]').forEach(e=>e.textContent=S.listed?fmt(S.amt/1e6)+' 백만':'-');
+  const b=$('[data-badge]');b.textContent=S.listed?(Math.abs(pct)>25?'투자유의 · 변동성 확대':'신규상장'):'거래지원 예정 09:00';b.className='badge '+(S.listed?(Math.abs(pct)>25?'warn':'wait'):'wait');
+  // countdown
+  const ovOn=!S.listed;$$('[data-ov]').forEach(e=>e.classList.toggle('on',ovOn));
+  if(ovOn){const r=Math.max(0,S.listAt-S.clock);const s=Math.ceil(r/1000);$$('[data-cd]').forEach(e=>e.textContent=pad(Math.floor(s/60))+':'+pad(s%60))}
+  if(view==='pc'){drawChart($('#c-pc'),{});renderOB($('#ob-pc'),13,true);renderCoinList();renderTrades();renderOrder()}
+  if(view==='app'){if(appDetail){drawChart($('#c-app'),{compact:true});renderOB($('#ob-app'),4,true)}else renderAppList();renderSheet()}
+  renderCP();
+}
+
+function renderOB(el,n,withPct,tv){
+  const p=Math.round(S.price);let h='';const tick=1;
+  {const rh=tv?30:(el.id==='ob-app'?18:20);const H=el.clientHeight;if(H)n=Math.max(2,Math.floor((H/rh-1)/2));}
+  const maxQ=60000;const rows=[];
+  for(let i=n;i>=1;i--)rows.push({p:p+i*tick,ask:1});
+  rows.push({p,cur:1,ask:1});
+  for(let i=1;i<n;i++)rows.push({p:p-i*tick,ask:0});
+  if(!el._q)el._q={};
+  rows.forEach(r=>{
+    let q=el._q[r.p];
+    if(q===undefined||Math.random()<.08)q=el._q[r.p]=(Math.random()**2)*maxQ+200;
+    if(!S.listed){q=r.ask?0:q*1.6}
+    const w=Math.min(100,q/maxQ*100);
+    const pc=((r.p-S.prev)/S.prev*100);const c=r.p>S.prev?'up':r.p<S.prev?'down':'flat';
+    const qtxt=q?fmt(q,0):'';
+    if(tv){h+=`<div class="obr ${r.ask?'ask':'bid'}${r.cur?' cur':''}"><div class="p ${c}">${fmt(r.p)}</div><div class="q"><i style="width:${w}%"></i>${qtxt}</div></div>`}
+    else if(r.ask&&!r.cur||r.cur)h+=`<div class="obr ask${r.cur?' cur':''}"><div class="q"><i style="width:${w}%"></i>${qtxt}</div><div class="p ${c}">${fmt(r.p)}${withPct?`<small>${pc>=0?'+':''}${pc.toFixed(2)}%</small>`:''}</div><div class="q"></div></div>`;
+    else h+=`<div class="obr bid"><div class="q"></div><div class="p ${c}">${fmt(r.p)}${withPct?`<small>${pc>=0?'+':''}${pc.toFixed(2)}%</small>`:''}</div><div class="q"><i style="width:${w}%"></i>${qtxt}</div></div>`;
+  });
+  el.innerHTML=h;
+  if(Object.keys(el._q).length>400)el._q={};
+}
+
+let prevPx={};
+function coinRows(){
+  return COINS.map(c=>{
+    if(c.k==='HVN'){const d=S.price-S.prev;return{...c,p:S.price,prev:S.prev,pct:S.listed?d/S.prev*100:0,a:S.listed?fmt(S.amt/1e8)+'억':'-',listed:S.listed,dd:0}}
+    return{...c,pct:(c.p-c.prev)/c.prev*100,listed:true,dd:c.d||0}});
+}
+function renderCoinList(){
+  let h='';coinRows().forEach(c=>{const cls=c.pct>0?'up':c.pct<0?'down':'flat';
+    const fl=prevPx[c.k]!==undefined&&c.listed&&Math.round(c.p*100)!==Math.round(prevPx[c.k]*100)?(c.p>prevPx[c.k]?'flash-up':'flash-down'):'';prevPx[c.k]=c.p;
+    h+=`<div class="clr${c.k==='HVN'?' sel':''}"><div class="nm"><b>${c.n}${c.tag==='new'?'<span class="tag new">신규</span>':c.tag==='caution'?'<span class="tag caution">유의</span>':''}</b><span>${c.k}/KRW</span></div>
+    <div class="pr num ${cls}">${c.listed?fmt(c.p,c.dd):'-'}</div><div class="num ${cls}">${c.listed?(c.pct>0?'+':'')+c.pct.toFixed(2)+'%':'-'}</div><div class="vol num">${c.a}</div></div>`});
+  $('#cl-pc').innerHTML=h;
+}
+function renderAppList(){
+  let h='';coinRows().forEach(c=>{const cls=c.pct>0?'up':c.pct<0?'down':'flat';
+    h+=`<div class="alr" data-k="${c.k}"><div class="nm"><div class="cicon" style="background:${c.c};width:32px;height:32px;font-size:10px">${c.k.slice(0,3)}</div><div><b>${c.n}${c.tag==='new'?'<span class="tag new">신규</span>':''}</b><span>${c.k}/KRW</span></div></div>
+    <div class="pr ${cls}">${c.listed?fmt(c.p,c.dd):'-'}</div><div class="cg"><span class="${cls}">${c.listed?(c.pct>0?'+':'')+c.pct.toFixed(2)+'%':'대기'}</span></div></div>`});
+  $('#al').innerHTML=h;
+}
+function renderTrades(){
+  $('#tr-pc').innerHTML=trades.map(t=>`<div class="tr"><div class="tm">${hms(t.t)}</div><div class="${t.s==='b'?'up':'down'}">${fmt(t.p)}</div><div class="${t.s==='b'?'up':'down'}">${fmt(t.q,2)}</div></div>`).join('');
+}
+let side='buy';
+function renderOrder(){
+  const p=Math.round(S.price);
+  if(side==='buy'){$('#o-avail').textContent=fmt(S.balance)+' KRW';$('#o-qty').value=S.listed?fmt(S.balance/p,4):'-';$('#o-total').value=fmt(S.balance)+' KRW'}
+  else{const q=S.holdQty||(S.balance/1240);$('#o-avail').textContent=fmt(q,4)+' HVN';$('#o-qty').value=fmt(q,4);$('#o-total').value=S.listed?fmt(q*p)+' KRW':'-'}
+  $('#o-price').value=S.listed?fmt(p)+' KRW':'-';
+}
+function renderSheet(){const p=Math.round(S.price);
+  $('#sh-avail').textContent=sheetSide==='buy'?fmt(S.balance)+' KRW':fmt(S.holdQty||S.balance/1240,4)+' HVN';
+  $('#sh-px').textContent=S.listed?fmt(p)+' KRW':'-';
+  $('#sh-total').textContent=sheetSide==='buy'?fmt(S.balance)+' KRW':fmt((S.holdQty||S.balance/1240)*p)+' KRW'}
+
+/* ---------------- 차트 ---------------- */
+function fitCanvas(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return{w:r.width,h:r.height,d}}
+function drawChart(cv,o){
+  const {w,h,d}=fitCanvas(cv);if(!w||!h)return;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  const dark=o.dark,UP=dark?'#ff4b55':'#e0262f',DN=dark?'#4d8bff':'#1f5fe0',GRID=dark?'rgba(255,255,255,.07)':'#f0f0f5',TXT=dark?'rgba(255,255,255,.55)':'#8a8aa0';
+  const axisW=o.compact?54:o.big?92:70,botH=o.compact?18:o.big?34:24;
+  const volH=o.compact?(h*.14):(h*.17);
+  let cw=o.big?13:o.compact?7:9,gap=o.big?4:o.compact?2:3;
+  let n=Math.max(10,Math.floor((w-axisW-10)/(cw+gap)));
+  if(o.big){n=48;const slot=(w-axisW-16)/n;cw=slot*.7;gap=slot-cw}
+  const cs=S.candles.slice(-n);if(!cs.length)return;
+  let hi=-Infinity,lo=Infinity,vmax=0;cs.forEach(c=>{hi=Math.max(hi,c.h);lo=Math.min(lo,c.l);vmax=Math.max(vmax,c.v)});
+  const pad=(hi-lo)*.12||hi*.01;hi+=pad;lo-=pad;
+  const top=10,ph=h-botH-volH-top-6;
+  const Y=p=>top+(hi-p)/(hi-lo)*ph;
+  const fs=o.big?16:o.compact?10:11;g.font=`${fs}px system-ui,sans-serif`;
+  // grid & axis labels
+  const steps=o.compact?4:6;g.textAlign='left';g.textBaseline='middle';
+  for(let i=0;i<=steps;i++){const p=lo+(hi-lo)*i/steps;const y=Y(p);g.strokeStyle=GRID;g.lineWidth=1;g.beginPath();g.moveTo(0,y);g.lineTo(w-axisW,y);g.stroke();g.fillStyle=TXT;g.fillText(fmt(Math.round(p)),w-axisW+8,y)}
+  // candles
+  const x0=w-axisW-8-(cs.length)*(cw+gap);
+  cs.forEach((c,i)=>{const x=x0+i*(cw+gap);const up=c.c>=c.o;g.fillStyle=g.strokeStyle=up?UP:DN;
+    g.lineWidth=1;g.beginPath();g.moveTo(x+cw/2,Y(c.h));g.lineTo(x+cw/2,Y(c.l));g.stroke();
+    const y1=Y(Math.max(c.o,c.c)),y2=Y(Math.min(c.o,c.c));g.fillRect(x,y1,cw,Math.max(1,y2-y1));
+    const vh=(c.v/vmax)*(volH-4);g.globalAlpha=.45;g.fillRect(x,h-botH-vh,cw,vh);g.globalAlpha=1;
+    if(!o.compact&&i%(o.big?8:10)===0){g.fillStyle=TXT;g.textAlign='center';g.fillText(o.big?hms(c.t):hms(c.t).slice(0,5),x+cw/2,h-botH/2);g.textAlign='left'}
+  });
+  // MA
+  if(!o.compact){[[5,'#f0a500'],[20,'#c447d6']].forEach(([m,col])=>{const all=S.candles.slice(-(n+m));g.strokeStyle=col;g.lineWidth=o.big?2:1.2;g.beginPath();let st=false;
+    cs.forEach((c,i)=>{const idx=all.length-cs.length+i;if(idx<m-1)return;let s=0;for(let j=idx-m+1;j<=idx;j++)s+=all[j].c;const y=Y(s/m),x=x0+i*(cw+gap)+cw/2;st?g.lineTo(x,y):(g.moveTo(x,y),st=true)});g.stroke()})}
+  // current price line + label
+  const cy=Y(S.price),col=S.price>=S.prev?UP:DN;
+  g.setLineDash([3,3]);g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(0,cy);g.lineTo(w-axisW,cy);g.stroke();g.setLineDash([]);
+  const lh=o.big?28:o.compact?18:20;g.fillStyle=col;g.fillRect(w-axisW,cy-lh/2,axisW,lh);g.fillStyle='#fff';g.font=`bold ${fs}px system-ui,sans-serif`;g.fillText(fmt(Math.round(S.price)),w-axisW+8,cy);
+  g.strokeStyle=GRID;g.beginPath();g.moveTo(w-axisW+.5,0);g.lineTo(w-axisW+.5,h);g.stroke();
+}
+
+/* ---------------- 뷰 ---------------- */
+function setView(v){view=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('#cp-views [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  try{history.replaceState(null,'','#'+v)}catch(e){}renderAll(true)}
+let appDetail=false;
+function setApp(det){appDetail=det;$('#a-listview').style.display=det?'none':'flex';$('#a-detail').style.display=det?'flex':'none';$('#a-nav').style.display=det?'none':'flex';renderAll(true)}
+$('#al').addEventListener('click',e=>{const r=e.target.closest('.alr');if(r&&r.dataset.k==='HVN')setApp(true)});
+$('#a-back').onclick=()=>setApp(false);
+
+/* 주문 */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function doOrder(sd){
+  if(!S.listed){toast('거래지원 개시 전입니다');return}
+  const p=Math.round(S.price);
+  if(sd==='buy'){S.holdQty+=S.balance/p;toast(`매수 체결 · ${fmt(p)} KRW`)}else{toast(`매도 체결 · ${fmt(p)} KRW`)}
+  for(let i=0;i<5;i++)trades.unshift({t:S.clock,p,q:rnd(5000,90000),s:sd==='buy'?'b':'s'});trades.length=Math.min(trades.length,12);
+  const st=S.steps[S.si];if(st&&st.wait&&(st.wait===sd||st.wait==='next'))nextStep();
+}
+$('#otabs').addEventListener('click',e=>{const s=e.target.dataset.side;if(!s)return;side=s;$$('#otabs span').forEach(x=>x.classList.toggle('on',x===e.target));
+  const b=$('#o-go');b.className='bigbtn '+s;b.textContent=s==='buy'?'전액 현재가 매수':'전량 현재가 매도';renderOrder()});
+$('#o-go').onclick=()=>doOrder(side);
+$('#o-pct').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$$('#o-pct button').forEach(b=>b.classList.toggle('on',b===e.target))}});
+let sheetSide='buy';
+function openSheet(sd){sheetSide=sd;$('#sh-t').textContent='헤븐코인 '+(sd==='buy'?'매수':'매도');const g=$('#sh-go');g.textContent=sd==='buy'?'매수':'매도';g.style.background=sd==='buy'?'var(--up)':'var(--down)';$('#sheet').classList.add('on');$('#dim').classList.add('on');renderSheet()}
+function closeSheet(){$('#sheet').classList.remove('on');$('#dim').classList.remove('on')}
+$('#a-buy').onclick=()=>openSheet('buy');$('#a-sell').onclick=()=>openSheet('sell');$('#dim').onclick=closeSheet;
+$('#sh-go').onclick=()=>{doOrder(sheetSide);closeSheet()};
+
+/* ---------------- 촬영 패널 ---------------- */
+$('#cp-scenes').innerHTML=SCENES.map(s=>`<button class="c" data-id="${s.id}">${s.t}<small>${s.s}</small></button>`).join('');
+$('#cp-scenes').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)loadScene(SCENES.find(s=>s.id===b.dataset.id))});
+$('#cp-views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
+$('#cp-btn').onclick=()=>$('#cp').classList.toggle('on');
+function updPlay(){$('#cp-play').textContent=S.playing?'⏸ 일시정지':'▶ 재생'}
+$('#cp-play').onclick=()=>{S.playing=!S.playing;updPlay()};
+$('#cp-next').onclick=()=>{nextStep()};
+$('#cp-reset').onclick=()=>loadScene(scene,true);
+const SPEEDS=[.5,1,2,4];$('#cp-speed').onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];$('#cp-speed').textContent='속도 ×'+S.speed};
+$('#cp-fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$$('#cp [data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(!S.listed)return;
+  if(a==='pump')adhoc(S.price*1.2,8,'직접: 급등 +20%',.005,'in');
+  if(a==='dump')adhoc(S.price*.65,6,'직접: 급락 −35%',.007,'in');
+  if(a==='hold')adhoc(S.price,1e9,'직접: 보합',.002)});
+$('#cp-go').onclick=()=>{const v=+$('#cp-target').value;if(v>0&&S.listed)adhoc(v,Math.min(25,4+Math.abs(v-S.price)/S.price*40),'직접: '+fmt(v)+'원으로 이동')};
+$('#cp-setclock').onclick=()=>{const v=$('#cp-clock').value.trim();if(/^\d{1,2}:\d{2}(:\d{2})?$/.test(v))S.clock=parseT(v)};
+$('#cp-setprev').onclick=()=>{const v=+$('#cp-prev').value;if(v>0)S.prev=v};
+function renderCP(){if(!$('#cp').classList.contains('on'))return;const st=S.steps[S.si];
+  $('#cp-now').innerHTML=`<b>${scene.t}</b><br>단계 ${S.si+1}/${S.steps.length}: <em>${!S.listed?'상장 대기 (카운트다운)':st?st.label:'-'}</em><br>현재가 ${fmt(Math.round(S.price))} · 시계 ${hms(S.clock)}`}
+let hidden=false;
+$('#cp-x').onclick=()=>$('#cp').classList.remove('on');
+document.addEventListener('pointerdown',e=>{if($('#cp').classList.contains('on')&&!e.target.closest('#cp')&&!e.target.closest('#cp-btn'))$('#cp').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.code==='Escape')e.target.blur();return}
+  const k=e.code;
+  if(k==='Backquote'||k==='Escape'&&$('#cp').classList.contains('on')||e.key==='`'||e.key==='₩'){k==='Escape'?$('#cp').classList.remove('on'):$('#cp').classList.toggle('on');e.preventDefault()}
+  else if(k==='Space'){S.playing=!S.playing;updPlay();e.preventDefault()}
+  else if(k==='KeyN')nextStep();
+  else if(k==='KeyR')loadScene(scene,true);
+  else if(k==='KeyH'){hidden=!hidden;$('#cp-btn').style.display=hidden?'none':'';if(hidden)$('#cp').classList.remove('on')}
+});
+window.addEventListener('resize',()=>renderAll(true));
+
+/* ---------------- 시작 ---------------- */
+const hv=(location.hash||'').replace('#','');
+const startView=['pc','app'].includes(hv)?hv:(innerWidth<700?'app':'pc');
+loadScene(SCENES[0],true);setView(startView);setApp(false);
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
