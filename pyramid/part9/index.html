@@ -53,7 +53,7 @@ document.addEventListener("click",e=>{const c=e.target.closest("#grid .card");if
 let staticItems=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
 const PALETTE=["#5b8cff","#f2a93b","#3fc68a","#e8618c","#a77bff","#37c4d6","#e2d04a","#ff7b52","#7fa3c9","#c58cff"];
-const sceneNo=s=>{const m=String(s||'').match(/\d+/);return m?+m[0]:9999;};
+const sceneNo=s=>{if(String(s||'').includes('통합'))return -1;const m=String(s||'').match(/\d+/);return m?+m[0]:9999;};
 let curScene="all";
 function render(uploaded=[]){
   const all=[...staticItems.map(x=>({...x,pinned:false})),...uploaded.map(x=>({...x,scene:x.scene,title:x.title||x.filename,filename:x.filename,url:x.url,source:"웹 업로드",pinned:!!x.pinned}))]
@@ -63,7 +63,7 @@ function render(uploaded=[]){
   const box=document.getElementById('grid'), chips=document.getElementById('chips');
   if(!all.length){box.innerHTML='<div class="grid"><div class="empty">아직 등록된 씬 자료가 없습니다.</div></div>';chips.innerHTML='';return;}
   const groups=[];const idx={};
-  all.forEach((x,i)=>{const k=sceneNo(x.scene)===9999?'기타':`${sceneNo(x.scene)}씬`;if(!(k in idx)){idx[k]=groups.length;groups.push({k,items:[]});}groups[idx[k]].items.push([x,i]);});
+  all.forEach((x,i)=>{const k=sceneNo(x.scene)===-1?String(x.scene):sceneNo(x.scene)===9999?'기타':`${sceneNo(x.scene)}씬`;if(!(k in idx)){idx[k]=groups.length;groups.push({k,items:[]});}groups[idx[k]].items.push([x,i]);});
   groups.forEach((g,gi)=>g.c=g.k==='기타'?'#7fa3c9':PALETTE[gi%PALETTE.length]);
   if(curScene!=="all"&&!(curScene in idx))curScene="all";
   chips.innerHTML=`<button class="chip ${curScene==='all'?'on':''}" data-s="all">전체 <i>${all.length}</i></button>`+groups.map(g=>`<button class="chip ${curScene===g.k?'on':''}" data-s="${esc(g.k)}" style="--c:${g.c}"><span class="dot"></span>${esc(g.k)} <i>${g.items.length}</i></button>`).join('');
