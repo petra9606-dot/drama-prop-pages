@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>달림콜 라이더 v18 · 64씬 웹 체험</title>
+<title>달림콜 라이더 v19 · 64씬 웹 체험</title>
 <link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="rider-v13.css">
 <style>
@@ -216,10 +216,10 @@
 <body class="rider-preview">
 <header class="pv-top">
   <a class="pv-back" href="../showcase/index.html">← 촬영용 앱 화면</a>
-  <div class="pv-title">달림콜 라이더 <span>v18 · 64씬</span></div>
+  <div class="pv-title">달림콜 라이더 <span>v19 · 64씬</span></div>
   <div class="pv-links">
     <a href="../showcase/index.html">화면 캡처 보기</a>
-    <a class="solid" href="../dallim-rider-v18-scene64.apk" download>v18 APK 내려받기</a>
+    <a class="solid" href="../dallim-rider-v19-scene64.apk" download>v19 APK 내려받기</a>
   </div>
 </header>
 <main class="pv-main">
@@ -240,7 +240,7 @@
   </aside>
 </main>
 <script src="phone.js"></script>
-<script src="rider-v18-cues.js?v=18"></script>
+<script src="rider-v19-cues.js?v=19"></script>
 <script>
 const cfg = {
   store: '예담손만두', address: '관악구 태희로 200-12 제일빌라 302호',
@@ -250,7 +250,7 @@ const cfg = {
   vehicle: '오토바이', film: '백서로', km: '6.1 km', mins: '약 14분', firstDelay: 6, specialGap: 5, popupMode: 'standard'
 };
 const total = cfg.callFee + cfg.bonus;
-const takeStart = 420;
+const takeStart = RIDER_CUES.takeStartSeconds;
 const st = { phase: 'waiting', seconds: takeStart, moving: false, running: false, waiting: true, routeSeconds: 0, standardVisible: false, specialVisible: false };
 let ticker = null;
 let blackTimers = [], bonusDelay = null;
@@ -522,7 +522,7 @@ function settingsScreen() {
 
 function cueGuideScreen() {
   const marker = (number,style) => `<span class="cue-marker" style="${style}">${number}</span>`;
-  return `<div class="set cue-guide"><div class="top"><button class="back" data-act="guide-back" aria-label="안내 닫기">‹</button><h3>촬영 조작 안내</h3></div><div class="help">안내를 읽는 동안 타이머는 멈춥니다.</div><div class="cue-diagram"><div class="diagram-header">달림콜</div><div class="diagram-map">지도 영역</div><div class="diagram-timer">도착 보너스 남은 시간<br><b>07:00</b><span>대기</span></div>${marker('1','left:8%;top:5%')}${marker('2','left:2%;top:17%')}${marker('4','left:16%;top:50%')}${marker('3 · 5','right:10%;bottom:4%')}${marker('6','left:2%;bottom:15%')}${marker('7','right:2%;bottom:15%')}${marker('8','left:45%;bottom:2%')}</div><div class="cue-sequence">07:00 → 06:00 → 05:00 → 04:00 → 03:00 → 02:00</div>${RIDER_CUES.guide.map(item=>`<section class="cue-item"><div class="cue-num">${item.number}</div><div><h4>${PV.esc(item.title)}</h4><div class="cue-gesture">${PV.esc(item.gesture)}</div><b>${PV.esc(item.action)}</b><p>${PV.esc(item.detail)}</p></div></section>`).join('')}</div>`;
+  return `<div class="set cue-guide"><div class="top"><button class="back" data-act="guide-back" aria-label="안내 닫기">‹</button><h3>촬영 조작 안내</h3></div><div class="help">안내를 읽는 동안 타이머는 멈춥니다.</div><div class="cue-diagram"><div class="diagram-header">달림콜</div><div class="diagram-map">지도 영역</div><div class="diagram-timer">도착 보너스 남은 시간<br><b>${PV.clock(takeStart)}</b><span>대기</span></div>${marker('1','left:8%;top:5%')}${marker('2','left:2%;top:17%')}${marker('4','left:16%;top:50%')}${marker('3 · 5','right:10%;bottom:4%')}${marker('6','left:2%;bottom:15%')}${marker('7','right:2%;bottom:15%')}${marker('8','left:45%;bottom:2%')}</div><div class="cue-sequence">${[0, 60, 120, 180].map(delta => PV.clock(takeStart - delta)).join(' → ')}</div>${RIDER_CUES.guide.map(item=>`<section class="cue-item"><div class="cue-num">${item.number}</div><div><h4>${PV.esc(item.title)}</h4><div class="cue-gesture">${PV.esc(item.gesture)}</div><b>${PV.esc(item.action)}</b><p>${PV.esc(item.detail)}</p></div></section>`).join('')}</div>`;
 }
 
 /* ── 렌더 & 조작 ────────────────────────────── */
@@ -659,7 +659,7 @@ function setPhase(next) {
 
 PV.boot({
   scenes: [
-    { id: 'waiting', label: '콜 대기 중', cap: '운행 중 버튼을 0.6초 길게 누르면 07:00에 멈춘 보너스 화면이 열립니다.' },
+    { id: 'waiting', label: '콜 대기 중', cap: `운행 중 버튼을 0.6초 길게 누르면 ${PV.clock(takeStart)}에 멈춘 보너스 화면이 열립니다.` },
     { id: 'call', label: '콜 수신 · 수락/거절', cap: '콜이 들어오면 수수료와 경로가 시트로 올라옵니다. 초록 슬라이더를 오른쪽으로 끝까지 밀면 수락, 아래 슬라이더를 왼쪽으로 밀면 거절입니다.' },
     { id: 'accepted', label: '배달 접수 확인', cap: '수락 직후 화면. 픽업·전달지와 이동거리·예상시간·배달수단이 한눈에 정리됩니다.' },
     { id: 'bonus', label: '도착 보너스 팝업', cap: '접수 완료를 누르면 10분 이내 도착 보너스가 안내되고, 확인을 누르면 타이머가 시작됩니다.' },
