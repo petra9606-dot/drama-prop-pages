@@ -25,7 +25,7 @@ export default async (req) => {
   const filename = String(m.filename || "file").replace(/[\r\n"]/g,"_");
 
   // 검색 차단 · 오프라인 지원 · 방문 통계(Google Analytics) 코드 삽입 — 촬영 소품 HTML에도 적용
-  if (type.startsWith("text/html")) data = injectBytes(data);
+  if (type.startsWith("text/html")) data = injectBytes(data, key);
   // 5MB 넘는 파일은 나눠서 보낸다 (Netlify 응답 크기 제한 대응)
   const body = data.byteLength > 5 * 1024 * 1024 ? new Response(data).body : data;
 
