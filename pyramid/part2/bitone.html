@@ -465,6 +465,7 @@
       </div>
 
       <div class="flex items-center space-x-5 text-xs text-blue-100 font-medium">
+        <time id="exchange-date" class="font-mono" datetime="2026-12-20">2026.12.20</time>
         <div class="flex items-center space-x-2 bg-[#062763] px-3 py-1.5 rounded-full border border-blue-800">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="nav-user-id" class="font-bold text-white">파라오01</span>
@@ -801,37 +802,37 @@
             <!-- 실시간 롤링 체결 리스트 -->
             <div id="live-trade-list" class="flex-1 overflow-hidden space-y-1 pt-1 font-mono text-[11px]">
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:52</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:52</span>
                 <span class="col-span-4 text-right font-bold text-[#c84a31]">18,745</span>
                 <span class="col-span-4 text-right text-gray-700">240.120</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:51</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:51</span>
                 <span class="col-span-4 text-right font-bold text-[#c84a31]">18,750</span>
                 <span class="col-span-4 text-right text-gray-700">85.000</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:49</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:49</span>
                 <span class="col-span-4 text-right font-bold text-[#1261c4]">18,740</span>
                 <span class="col-span-4 text-right text-gray-700">512.450</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:48</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:48</span>
                 <span class="col-span-4 text-right font-bold text-[#c84a31]">18,745</span>
                 <span class="col-span-4 text-right text-gray-700">190.230</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:46</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:46</span>
                 <span class="col-span-4 text-right font-bold text-[#c84a31]">18,750</span>
                 <span class="col-span-4 text-right text-gray-700">620.000</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:44</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:44</span>
                 <span class="col-span-4 text-right font-bold text-[#1261c4]">18,740</span>
                 <span class="col-span-4 text-right text-gray-700">77.890</span>
               </div>
               <div class="grid grid-cols-12 py-1 px-1 border-b border-gray-50 items-center">
-                <span class="col-span-4 text-gray-400 text-[10px]">13:17:42</span>
+                <span class="col-span-4 text-gray-400 text-[10px]">22:17:42</span>
                 <span class="col-span-4 text-right font-bold text-[#c84a31]">18,745</span>
                 <span class="col-span-4 text-right text-gray-700">310.150</span>
               </div>
@@ -1262,6 +1263,10 @@
           <span class="font-bold text-gray-900">KKE / KRW</span>
         </div>
         <div class="flex justify-between">
+          <span class="text-gray-500">체결 일시:</span>
+          <time id="success-trade-time" class="font-mono font-bold text-gray-900"></time>
+        </div>
+        <div class="flex justify-between">
           <span class="text-gray-500">체결 수량:</span>
           <span class="font-mono font-bold text-gray-900" id="success-amount">2,022,418.52 KKE (100%)</span>
         </div>
@@ -1302,6 +1307,23 @@
     let liveMarketTimer = null;
     let orderbookJitterTimer = null;
     let isLogoKorean = false;
+
+    // 2부 40씬은 송경필 체포 당일 밤. 촬영 기기의 날짜와 시간대를 사용하지 않는다.
+    const sceneDate = document.getElementById('exchange-date').dateTime;
+    const sceneStart = Date.parse(`${sceneDate}T22:17:53+09:00`);
+    const sceneEnd = Date.parse(`${sceneDate}T23:59:59+09:00`);
+    const sceneTimeFormat = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    const initialTrades = document.getElementById('live-trade-list').innerHTML;
+    let sceneStartedAt = null;
+
+    function sceneTradeTime() {
+      const now = performance.now();
+      sceneStartedAt ??= now;
+      const elapsed = now - sceneStartedAt;
+      return new Date(Math.min(sceneStart + elapsed, sceneEnd));
+    }
 
     // 로고 Aver ↔ 에이버 원터치 토글 함수
     function togglePortalLogoText() {
@@ -1547,8 +1569,7 @@
       const list = document.getElementById('live-trade-list');
       if (!list) return;
 
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      const timeStr = sceneTimeFormat.format(sceneTradeTime());
       const vol = (Math.random() * 180 + 15).toFixed(3);
       const color = isUp ? '#c84a31' : '#1261c4';
 
@@ -1568,6 +1589,7 @@
 
     // 5. 실시간 시세 및 차트 / 호가창 애니메이션 엔진
     function startLiveSimulation() {
+      sceneStartedAt ??= performance.now();
       if (liveMarketTimer) clearInterval(liveMarketTimer);
       if (orderbookJitterTimer) clearInterval(orderbookJitterTimer);
 
@@ -1730,6 +1752,10 @@
             document.getElementById('success-avg-price').innerText = `${currentKkePrice.toLocaleString()} KRW`;
             document.getElementById('success-payout-total').innerText = document.getElementById('sell-total-input').innerText || '37,910,235,157';
 
+            const tradeTime = sceneTimeFormat.format(sceneTradeTime());
+            const successTradeTime = document.getElementById('success-trade-time');
+            successTradeTime.dateTime = `${sceneDate}T${tradeTime}+09:00`;
+            successTradeTime.innerText = `${sceneDate.replaceAll('-', '.')} ${tradeTime}`;
             openModal('modal-success');
           }, 600);
         }
@@ -1764,6 +1790,8 @@
 
     // 9. 전체 초기화 (F2)
     function resetAll() {
+      sceneStartedAt = null;
+      document.getElementById('live-trade-list').innerHTML = initialTrades;
       isSoldOut = false;
       currentKkePrice = 18745;
       document.getElementById('google-home-input').value = '';
