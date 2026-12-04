@@ -17,9 +17,9 @@ function dateStaffRecord() {
 
   function refreshHireDate() {
     setText(document.getElementById("tJoin"), hireDate);
-    const row = Array.from(document.querySelectorAll("tr"))
-      .find(item => item.cells[0]?.textContent.trim() === "입사일");
-    setText(row?.cells[1]?.querySelector("b"), hireDate);
+    const label = Array.from(document.querySelectorAll("td.mut"))
+      .find(cell => cell.textContent.trim() === "입사일");
+    setText(label?.nextElementSibling?.querySelector("b"), hireDate);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
