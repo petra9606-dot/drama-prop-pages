@@ -39,7 +39,17 @@ const SCRIPT = `<script data-dw-autotype>
     var f = getFields(); var i = f ? f.indexOf(e.target) : -1;
     if (i < 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (['Enter', 'Tab', 'Escape', 'Home', 'End'].indexOf(e.key) >= 0 || e.key.indexOf('Arrow') === 0) return;
+    if (e.key === 'Enter') {
+      // 입력한 다음 엔터를 누르면 조회하기 버튼을 누른 것처럼 조회한다.
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (e.isComposing || e.repeat) return;
+      var form = e.target.form;
+      var btns = [].slice.call((form || document).querySelectorAll('button'));
+      var go = btns.filter(function (b) { return /조회하기/.test(b.textContent || ''); })[0] || (form && form.querySelector('[type="submit"]'));
+      if (go) go.click(); else if (form && form.requestSubmit) { fillAll(); form.requestSubmit(); }
+      return;
+    }
+    if (['Tab', 'Escape', 'Home', 'End'].indexOf(e.key) >= 0 || e.key.indexOf('Arrow') === 0) return;
     e.preventDefault(); e.stopImmediatePropagation(); lastKey = Date.now();
     if (e.key === 'Backspace' || e.key === 'Delete') del(i, f);
     else if (e.key.length === 1 || e.key === 'Process' || e.key === 'Unidentified') typeNext(i, f);
