@@ -2,6 +2,7 @@
 import { getStore } from "@netlify/blobs";
 import { gateAllows } from "../lib/site-gate-edge.js";
 import { renameCheongyakHome } from "../lib/cheongyak-brand.js";
+import { injectCheongyakAutoType } from "../lib/cheongyak-autotype.js";
 
 let cache = { at: 0, map: null };
 
@@ -25,7 +26,7 @@ export default async (request) => {
     // without discarding the custom form, winner animation or staff controls.
     if (request.method === "GET" && path === "/pyramid/part1/cheongyak/index.html" &&
         (!o.contentType || /text\/html/i.test(o.contentType))) {
-      body = renameCheongyakHome(await new Response(body).text());
+      body = injectCheongyakAutoType(renameCheongyakHome(await new Response(body).text()));
     }
     return new Response(request.method === "HEAD" ? null : body, {
       headers: {
