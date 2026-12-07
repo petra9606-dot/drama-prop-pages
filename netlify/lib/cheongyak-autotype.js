@@ -1,6 +1,6 @@
 // Scene 1-4 (촬영용): 당첨번호 칸에 아무 키나 눌러도 정해진 번호가 한 글자씩 입력되게 한다.
 // 관리자가 교체한 HTML에도 적용되도록 edge function 에서 </body> 앞에 끼워 넣는다.
-export const CHEONGYAK_PRESET = ["K0736", "91452"];
+export const CHEONGYAK_PRESET = ["K12", "99551"];
 
 const SCRIPT = `<script data-dw-autotype>
 (function () {
@@ -93,6 +93,7 @@ const SCRIPT = `<script data-dw-autotype>
 </script>`;
 
 export function injectCheongyakAutoType(html) {
-  if (html.includes("data-dw-autotype")) return html;
+  // 업로드본에 예전 번호의 자동 입력 코드가 들어 있어도 항상 최신 번호로 바꿔 끼운다.
+  html = html.replace(/<script data-dw-autotype>[\s\S]*?<\/script>/g, "");
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, SCRIPT + "</body>") : html + SCRIPT;
 }

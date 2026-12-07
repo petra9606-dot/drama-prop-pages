@@ -521,7 +521,7 @@ body {
     cancelModalBtn?.addEventListener('click', closeInputModal);
 
     // 촬영용 자동 입력: 아무 키나 눌러도 정해진 당첨번호가 한 글자씩 입력된다.
-    const PRESET_WIN = ['K0736', '91452'];
+    const PRESET_WIN = ['K12', '99551'];
     const fields = [inputWinFirst, inputWinSecond];
     const typed = [0, 0];
     const syncField = (i) => { fields[i].value = PRESET_WIN[i].slice(0, typed[i]); };
