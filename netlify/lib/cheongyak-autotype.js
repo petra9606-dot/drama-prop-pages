@@ -6,6 +6,8 @@ const SCRIPT = `<script data-dw-autotype>
 (function () {
   if (window.__dwAutoType) return; window.__dwAutoType = true;
   var PRESET = ${JSON.stringify(CHEONGYAK_PRESET)};
+  var lastKey = 0; // 키보드 keydown 으로 이미 한 글자 넣었는지 구분
+  function noKey() { return Date.now() - lastKey > 80; }
 
   function getFields() {
     var a = document.getElementById('input-win-first');
@@ -38,21 +40,29 @@ const SCRIPT = `<script data-dw-autotype>
     if (i < 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (['Enter', 'Tab', 'Escape', 'Home', 'End'].indexOf(e.key) >= 0 || e.key.indexOf('Arrow') === 0) return;
-    e.preventDefault(); e.stopImmediatePropagation();
+    e.preventDefault(); e.stopImmediatePropagation(); lastKey = Date.now();
     if (e.key === 'Backspace' || e.key === 'Delete') del(i, f);
     else if (e.key.length === 1 || e.key === 'Process' || e.key === 'Unidentified') typeNext(i, f);
   }, true);
 
   document.addEventListener('beforeinput', function (e) {
-    if (idx(e.target) < 0) return;
-    if (e.inputType && e.inputType.indexOf('insert') === 0 && e.cancelable) e.preventDefault();
+    var f = getFields(); var i = f ? f.indexOf(e.target) : -1;
+    if (i < 0) return;
+    if (e.inputType && e.inputType.indexOf('insert') === 0 && e.cancelable) {
+      e.preventDefault();
+      if (noKey()) typeNext(i, f); // keydown 없이 글자만 들어오는 키보드(모바일 등)
+    } else if (e.inputType && e.inputType.indexOf('delete') === 0 && e.cancelable && noKey()) {
+      e.preventDefault(); del(i, f);
+    }
   }, true);
 
   document.addEventListener('input', function (e) {
     var f = getFields(); var i = f ? f.indexOf(e.target) : -1;
     if (i < 0 || e.isComposing) return;
     // 한글 입력기·모바일 키보드로 끼어든 글자는 지우고 정해진 번호만 남긴다.
+    var extra = f[i].value.length > count(i, f);
     sync(i, f);
+    if (extra && noKey()) typeNext(i, f);
   }, true);
 
   document.addEventListener('compositionend', function (e) {
