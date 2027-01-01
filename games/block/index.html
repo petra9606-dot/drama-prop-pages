@@ -82,7 +82,7 @@ tr.me td{color:var(--hot);font-weight:800}
 @media (max-width:820px),(pointer:coarse){
   #side{display:contents}#side #chat{display:none}.dead #side #chat{display:flex;width:100%;max-width:480px;max-height:none;flex:1;min-height:0}.dead #side #clog{height:0;flex:1;min-height:60px}
   #game{flex-direction:column;gap:8px;padding:6px 6px max(6px,env(safe-area-inset-bottom));justify-content:flex-start;align-items:center}
-  #opp{order:-1;display:flex;gap:3px;max-width:calc(100% - 70px);align-self:flex-start;overflow-x:auto}
+  #opp{order:-1;display:flex;min-height:40px;gap:3px;max-width:calc(100% - 70px);align-self:flex-start;overflow-x:auto}
   .op{padding:3px;flex:none}.op canvas{width:29px;height:58px}.op .n{width:29px;font-size:10px;margin-bottom:2px}.op .k{font-size:10px;margin-top:1px}.op.ko::after{font-size:15px}
   #me{grid-template-columns:58px auto 58px;gap:8px}.cv{width:58px}.stat{margin-top:7px}.stat b{font-size:19px}#time{font-size:19px!important}
   #code{font-size:31px;letter-spacing:.06em}.op.out::after{font-size:12px;white-space:nowrap}
@@ -112,7 +112,7 @@ tr.me td{color:var(--hot);font-weight:800}
   <div class="row" id="hostbox"><button class="main" id="start">시작</button></div>
   <p id="lmsg"></p>
   <details><summary>조작법과 규칙</summary><div class="keys" style="margin:10px 0"><b>← →</b><span>이동</span><b>↑ / X, Z</b><span>오른쪽, 왼쪽 회전</span><b>↓, Space</b><span>빨리 내리기, 바로 떨어뜨리기</span><b>C / Shift</b><span>블록 보관</span><b>상대 클릭</b><span>그 사람만 공격 (다시 누르면 무작위)</span></div>
-  <p class="small">줄을 지우면 지운 만큼 바로 공격합니다. 공격이 오면 왼쪽 빨간 막대가 차고, 1.2초 안에 줄을 지우면 막습니다. 못 막으면 회색 줄이 올라옵니다. 빨간 폭탄 바로 위에 블록을 놓으면 그 줄이 터집니다. 3분이 지나면 모두에게 회색 줄이 계속 올라옵니다.</p></details>
+  <p class="small">줄을 지우면 지운 만큼 바로 공격합니다. 공격이 오면 왼쪽 빨간 막대가 차고, 1.2초 안에 줄을 지우면 막습니다. 못 막으면 회색 줄이 올라옵니다. 빨간 폭탄 바로 위에 블록을 놓으면 그 줄이 터집니다. 20초마다 레벨이 올라 블록이 빨라집니다. 3분이 지나면 모두에게 회색 줄이 계속 올라옵니다.</p></details>
   <button id="leave">나가기</button>
 </div><div class="box slot" id="slotL"><div id="chat"><p class="lab">채팅</p><div id="clog" role="log"></div><form id="cf"><input id="cin" maxlength="80" placeholder="메시지" aria-label="메시지" autocomplete="off"><button>보내기</button></form></div></div></div></section>
 
@@ -120,6 +120,7 @@ tr.me td{color:var(--hot);font-weight:800}
   <div id="me">
     <div><p class="lab">보관</p><canvas class="cv" id="hold" width="168" height="130"></canvas>
       <div class="stat"><p class="lab">시간</p><b id="time">0:00</b></div>
+      <div class="stat"><p class="lab">레벨</p><b id="lv">1</b></div>
       <div class="stat"><p class="lab">KO</p><b id="sk">0</b></div>
       <div class="stat"><p class="lab">보낸 줄</p><b id="ss">0</b></div></div>
     <div id="wrap"><canvas id="bd"></canvas><div id="pend"></div><div id="warn"></div><div id="pop"></div><div id="big"></div></div>
@@ -302,10 +303,12 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 const blank=()=>Array(W).fill(0);
 
 /* ---------- 경기 ---------- */
+// 20초마다 레벨이 오르고 떨어지는 속도(한 칸당 ms)가 빨라진다: 618, 473, 355, 262, 190, 135, 94, 64, 43, 30
+const LVL=20000,grav=l=>Math.max(30,1000*Math.pow(.8-(l+1)*.007,l+1));
 const GUARD=1200,LATE=180000;   // 방어 시간, 막판 시작(ms)
 function begin(m){
   const ids=m.p.slice(0,MAX);
-  G={gid:String(m.g).slice(0,8),time:0,late:LATE,rnd:rng(m.seed),b:Array.from({length:H},blank),q:[],cur:null,hold:0,held:false,pend:[],last:null,
+  G={gid:String(m.g).slice(0,8),time:0,lv:1,late:LATE,rnd:rng(m.seed),b:Array.from({length:H},blank),q:[],cur:null,hold:0,held:false,pend:[],last:null,
     ko:0,sent:0,combo:-1,b2b:false,state:"wait",over:false,acc:0,lockT:0,resets:0,spin:false,lock:null,target:null,ops:new Map(),t0:performance.now()+3200,dirty:true};
   $("opp").textContent="";
   for(const id of ids){if(id===ID)continue;const p=peers.get(id);
@@ -316,8 +319,7 @@ function begin(m){
     const o={id,name:n.textContent,el,c,kEl:k,b:"0".repeat(200),ko:0,sent:0,time:0,out:false,gone:false};
     el.onclick=()=>{el.blur();if(!G||o.out)return;G.lock=G.lock===id?null:id;pick()};
     G.ops.set(id,o);drawOp(o)}
-  $("opp").style.display=G.ops.size?"":"none";
-  $("wrap").className="";say("","경기 시작! "+ids.length+"명");$("big").textContent="";$("pop").style.opacity=0;keys.clear();fill();pick();pendBar();stats();show("game");document.activeElement?.blur?.();size();hi();
+  $("wrap").className="";say("","경기 시작! "+ids.length+"명");$("lv").textContent=1;$("big").textContent="";$("pop").style.opacity=0;keys.clear();fill();pick();pendBar();stats();show("game");document.activeElement?.blur?.();size();hi();
 }
 function fill(){while(G.q.length<7){const a=[1,2,3,4,5,6,7];for(let i=6;i>0;i--){const j=Math.floor(G.rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}G.q.push(...a)}}
 function pick(){const l=[...G.ops.values()].filter(o=>!o.out);G.target=G.lock||(l.length?l[Math.floor(Math.random()*l.length)].id:null);
@@ -327,7 +329,7 @@ const mat=c=>ROT[c.t][c.r];
 function spawn(t){
   if(!t){t=G.q.shift();fill();G.held=false}
   const s=ROT[t][0].length;G.cur={t,r:0,x:Math.floor((W-s)/2),y:t===1?0:0};G.acc=0;G.lockT=0;G.resets=0;G.spin=false;G.dirty=true;
-  if(hit(mat(G.cur),G.cur.x,G.cur.y))topout();
+  if(hit(mat(G.cur),G.cur.x,G.cur.y))topout();else down();
 }
 function touched(){G.dirty=true;if(G.resets<15&&G.lockT){G.lockT=0;G.resets++}}
 function move(dx){const c=G.cur;if(!c||hit(mat(c),c.x+dx,c.y))return false;c.x+=dx;G.spin=false;touched();return true}
@@ -437,10 +439,11 @@ setInterval(()=>{
   if(G.state!=="play")return;
   while(G.pend.length&&G.pend[0].at<=now){const p=G.pend.shift();pendBar();rise(p.n,p.f);if(!G||G.state!=="play")return}
   if(G.pend.length)$("pend").classList.toggle("hot",G.pend[0].at-now<500);
+  const lv=Math.floor(el/LVL)+1;if(lv>G.lv){G.lv=lv;$('lv').textContent=lv;if(lv<=10){pop('레벨 '+lv+'\n속도 업!');snd(600,.1,.05,'triangle');setTimeout(()=>snd(900,.14,.05,'triangle'),90)}}
   if(G.ops.size&&el>=G.late){if(G.late===LATE)pop("막판!\n줄이 계속 올라옵니다");G.late+=7000;rise(1,"");if(G.state!=="play")return}
   for(const[a,at]of[...keys])if(now>=at){if(a==="D"){let n=at;while(n<=now&&down())n+=35;keys.set(a,now+35)}else{let n=at;while(n<=now&&move(a==="L"?-1:1))n+=35;keys.set(a,now+35)}}
   if(!G.cur)return;
-  const g=Math.max(45,900*Math.pow(.99,el/1000));G.acc+=dt;while(G.acc>=g){G.acc-=g;if(!down())break}
+  const g=grav(G.lv);G.acc+=dt;while(G.acc>=g){G.acc-=g;if(!down())break}
   const c=G.cur;if(hit(mat(c),c.x,c.y+1)){G.lockT+=dt;if(G.lockT>=500)lockP()}
 },16);
 
