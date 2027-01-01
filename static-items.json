@@ -56,6 +56,6 @@
     {"id":"app-rider","title":"달림 라이더","filename":"dallim-rider-v10-schedule-route.apk","url":"/apps/preview/rider.html"},
     {"id":"app-nav","title":"길봄 내비","filename":"gilbom-nav-v9-offline.apk","url":"/apps/preview/gilbom-v9.html"},
     {"id":"app-mail","title":"촬영용 메일 앱","filename":"disolve-mail-remote-v1.apk","url":"/apps/preview/mail.html"},
-    {"id":"app-chat","title":"모아챗","filename":"moa-chat-v8-pyramid.apk","url":"/pyramid/part1/moachat.html","changedAt":"2027-01-01T18:00:00+09:00","changeType":"updated","changeNote":"v8 APK · 장면마다 지난 대화와 채팅 목록 채움 · 날짜 수정"}
+    {"id":"app-chat","title":"모아챗","filename":"moa-chat-v8-pyramid.apk","url":"/pyramid/part1/moachat.html","changedAt":"2027-01-01T16:25:00+09:00","changeType":"updated","changeNote":"v8 APK · 장면마다 지난 대화와 채팅 목록 채움 · 날짜 수정"}
   ]
 }
