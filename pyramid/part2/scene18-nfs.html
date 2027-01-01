@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>구조물 붕괴 감정</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#20252b;color:#dfe5ea;display:flex;flex-direction:column;font-size:14px}
+header{height:44px;flex:none;background:#2c333b;display:flex;align-items:center;padding:0 18px;gap:20px;border-bottom:1px solid #12161a}header b{font-size:16px}header span{color:#9fabb7}header .r{margin-left:auto}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 410px;grid-template-rows:1fr auto;gap:1px;background:#12161a}
+.p{background:#262c33;min-height:0;position:relative;display:flex;flex-direction:column}.p h3{font-size:13px;font-weight:600;color:#b4bfca;padding:11px 16px;border-bottom:1px solid #1a1f24}
+canvas{width:100%;flex:1;min-height:0;display:block}.side{padding:0}.ch{height:190px;flex:none}
+table{width:100%;border-collapse:collapse}td{padding:12px 16px;border-bottom:1px solid #1d2228;font-size:15px}td:last-child{text-align:right;font-weight:600}td.h{color:#ff8a62}
+.res{grid-column:1/-1;background:#1a1f24;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:22px 30px;min-height:152px}.res .l{color:#9fabb7;font-size:18px}.res .v{font-size:clamp(34px,5vw,70px);font-weight:800;letter-spacing:-.045em;color:#ff6b3d;line-height:1.15}.res .s{color:#b4bfca;font-size:15px;text-align:right;line-height:1.7}
+.res.w .v{color:#dfe5ea;font-size:30px;font-weight:600}.bar{height:6px;background:#39424b;margin-top:14px}.bar i{display:block;height:100%;background:#5d9ad6;width:0}.res:not(.w) .bar{display:none}
+</style></head><body><header><b>구조물 붕괴 감정</b><span id="cn"></span><span class="r num" id="dt"></span></header>
+<main><section class="p"><h3>붕괴 과정 재현</h3><canvas id="b"></canvas></section><section class="p side"><h3>지하층 기둥별 하중 변화</h3><canvas class="ch" id="g"></canvas><h3>감정 항목</h3><table id="tb"></table></section>
+<section class="res w" id="res"><div class="l">감정 결과</div><div><div class="v" id="v"></div><div class="bar"><i id="bar"></i></div></div><div class="s" id="s"></div></section></main>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,get,esc}=PK;let t=0,last=0,done=false,run=false;
+const T=()=>get('sec');
+function texts(){$('#cn').textContent=get('case');$('#dt').textContent=get('date');$('#s').innerHTML=esc(get('by')).replace(/\n/g,'<br>');const k=Math.min(1,t/T());$('#tb').innerHTML=get('items').split('\n').filter(Boolean).map((l,i,a)=>{const[x,y,h]=l.split('|'),on=k>=(i+1)/(a.length+1);return`<tr><td>${esc(x)}</td><td class="${h&&on?'h':''}">${on?esc(y):'분석 중'}</td></tr>`}).join('')}
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);return[g,r.width,r.height]}
+function building(k){const[g,w,h]=fit($('#b'));const s=Math.min(w/9.5,h/8.2),cx=w*.5,gy=h*.86;const P=(x,y,z)=>[cx+(x-y)*s*.86,gy+(x+y)*s*.3-z*s];
+ const ln=(a,b,c,l)=>{g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
+ g.globalAlpha=.25;for(let i=-4;i<=4;i++){ln(P(i,-4,0),P(i,4,0),'#7d8b99',1);ln(P(-4,i,0),P(4,i,0),'#7d8b99',1)}g.globalAlpha=1;
+ const c=Math.max(0,Math.min(1,(k-.3)/.6)),e=c*c,F=5,H=1.18,xs=[-1.8,0,1.8],ys=[-1.3,1.3];
+ const z=f=>{const z0=f*H;if(f===0)return 0;const drop=e*(f*H-.16*f);return z0-drop},tilt=f=>e*.35*Math.sin(f*2.1);
+ const pt=(x,y,f)=>P(x+tilt(f)*(f?1:0),y+tilt(f+1)*.5*(f?1:0),z(f)+(f?x*e*.13*(f%2?1:-1):0));
+ for(let f=0;f<F;f++){ys.forEach((y,yi)=>xs.forEach((x,xi)=>{const bad=f===0&&!(xi===1&&yi===0),cut=bad&&k>.12+.035*(xi+yi*3);const a=pt(x,y,f),b=pt(x,y,f+1);
+   if(cut){const m=(p,q,r)=>[p[0]+(q[0]-p[0])*r,p[1]+(q[1]-p[1])*r];ln(a,m(a,b,.3),'#ff6b3d',5);ln(m(a,b,.7),b,'#ff6b3d',5);const q=m(a,b,.5);g.fillStyle='rgba(255,107,61,.28)';g.beginPath();g.arc(...q,10+4*Math.sin(performance.now()/160+xi),0,7);g.fill()}
+   else ln(a,b,f===0?'#8fb7de':'#b9c6d2',f===0?4:2.5)}));
+  const q=[pt(-1.8,-1.3,f+1),pt(1.8,-1.3,f+1),pt(1.8,1.3,f+1),pt(-1.8,1.3,f+1)];g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=`rgba(112,137,162,${.2+.1*e})`;g.fill();g.strokeStyle='#cbd6e0';g.lineWidth=1.6;g.stroke()}
+ g.fillStyle='#ff8a62';g.font='600 15px sans-serif';if(k>.3)g.fillText('지하층 내력기둥 5곳 동시 파단',22,h-22)}
+function graph(k){const[g,w,h]=fit($('#g')),m=16;g.strokeStyle='#39424b';for(let i=0;i<4;i++){g.beginPath();g.moveTo(m,m+i*(h-2*m)/3);g.lineTo(w-m,m+i*(h-2*m)/3);g.stroke()}
+ const N=120,mx=Math.floor(N*Math.min(1,k*1.15));for(let c=0;c<6;c++){g.beginPath();g.strokeStyle=c===1?'#8fb7de':'#ff8a62';g.lineWidth=2;for(let i=0;i<=mx;i++){const u=i/N;let v=.55+.05*c+.025*Math.sin(i*.5+c*2);if(u>.45)v=c===1?Math.min(.97,v+(u-.45)*6):Math.max(.05,v-(u-.45)*9);if(c===1&&u>.55)v=Math.max(.05,.97-(u-.55)*7);const x=m+u*(w-2*m),y=h-m-v*(h-2*m);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
+function loop(n){if(run){t+=(n-last)/1000;if(t>=T()){t=T();run=false;finish()}texts()}last=n;const k=Math.min(1,t/T());$('#bar').style.width=k*100+'%';if(!done)$('#v').textContent=`분석 중 ${Math.floor(k*100)}%`;building(k);graph(k);requestAnimationFrame(loop)}
+function finish(){t=T();run=false;done=true;$('#res').classList.remove('w');$('#v').textContent=get('res');texts()}
+function start(){done=false;t=0;run=true;$('#res').classList.add('w');texts()}
+function reset(){done=false;t=0;run=false;$('#res').classList.add('w');texts()}
+PK.init({key:'dw-p2s18-nfs',title:'2부 18씬 국과수',fields:[{id:'res',label:'결과 문구',def:'고의적 붕괴로 추정'},{id:'case',label:'사건명',def:'보광시 상가건물 붕괴 사건'},{id:'date',label:'날짜',def:'2019-03-14'},{id:'by',label:'오른쪽 글',type:'area',def:'국립과학수사연구원\n감정번호 2019-C-0382'},{id:'sec',label:'분석 시간 (초)',type:'num',def:6},{id:'items',label:'감정 항목 (항목|결과|1이면 강조)',type:'area',def:'내력기둥 파단 형태|동시 파단|1\n파단면 잔류물|폭파 흔적 검출|1\n자연 노후 가능성|낮음\n붕괴 방향|수직 하강'}],
+actions:[{label:'분석 시작',fn:start},{label:'바로 결과 화면',fn:finish}],onChange:()=>{texts();if(done)$('#v').textContent=get('res')},reset,onKey:e=>{if(e.code==='Space'||e.key==='Enter'){done?reset():run?finish():start();return true}},help:'Space: 분석 시작 → 바로 결과 → 처음으로'});
+document.addEventListener('click',e=>{if(!e.target.closest('#pk')&&!run&&!done)start()});
+finish();requestAnimationFrame(loop);
+</script></body></html>

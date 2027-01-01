@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0f0f12"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><title>뷰온</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#0f0f12;color:#f2f2f4}
+.ap{height:100dvh;display:grid;grid-template:56px 1fr/1fr 400px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:0 24px}header .lg{font-weight:900;font-size:23px;letter-spacing:-.06em}header .lg i{font-style:normal;color:#ff4d5e}header .q{width:min(520px,40vw);margin:0 auto;background:#1d1d22;border-radius:20px;padding:10px 18px;color:#8f8f9a;font-size:14px}header .me{width:34px;height:34px;border-radius:50%;background:#54607a}
+.mn{min-height:0;overflow:auto;padding:0 20px 24px 24px}.mn::-webkit-scrollbar,.cl::-webkit-scrollbar{width:0}
+.stg{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 180px);background:#0a0d14;overflow:hidden;--w:100vw}
+.stg canvas{position:absolute;inset:0;width:100%;height:100%}.stg .full{position:absolute;inset:0;display:none}.stg.g .full{display:block}.stg.g canvas,.stg.g .cam,.stg.g .bn,.stg.g .pxb{display:none}
+.cam{position:absolute;right:0;bottom:12%;width:38%;height:66%}.bn{position:absolute;left:0;right:0;bottom:0;height:12%;background:var(--c);color:#fff;display:flex;align-items:center;padding:0 2%;font-weight:900;font-size:calc(var(--w)*.032);letter-spacing:-.05em;white-space:nowrap;overflow:hidden}
+.pxb{position:absolute;left:2%;top:3.5%;font-weight:800;line-height:1.15}.pxb span{display:block;font-size:calc(var(--w)*.024);color:#cfd5e2}.pxb b{font-size:calc(var(--w)*.06);letter-spacing:-.04em}.pxb em{font-style:normal;font-size:calc(var(--w)*.03);margin-left:.5em}
+.don{position:absolute;left:50%;top:8%;transform:translate(-50%,-140%);background:rgba(12,14,20,.88);border:2px solid var(--c);border-radius:10px;padding:.7em 1.3em;font-size:calc(var(--w)*.022);font-weight:700;text-align:center;transition:transform .35s,opacity .2s;opacity:0;white-space:nowrap}.don.on{opacity:1;transform:translate(-50%,0)}.don b{color:#ffd24a}
+.ui{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85) 45%);opacity:0;transition:opacity .2s}.ui.on{opacity:1}.ui .tr{height:4px;background:rgba(255,255,255,.35);margin-bottom:9px}.ui .tr i{display:block;height:100%;background:#ff3347}.ui .r{display:flex;align-items:center;gap:14px;font-size:13px;text-shadow:0 1px 3px #000}.ui svg{width:22px;fill:#fff}
+.big{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(0,0,0,.6);display:none;place-items:center}.big.on{display:grid}.big svg{width:38px;fill:#fff}
+.tt{font-size:21px;font-weight:700;margin:14px 0 10px;letter-spacing:-.025em;line-height:1.35}.ch{display:flex;align-items:center;gap:12px}.ch .a{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.ch b{display:block;font-size:16px}.ch small{color:#a3a3ae;font-size:13px}.ch .sb{background:#f2f2f4;color:#111;border-radius:20px;padding:9px 18px;font-size:14px;font-weight:700;margin-left:10px}.ch .lk{margin-left:auto;display:flex;gap:8px}.ch .lk span{background:#25252b;border-radius:20px;padding:9px 16px;font-size:14px;white-space:nowrap}
+.live{background:#e1263a;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:800}
+.ds{background:#1b1b20;border-radius:10px;padding:13px 16px;margin-top:14px;font-size:14px;line-height:1.6;color:#d4d4dc;white-space:pre-line}
+.ct{min-height:0;margin:0 20px 20px 0;border:1px solid #2c2c33;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}.ct h3{font-size:15px;padding:13px 16px;border-bottom:1px solid #2c2c33;flex:none;display:flex;justify-content:space-between}.ct h3 span{color:#a3a3ae;font-weight:400;font-size:13px}
+.cl{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 16px}.m{padding:5px 0;font-size:14.500px;line-height:1.45;word-break:break-all}.m b{font-weight:600;margin-right:8px;color:#a9b0bf}.m.d{background:var(--c);border-radius:8px;padding:9px 12px;margin:5px 0;font-weight:600}.m.d b{color:#fff}.ip{flex:none;border-top:1px solid #2c2c33;padding:11px 14px}.ip div{background:#212127;border-radius:20px;padding:10px 16px;color:#85858f;font-size:14px}
+@media(max-width:820px){.ap{grid-template:auto auto 1fr/1fr;max-width:480px;margin:auto}header{display:none}.mn{padding:env(safe-area-inset-top) 0 12px;overflow:visible}.tt,.ch{margin-left:14px;margin-right:14px}.tt{font-size:17px;margin-top:12px}.ds,.ch .lk{display:none}.ch .sb{margin-left:auto}.ct{margin:0;border-radius:0;border-width:1px 0 0}.ap{grid-template-rows:auto 1fr}}
+@media(orientation:landscape) and (max-height:500px){.ap{display:block}.stg{position:fixed;inset:0;max-height:none;aspect-ratio:auto;height:100dvh}.ct,.tt,.ch{display:none}}
+</style></head><body><div class="ap"><header><div class="lg">뷰온<i>.</i></div><div class="q">검색</div><div class="me"></div></header>
+<div class="mn"><div class="stg" id="stg"><canvas id="cv"></canvas><div class="cam pk-slot" data-slot="cam"></div><div class="pxb num"><span id="cn"></span><b id="px"></b><em id="pc"></em></div><div class="bn" id="bn"></div><div class="full pk-slot" data-slot="full"></div><div class="don" id="don"></div><div class="big" id="big"><svg viewBox="0 0 24 24"><path d="M7 4.500l13 7.500-13 7.500z"/></svg></div><div class="ui" id="ui"><div class="tr"><i id="bar"></i></div><div class="r num"><span id="pp"></span><span id="tm"></span></div></div></div>
+<div class="tt" id="tt"></div><div class="ch"><div class="a" id="av"></div><div><b id="nm"></b><small id="sb"></small></div><button class="sb">구독</button><div class="lk"><span id="lk"></span><span>공유</span><span>저장</span></div></div><div class="ds" id="ds"></div></div>
+<aside class="ct"><h3><em style="font-style:normal" id="cth"></em><span id="vw" class="num"></span></h3><div class="cl" id="cl"></div><div class="ip"><div>메시지 입력</div></div></aside></div>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,get,esc}=PK;
+const S={'7-9-1':{k:'a',c:'#d8342b',from:1240,to:1480,d:40,mood:'up'},'7-9-2':{k:'b',c:'#6a3df0',from:1330,to:1480,d:30,mood:'up'},'7-9-3':{k:'c',c:'#0c8f5b',from:1390,to:1480,d:25,mood:'up'},'7-9-4':{k:'a',c:'#d8342b',from:1480,to:1240,d:7,mood:'down'},'8-17-1':{k:'d',c:'#d8342b',from:1780,to:3050,d:60,mood:'up'},'8-17-2':{k:'e',c:'#d8342b',from:10700,to:14400,d:60,mood:'up'},'8-17-3':{k:'e',c:'#d8342b',from:14400,to:829,d:8,mood:'down'},'8-47':{k:'f',c:'#2a6fd6',from:412,to:806,d:45,mood:'up',vod:1}};
+const SAY={up:['가즈아아아','오늘 무조건 간다','지금 들어가도 되나요?','형님 믿고 들어갔습니다','풀매수 완료','와 벌써 이만큼 올랐네','목표가 얼마예요','대박 대박 대박','어제 산 사람이 승자','적금 깼습니다 가자','엄마 나 성공했어','이거 실화냐','떡상 중','오늘 치킨 먹는다','안 산 사람 없지?','조금만 더 더 더','심장 떨려서 못 보겠다','방장님 사랑합니다','ㅋㅋㅋㅋㅋㅋㅋㅋ','계속 오른다 미쳤다'],down:['어?','왜 떨어져요','이거 뭐예요','방장님 대답 좀','팔아야 돼요?','안 팔려요','내 돈 어떡해','살려주세요','아니 갑자기 왜','버티면 오르죠?','전재산인데','설명 좀 해주세요','사기 아니야 이거?','제발','아 진짜 망했다','방장 어디 갔어','ㅠㅠㅠㅠㅠㅠ','어제 대출받았는데']};
+const WHO=['새벽별','한방인생','코린이3일차','부자될거야','민트초코','돈벌자','직장인K','용맘','불기둥','존버장인','캔들요정','오늘도출근','강릉갈매기','반포가자','김대리','월급루팡','노을','두둥실','행운가득','라면한개'];
+let id='7-9-1',s=S[id],t=0,last=performance.now(),play=true,pr=[],price=0,noise=0,chatT=0,donT=0,hist=0,uiT;
+const f=k=>get(s.k+'_'+k)||'',n0=n=>Math.round(n).toLocaleString('ko-KR');
+function texts(){document.documentElement.style.setProperty('--c',s.c);document.title=f('title')+' - 뷰온';$('#tt').textContent=f('title');$('#nm').textContent=f('name');$('#sb').textContent='구독자 '+f('subs');$('#av').textContent=(f('name')||' ')[0];$('#bn').textContent=f('ban');$('#ds').innerHTML=(s.vod?`조회수 ${esc(f('view'))}회\n`:'')+esc(f('desc'));$('#lk').textContent='좋아요 '+f('like');$('#cn').textContent=f('coin')+' / KRW';$('#stg').classList.toggle('g',get('mode')==='full');$('#cth').textContent=s.vod?'실시간 채팅 다시보기':'실시간 채팅';$('#vw').textContent=s.vod?'':'시청자 '+f('view')+'명';$('#pp').innerHTML=s.vod?'':'<span class="live">LIVE</span>'}
+function size(){$('#stg').style.setProperty('--w',$('#stg').offsetWidth+'px')}new ResizeObserver(size).observe($('#stg'));
+function msg(x){if(!x){const a=SAY[s.mood];x=[WHO[Math.random()*WHO.length|0],a[Math.random()*a.length|0]]}const d=document.createElement('div');d.className='m'+(x[2]?' d':'');d.innerHTML=`<b>${esc(x[0])}</b>${x[2]?esc(x[2])+' ':''}${esc(x[1])}`;$('#cl').append(d);while($('#cl').children.length>40)$('#cl').firstChild.remove()}
+function don(){const w=WHO[Math.random()*WHO.length|0],a=['10,000원','50,000원','100,000원','5,000원'][Math.random()*4|0];$('#don').innerHTML=`<b>${w}</b>님 <b>${a}</b> 후원`;$('#don').classList.add('on');setTimeout(()=>$('#don').classList.remove('on'),2600);msg([w,'',a+' 후원'])}
+function go(k){id=k;s=S[k];t=0;noise=0;play=true;pr=[];let p=s.from*(s.mood==='down'?.8:.965);for(let i=0;i<70;i++){const g=s.mood==='down'?s.from*(.8+.2*i/69):s.from*(.965+.035*i/69),o=p;p=g*(1+(Math.random()-.5)*.012);pr.push([o,Math.max(o,p)*(1+Math.random()*.004),Math.min(o,p)*(1-Math.random()*.004),p])}price=s.from;pr.push([price,price,price,price]);hist=0;$('#cl').innerHTML='';for(let i=0;i<14;i++)msg();try{history.replaceState(null,'','#'+k)}catch(e){}texts();media();$('#big').classList.remove('on')}
+function media(){['cam','full'].forEach(x=>{const v=PK.video(x);if(v)play?v.play().catch(()=>{}):v.pause()})}
+function setPlay(p){play=p;last=performance.now();$('#big').classList.toggle('on',!p);media();ui()}
+function ui(){$('#ui').classList.add('on');clearTimeout(uiT);if(play)uiT=setTimeout(()=>$('#ui').classList.remove('on'),1800)}
+function draw(){const c=$('#cv'),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width||get('mode')==='full')return;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);const w=r.width*.61,h=r.height*.88,top=h*.24,n=46,a=pr.slice(-n);let hi=Math.max(...a.map(x=>x[1])),lo=Math.min(...a.map(x=>x[2]));const q=(hi-lo)*.08||1;hi+=q;lo-=q;const Y=v=>top+(hi-v)/(hi-lo)*(h-top-10),cw=(w-r.width*.075)/n;g.fillStyle='#10151f';g.fillRect(0,0,r.width,r.height);g.font=`${Math.max(9,r.width*.013)}px sans-serif`;
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*(i+.5)/5;g.strokeStyle='#202838';g.beginPath();g.moveTo(0,Y(v));g.lineTo(w-r.width*.07,Y(v));g.stroke();g.fillStyle='#8993a8';g.fillText(n0(v),w-r.width*.064,Y(v)+4)}
+ a.forEach((x,i)=>{g.fillStyle=g.strokeStyle=x[3]>=x[0]?'#ff4757':'#3f86ff';const X=6+i*cw;g.beginPath();g.moveTo(X+cw*.35,Y(x[1]));g.lineTo(X+cw*.35,Y(x[2]));g.stroke();const y=Y(Math.max(x[0],x[3]));g.fillRect(X,y,cw*.7,Math.max(1.5,Math.abs(Y(x[0])-Y(x[3]))))})}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(play){t+=dt;const k=Math.min(1,t/s.d),e=s.mood==='down'?k*k*(3-2*k):k;noise=noise*.93+(Math.random()-.5)*.0022;price=(s.from+(s.to-s.from)*e)*(1+noise*(s.mood==='down'?3:1));const c=pr[pr.length-1];c[3]=price;c[1]=Math.max(c[1],price);c[2]=Math.min(c[2],price);hist+=dt;if(hist>(s.mood==='down'?.45:1.1)){hist=0;pr.push([price,price,price,price]);if(pr.length>160)pr.shift()}
+  chatT+=dt;if(chatT>1/(get('spd')*(s.mood==='down'?1.8:1))){chatT=0;msg()}if(get('don')&&s.mood==='up'){donT+=dt;if(donT>9){donT=0;don()}}}
+ const b=s.mood==='down'?s.from:+f('base')||s.from,p=(price-b)/b*100;$('#px').textContent=n0(price);$('#pc').textContent=(p>=0?'+':'')+p.toFixed(1)+'%';$('#px').style.color=$('#pc').style.color=p>=0?'#ff5363':'#5b98ff';
+ if(s.vod){const L=612,x=Math.min(L,148+t);$('#bar').style.width=x/L*100+'%';$('#tm').textContent=`${x/60|0}:${String((x|0)%60).padStart(2,'0')} / 10:12`}else{$('#bar').style.width='100%';$('#tm').textContent=''}draw();requestAnimationFrame(loop)}
+$('#stg').onclick=()=>setPlay(!play);
+const ch=(k,l,o)=>[['name','채널명'],['title','방송 제목'],['ban','화면 아래 배너'],['coin','코인 이름'],['base','등락률 기준가'],['view','시청자 수'],['subs','구독자'],['like','좋아요'],['desc','설명']].map(([a,b])=>({id:k+'_'+a,label:l+' · '+b,def:o[a]||''}));
+PK.init({key:'dw-room',title:'코인 리딩방',slots:[{id:'cam',label:'방송인 얼굴 (차트 옆)'},{id:'full',label:'방송 화면 전체'}],fields:[{id:'mode',label:'방송 화면 구성',type:'select',def:'mix',opts:[['mix','차트 + 방송인 그린'],['full','전체 그린 · 전체 영상']]},{id:'spd',label:'채팅 속도 (초당 개수)',type:'num',def:3},{id:'don',label:'후원 알림',type:'check',def:true},
+...ch('a','7부 박동전',{name:'코인대장 박동전',title:'세력들의 목표가를 드디어 알아냈습니다 | 헤븐코인 긴급 방송',ban:'세력 목표가 공개! 헤븐코인 지금 봐야 한다',coin:'헤븐코인',base:'1180',view:'38,214',subs:'84.2만명',like:'1.9만',desc:'코인의 신 박동전입니다. 매일 오전 9시, 밤 10시 방송.'}),...ch('b','7부 리딩방2',{name:'투더문 TV',title:'오늘 헤븐코인! 투더문!!! 놓치면 끝',ban:'투~~~더~~~무운~~~ 헤븐코인 간다',coin:'헤븐코인',base:'1180',view:'21,907',subs:'31.6만명',like:'8.8천',desc:'달까지 같이 갑시다.'}),...ch('c','7부 리딩방3',{name:'가즈아 코인방',title:'가즈아!! 헤븐코인 200% 갑니다',ban:'오늘 우리 인생이 바뀝니다! 200% 가즈아',coin:'헤븐코인',base:'1180',view:'17,350',subs:'22.9만명',like:'6.4천',desc:'인생 역전, 오늘입니다.'}),
+...ch('d','8부 박동전 첫날',{name:'코인대장 박동전',title:'천국행 티켓, 빨리 타세요 | 헤븐코인',ban:'살아서 천국에 한 번 살아보자! 헤븐코인',coin:'헤븐코인',base:'1520',view:'52,480',subs:'91.7만명',like:'2.6만',desc:'코인의 신 박동전입니다. 매일 오전 9시, 밤 10시 방송.'}),...ch('e','8부 박동전 만원',{name:'코인대장 박동전',title:'헤븐코인 만 7백 원 스타트! 미친 코인',ban:'만 7백 원 돌파! 한강에서 요트 타자',coin:'헤븐코인',base:'5240',view:'127,633',subs:'98.3만명',like:'7.1만',desc:'코인의 신 박동전입니다. 매일 오전 9시, 밤 10시 방송.'}),...ch('f','8부 청년3',{name:'경주마 코인',title:'오늘의 경주마는 파크코인 | 딱 따블만 먹어봅시다',ban:'오늘의 경주마 파크코인! 딱 따블',coin:'파크코인',base:'398',view:'8,412',subs:'1.4만명',like:'623',desc:'형님들 누님들, 달립니다.'})],
+actions:[['7-9-1','7부 9 박동전'],['7-9-2','7부 9 투더문'],['7-9-3','7부 9 가즈아'],['7-9-4','7부 9 급락'],['8-17-1','8부 17 첫날'],['8-17-2','8부 17 만 7백 원'],['8-17-3','8부 17 급락'],['8-47','8부 47 청년3 영상']].map(([k,l])=>({label:l,fn:()=>go(k)})),onChange:texts,onMedia:media,reset:()=>go(id),onKey:e=>{if(e.code==='Space'){setPlay(!play);return true}if(e.code==='KeyD'){go({'7-9-1':'7-9-4','8-17-2':'8-17-3'}[id]||id);return true}},
+help:'방송 화면 클릭 또는 Space: 재생·멈춤 (8부 47씬 멈추는 동작)<br>D: 급락으로 전환 (7부 박동전, 8부 만 7백 원)<br>PC와 휴대폰 화면이 자동으로 바뀌고, 휴대폰을 가로로 돌리면 방송만 꽉 차게 나옵니다.'});
+go(S[location.hash.slice(1)]?location.hash.slice(1):'7-9-1');requestAnimationFrame(loop);
+</script></body></html>

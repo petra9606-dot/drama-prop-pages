@@ -1,0 +1,106 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PARAO 메인 서버</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#0c1016;color:#e8ebef;font-size:clamp(12px,.95vw,22px)}
+.v{position:fixed;inset:0;display:none}.v.on{display:flex}
+#con{align-items:center;justify-content:center;flex-direction:column}.lg{font-weight:900;letter-spacing:.12em;font-size:4.2em;color:#e3b04b}.lg small{display:block;text-align:center;font-size:.24em;letter-spacing:.02em;color:#98a1ae;font-weight:500;margin-top:.7em}
+#con button{margin-top:3.2em;background:#e3b04b;color:#14110a;font-weight:800;font-size:1.25em;padding:.85em 3em;border-radius:6px}#log{margin-top:2.6em;width:34em;min-height:13em;font-size:1.1em;line-height:2;color:#98a1ae}#log div{display:flex;justify-content:space-between}#log b{color:#74c98c;font-weight:600}
+#db{flex-direction:column;padding:1.1em 1.4em 1.3em;gap:1em}
+.hd{display:flex;align-items:center;gap:1.6em;flex:none}.hd .n{font-weight:900;letter-spacing:.1em;font-size:1.7em;color:#e3b04b}.hd .s{color:#98a1ae}.hd .s i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#58c27a;margin-right:.5em}.hd .c{margin-left:auto;font-size:1.7em;font-weight:600}
+.gr{flex:1;min-height:0;display:grid;grid-template:1.05fr 1fr/1.15fr 1.5fr 1.15fr;gap:1em}.b{background:#151b24;border-radius:8px;padding:1.1em 1.3em;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}.b h3{font-size:1.05em;color:#aeb6c2;font-weight:600;margin-bottom:.8em;flex:none;display:flex;justify-content:space-between}.b h3 em{font-style:normal;color:#e3b04b}
+.big{align-items:center;justify-content:center;text-align:center;background:#1b1a16}.big .k{font-size:1.5em;color:#d8cbb0;font-weight:600}.big .t{font-size:6.6em;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:#f0c368}.big .a{font-size:1.25em;color:#b9b2a2;margin-top:.3em}.big .a b{color:#ff7a5c}
+.rw{display:grid;grid-template-columns:1fr auto 6.2em;align-items:center;padding:.66em 0;border-top:1px solid #222a36;font-size:1.12em;gap:1em}.rw:first-of-type{border:0}.rw b{font-weight:700}.rw span:last-child{text-align:right;color:#e3b04b}.rw span.o{color:#74c98c}
+.seat{display:grid;grid-template-columns:repeat(12,1fr);gap:.4em;flex:1;align-content:center}.seat i{aspect-ratio:1;border-radius:3px;background:#2a3340}.seat i.w{background:#5b6a80}.seat i.o{background:#58c27a}.lgd{display:flex;gap:1.4em;margin-top:.9em;color:#98a1ae;flex:none}.lgd i{display:inline-block;width:.75em;height:.75em;border-radius:2px;margin-right:.45em;vertical-align:-.05em}
+canvas{flex:1;min-height:0;width:100%}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-top:auto;flex:none}.cm button{background:#26303d;border-radius:6px;padding:.95em .4em;font-size:1.08em;font-weight:700}.cm button.on{background:#e3b04b;color:#14110a}
+</style></head><body><section class="v" id="con"><div class="lg">PARAO<small>메인 서버 원격 연결</small></div><button id="cn">서버 연결</button><div id="log"></div></section>
+<section class="v" id="db"><div class="hd"><span class="n">PARAO</span><span class="s"><i></i>메인 서버 직접 연결 · <span id="loc"></span></span><span class="c num" id="ck"></span></div><div class="gr">
+<div class="b"><h3>전 직원 비상대기 <em class="num" id="tot"></em></h3><div id="dept"></div></div><div class="b big"><div class="k" id="k1"></div><div class="t num" id="cd"></div><div class="a" id="k2"></div></div><div class="b"><h3>바이럴팀</h3><div id="vir"></div></div>
+<div class="b"><h3>콜센터 좌석 <em class="num" id="sc"></em></h3><div class="seat" id="seat"></div><div class="lgd"><span><i style="background:#58c27a"></i>통화 중</span><span><i style="background:#5b6a80"></i>대기</span></div></div><div class="b"><h3>메인 서버 접속량 <em class="num" id="tr"></em></h3><canvas id="g"></canvas></div><div class="b"><h3>지시</h3><div id="ord" style="color:#aeb6c2;line-height:1.9;font-size:1.08em"></div><div class="cm"><button data-o="콜센터 전체 가동">콜센터 가동</button><button data-o="바이럴팀 전체 투입">바이럴 투입</button><button data-o="회원 공지 발송">회원 공지</button><button data-o="언론 대응 시작">언론 대응</button></div></div></div></section>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,$$,get,esc}=PK;let clk=0,cd=0,last=performance.now(),tms=[],L=[],acc=0,act={},orders=[];const pad=n=>String(n).padStart(2,'0'),sec=t=>{const p=(t||'').split(':').map(Number);return(p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)},hms=s=>pad(s/3600|0)+':'+pad((s/60|0)%60)+':'+pad(s%60|0);
+const show=v=>$$('.v').forEach(n=>n.classList.toggle('on',n.id===v));const rows=k=>get(k).split('\n').filter(Boolean).map(x=>x.split('|'));
+const on=n=>act.콜&&/콜/.test(n)?'가동':act.바이럴&&/바이럴/.test(n)?'투입':act.회원&&/회원/.test(n)?'발송':act.언론&&/홍보/.test(n)?'대응':'';
+function texts(){$('#loc').textContent=get('loc');$('#k1').textContent=get('k1');$('#k2').innerHTML=esc(get('k2')).replace(/\*(.+?)\*/g,'<b>$1</b>');const d=rows('dept');$('#tot').textContent=d.reduce((a,r)=>a+(+r[1]||0),0)+'명';$('#dept').innerHTML=d.map(r=>`<div class="rw"><span>${esc(r[0])}</span><b class="num">${esc(r[1])}명</b><span class="${on(r[0])?'o':''}">${on(r[0])||esc(r[2]||'')}</span></div>`).join('');$('#vir').innerHTML=rows('vir').map(r=>`<div class="rw"><span>${esc(r[0])}</span><b class="num">${esc(r[1])}</b><span class="${act.바이럴?'o':''}">${act.바이럴?'투입':esc(r[2]||'')}</span></div>`).join('');$('#ord').innerHTML=orders.length?orders.slice(-4).map(o=>`<div>${o[0]}  ${esc(o[1])}</div>`).join(''):'대기 중인 지시 없음'}
+function seats(){const s=$('#seat');if(!s.children.length)s.innerHTML='<i class="w"></i>'.repeat(48);[...s.children].forEach((e,i)=>{if(Math.random()<.14)e.className=act.콜?(Math.random()<.9?'o':'w'):'w'});const o=s.querySelectorAll('.o').length;$('#sc').textContent=act.콜?`통화 ${o} / 48`:'48석 대기'}
+function graph(){const c=$('#g'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);const w=r.width,h=r.height,mx=5200;g.strokeStyle='#242d3a';for(let i=0;i<5;i++){g.beginPath();g.moveTo(0,8+i*(h-16)/4);g.lineTo(w,8+i*(h-16)/4);g.stroke()}g.beginPath();L.forEach((v,i)=>{const x=i/(L.length-1)*w,y=h-8-v/mx*(h-16);i?g.lineTo(x,y):g.moveTo(x,y)});g.strokeStyle='#e3b04b';g.lineWidth=Math.max(2,w/300);g.stroke();g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fillStyle='rgba(227,176,75,.13)';g.fill()}
+function seed(){L=[];for(let i=0;i<120;i++)L.push(1250+Math.sin(i/9)*140+Math.random()*160)}
+function loop(n){const dt=Math.min(.2,(n-last)/1000);last=n;clk=(clk+dt)%86400;cd=Math.max(0,cd-dt);$('#ck').textContent=hms(clk);$('#cd').textContent=hms(Math.ceil(cd));acc+=dt;if(acc>.35){acc=0;const b=1250+Object.keys(act).length*820,p=L[L.length-1];L.push(p+(b-p)*.1+(Math.random()-.5)*230);L.shift();$('#tr').textContent='초당 '+Math.round(L[119]).toLocaleString('ko-KR')+'건';seats();graph()}requestAnimationFrame(loop)}
+function later(f,ms){tms.push(setTimeout(f,ms))}
+function connect(){$('#cn').style.visibility='hidden';const a=['파라오 본사 회선','회원 데이터','콜센터 회선','바이럴팀 작업망','관리자 권한'];$('#log').innerHTML='';a.forEach((x,i)=>later(()=>{$('#log').insertAdjacentHTML('beforeend',`<div><span>${x}</span><b>연결</b></div>`)},400+i*get('spd')));later(dash,700+a.length*get('spd'))}
+function dash(){tms.forEach(clearTimeout);show('db');seats();graph();texts()}
+function reset(){tms.forEach(clearTimeout);tms=[];act={};orders=[];$$('.cm button').forEach(b=>b.classList.remove('on'));$('#log').innerHTML='';$('#cn').style.visibility='';clk=sec(get('clk'));cd=sec(get('left'));seed();$('#seat').innerHTML='';texts();show('con')}
+function order(b){if(b.classList.contains('on'))return;b.classList.add('on');act[b.textContent.split(/[ 센]/)[0]]=1;orders.push([hms(clk).slice(0,5),b.dataset.o]);texts()}
+$('#cn').onclick=connect;$$('.cm button').forEach(b=>b.onclick=()=>order(b));
+PK.init({key:'dw-p6s41',title:'6부 41씬 파라오 서버',fields:[{id:'loc',label:'접속 위치',def:'외부 지휘실'},{id:'clk',label:'시계 시작',def:'21:40:00'},{id:'left',label:'상장까지 남은 시간 (시:분:초)',def:'35:20:00'},{id:'k1',label:'가운데 위 문구',def:'헤븐코인 상장까지'},{id:'k2',label:'가운데 아래 문구 (*별표* 강조)',def:'비트원 승인 *미확정*'},{id:'spd',label:'연결 항목 간격 (ms)',type:'num',def:550},{id:'dept',label:'직원 현황 (부서|인원|상태)',type:'area',def:'콜센터|48|대기\n바이럴팀|26|대기\n전산팀|14|대기\n회원관리팀|32|대기\n홍보팀|9|대기'},{id:'vir',label:'바이럴팀 (작업|수량|상태)',type:'area',def:'기사 댓글|계정 1,840개|대기\n쇼츠 · 릴스|영상 62편|대기\n커뮤니티|글 310건|대기\n코인 방송|채널 10곳|대기'}],
+actions:[{label:'연결 전 화면',fn:()=>reset()},{label:'바로 상황판',fn:()=>dash()}],onChange:f=>{if(f==='clk')clk=sec(get('clk'));if(f==='left')cd=sec(get('left'));texts()},reset,onKey:e=>{if(e.code==='Space'||e.key==='Enter'){if($('#con').classList.contains('on'))$('#log').children.length?dash():connect();else{const b=$('.cm button:not(.on)');b&&order(b)}return true}const k=+e.key;if(k>=1&&k<=4){order($$('.cm button')[k-1]);return true}},help:'서버 연결 → 상황판. 오른쪽 아래 지시 버튼(1~4 키)을 누르면 콜센터·바이럴팀 상태와 접속량이 바뀝니다.<br>Space: 다음 단계<br>대형 모니터에 띄우면 글자가 화면 크기에 맞춰 커집니다.'});
+reset();requestAnimationFrame(loop);
+</script></body></html>

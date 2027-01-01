@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>수사업무시스템</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#e6eaef;color:#1b222c;font-size:14px;display:flex;flex-direction:column}
+.tp{height:46px;flex:none;background:#1d3557;color:#fff;display:flex;align-items:center;padding:0 18px;gap:26px}.tp b{font-size:17px;letter-spacing:-.03em}.tp nav{display:flex;height:100%}.tp nav span{padding:0 15px;display:flex;align-items:center;color:#c3d0e0;font-size:14px}.tp nav .on{background:#2d4b75;color:#fff;font-weight:700}.tp .r{margin-left:auto;color:#d5deea;font-size:13px}
+.tabs{height:34px;flex:none;background:#cfd7e1;display:flex;align-items:flex-end;padding:0 10px;gap:3px}.tabs span{background:#bcc7d4;padding:6px 16px;border-radius:4px 4px 0 0;font-size:13px;color:#43505f;cursor:default}.tabs .on{background:#fff;color:#14202e;font-weight:700}
+main{flex:1;min-height:0;display:none;grid-template-columns:268px 1fr 330px;gap:8px;padding:8px}main.on{display:grid}
+.bx{background:#fff;border:1px solid #b9c3cf;display:flex;flex-direction:column;min-height:0}.bx h3{font-size:13px;background:#edf1f5;border-bottom:1px solid #c6cfd9;padding:9px 12px;flex:none;color:#26374b}
+.tree{padding:8px 6px;overflow:auto}.tree div{padding:7px 10px;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tree div.s{padding-left:28px}.tree .sel{background:#dbe8fa;outline:1px solid #8fb2df}.tree [data-file]{cursor:pointer}.tree [data-file]:hover{background:#eef4fc}.tree i{flex:none;width:15px;height:12px;background:#e9b949;border-radius:1px 3px 1px 1px}.tree i.d{width:12px;height:15px;background:#fff;border:1.5px solid #6a7f97;border-radius:1px}
+.ed{background:#8d97a3;overflow:auto;flex:1;padding:20px 0;scroll-behavior:smooth}.pg{background:#fff;width:min(760px,94%);margin:0 auto;padding:46px 58px 70px;box-shadow:0 2px 8px rgba(0,0,0,.3);min-height:100%;font-family:"Batang","바탕","Noto Serif KR","Noto Serif CJK KR",serif;font-size:17px;line-height:1.95;color:#111}
+.pg h1{text-align:center;font-size:29px;letter-spacing:.35em;margin-bottom:28px;text-indent:.35em}.pg table{width:100%;border-collapse:collapse;margin-bottom:20px}.pg td{border:1px solid #333;padding:5px 12px;font-size:16px;line-height:1.6}.pg td:first-child{width:130px;text-align:center;background:#f5f5f5}
+.pg .ty{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}.cu{display:inline-block;width:1.5px;height:1.15em;background:#111;vertical-align:-.2em;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.tb{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid #c6cfd9;background:#f6f8fa;flex:none}.tb button{border:1px solid #bac4cf;background:#fff;border-radius:3px;padding:5px 12px;font-size:13px}.tb button.pri{background:#2b5fa8;color:#fff;border-color:#2b5fa8;margin-left:auto}
+.kv{padding:6px 12px 12px}.kv div{display:grid;grid-template-columns:86px 1fr;padding:8px 0;border-bottom:1px solid #edf0f3;line-height:1.45}.kv span{color:#66758a}.kv b{font-weight:600;word-break:keep-all}.kv b.r{color:#c22a2a}
+.st{height:26px;flex:none;background:#d3dae3;display:flex;align-items:center;padding:0 14px;gap:24px;font-size:12px;color:#44515f}.st span:last-child{margin-left:auto}
+.op{border:2px solid #2b5fa8;padding:14px 18px;margin-top:20px}.op label{display:block;font-weight:700;margin-bottom:6px;font-size:16px}.op .in{font-size:30px;font-weight:700;min-height:54px;border-bottom:1px solid #888;line-height:54px;letter-spacing:.02em}
+.rec{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:24px;overflow:auto}.rec .ph{width:230px;height:290px;border:1px solid #98a4b2}.rec .ph .pk-slot{width:100%;height:100%}.rec h2{font-size:30px;letter-spacing:-.02em;margin-bottom:12px}.rec table{width:100%;border-collapse:collapse}.rec td{border:1px solid #c9d1da;padding:10px 13px;font-size:15px;line-height:1.5}.rec td:first-child,.rec th{background:#f1f4f7;color:#4c5b6d;width:120px}.rec th{border:1px solid #c9d1da;padding:9px 12px;text-align:left;font-size:14px}.hist{grid-column:1/-1}.hist th:first-child,.hist td:first-child{width:150px}.hist th:last-child{width:auto}
+#ok{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);background:#fff;border:1px solid #7f8c9b;box-shadow:0 10px 40px rgba(0,0,0,.35);width:360px;display:none;z-index:50}#ok.on{display:block}#ok h5{background:#1d3557;color:#fff;padding:9px 14px;font-size:13px}#ok p{padding:28px 20px;text-align:center;font-size:16px}#ok button{display:block;margin:0 auto 18px;background:#2b5fa8;color:#fff;padding:8px 34px;border-radius:3px}
+</style></head><body>
+<div class="tp"><b>수사업무시스템</b><nav><span>사건접수</span><span class="on">사건수사</span><span>조서작성</span><span>영장</span><span>송치관리</span><span>통계</span></nav><span class="r" id="usr"></span></div><div class="tabs" id="tabs"></div>
+<main id="m-doc"><div class="bx"><h3>사건 문서함</h3><div class="tree" id="tree"></div></div><div class="bx"><div class="tb"><button>불러오기</button><button>서식</button><button>인쇄</button><button>미리보기</button><button class="pri" id="save">저장</button></div><div class="ed" id="ed"><div class="pg" id="pg"></div></div></div><div class="bx"><h3>사건 정보</h3><div class="kv" id="kv"></div></div></main>
+<main id="m-rec" style="grid-template-columns:268px 1fr"><div class="bx"><h3>사건 문서함</h3><div class="tree" id="tree2"></div></div><div class="bx"><h3>수사 기록 열람</h3><div class="rec"><div class="ph"><div class="pk-slot" data-slot="face"></div></div><div><h2 data-r="rname"></h2><table id="rt"></table></div><table class="hist" id="rh"></table></div></div></main>
+<div class="st"><span>접속 정상</span><span id="cs"></span><span id="ck" class="num"></span></div><div id="ok"><h5>알림</h5><p>저장되었습니다.</p><button>확인</button></div>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,$$,get,esc,typeSteps}=PK;let sc='3-13',steps=[],n=0,auto=null,view='doc';const H=()=>({'3-13':1,'8-21':1,'8-49':1}[location.hash.slice(1)]?location.hash.slice(1):'3-13');
+const C={'3-13':{id:'c1',usr:'usr1',doc:'피의자신문조서'},'8-21':{id:'c2',usr:'usr2',doc:'사건기록'},'8-49':{id:'c3',usr:'usr2',doc:'조서'}};
+const rows=t=>t.split('\n').filter(Boolean).map(l=>l.split('|'));
+function qa(t){return esc(t)}
+function render(){const c=C[sc],name=sc==='3-13'?get('n1'):get('n2'),crime=get(c.id+'crime'),no=get(c.id+'no');
+ $('#usr').textContent=get(c.usr);$('#cs').textContent='사건번호 '+no;$('#ck').textContent=get(c.id+'date');
+ $('#tabs').innerHTML=`<span data-v="doc" class="${view==='doc'?'on':''}">${c.doc} · ${esc(name)}</span>`+(sc==='8-21'&&view==='rec'||opened?`<span data-v="rec" class="${view==='rec'?'on':''}">이장훈 수사기록</span>`:'');
+ const tr=sc==='3-13'?[['f','2026년 12월'],['d','112 신고사건 처리표',1],['d','피의자신문조서',1,1],['d','범죄경력 조회',1],['d','임의동행 동의서',1]]:[['f','형사과 진행 사건'],['d',sc==='8-21'?name+' 사건기록':name+' 조서',1,view==='doc'],['d','피해자 진술조서',1],['d','진단서',1],['f','개인 보관'],['d','이장훈 수사기록',1,view==='rec','rec'],['d','파라오 지역조직 회합 사진',1]].filter(x=>!(sc==='8-49'&&/진단서/.test(x[1])));
+ $('#tree').innerHTML=$('#tree2').innerHTML=tr.map(x=>`<div class="${x[2]?'s ':''}${x[3]?'sel':''}" ${x[4]?'data-file="1"':''}><i class="${x[0]==='d'?'d':''}"></i>${esc(x[1])}</div>`).join('');
+ const info=[['피의자',name],['죄명',crime],['사건번호',no],...rows(get(c.id+'info'))];$('#kv').innerHTML=info.map(r=>`<div><span>${esc(r[0])}</span><b class="${r[2]?'r':''}">${esc(r[1])}</b></div>`).join('');
+ if(sc==='3-13')$('#pg').innerHTML=`<h1>피의자신문조서</h1><table><tr><td>피의자</td><td>${esc(name)}</td></tr><tr><td>죄명</td><td>${esc(crime)}</td></tr><tr><td>조사 장소</td><td>${esc(get('c1place'))}</td></tr><tr><td>조사 일시</td><td>${esc(get('c1date'))}</td></tr></table><div class="ty">${qa(get('c1pre'))}\n</div><div class="ty" id="ty"></div>`;
+ else $('#pg').innerHTML=`<h1>${sc==='8-21'?'사건기록':'피의자조서'}</h1><table><tr><td>피의자</td><td>${esc(name)}</td></tr><tr><td>죄명</td><td>${esc(crime)}</td></tr><tr><td>사건번호</td><td>${esc(no)}</td></tr></table><div class="ty">${esc(get(c.id+'body'))}</div><div class="op"><label>송치 의견</label><div class="in" id="ty"></div></div>`;
+ steps=typeSteps(get(c.id+'type'));n=Math.min(n,steps.length);draw();
+ $$('[data-r]').forEach(e=>e.textContent=get(e.dataset.r));$('#rt').innerHTML=rows(get('rinfo')).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');$('#rh').innerHTML='<tr><th>일자</th><th>수사 경과</th></tr>'+rows(get('rhist')).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+ $('#m-doc').classList.toggle('on',view==='doc');$('#m-rec').classList.toggle('on',view==='rec')}
+let opened=false;
+function draw(){const e=$('#ty');if(!e)return;e.innerHTML=esc(n?steps[n-1]:'')+'<span class="cu"></span>';const d=$('#ed');if(sc==='3-13'){const c=e.querySelector('.cu').getBoundingClientRect(),r=d.getBoundingClientRect();if(c.bottom>r.bottom-70||c.top<r.top)d.scrollTop+=c.bottom-r.top-r.height*.6}else d.scrollTop=9999}
+function type(k){if(view!=='doc')return;n=Math.max(0,Math.min(steps.length,n+k));draw()}
+function autoType(){clearInterval(auto);if(auto){auto=null;return}auto=setInterval(()=>{if(n>=steps.length){clearInterval(auto);auto=null}else if(Math.random()<.85)type(1)},get('spd'))}
+function save(){$('#ok').classList.add('on')}
+function rec(){opened=true;view='rec';render()}
+function go(s){clearInterval(auto);auto=null;sc=s;n=0;view='doc';opened=false;$('#ok').classList.remove('on');try{history.replaceState(null,'','#'+s)}catch(e){}render();$('#ed').scrollTop=s==='3-13'?0:9999}
+document.addEventListener('click',e=>{if(e.target.closest('[data-file]'))rec();const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}});$('#save').onclick=save;$('#ok button').onclick=()=>$('#ok').classList.remove('on');
+PK.init({key:'dw-police',title:'경찰 조서 시스템',slots:[{id:'face',label:'이장훈 사진 (8부 21)'}],
+fields:[{id:'n1',label:'3부 13 · 후보2 이름',def:'강대호'},{id:'n2',label:'8부 · 청년3 이름',def:'정민석'},{id:'per',label:'키 한 번에 입력되는 타수',type:'num',def:1},{id:'spd',label:'자동 타이핑 간격 (ms)',type:'num',def:65},
+{id:'usr1',label:'3부 접속자',def:'용남파출소 · 경위 박상우'},{id:'usr2',label:'8부 접속자',def:'국가수사본부 형사과 · 박기준'},
+{id:'c1crime',label:'3부 죄명',def:'폭행'},{id:'c1no',label:'3부 사건번호',def:'2026-004817'},{id:'c1date',label:'3부 일시',def:'2026년 12월 29일 15:20'},{id:'c1place',label:'3부 조사 장소',def:'용남파출소'},{id:'c1info',label:'3부 사건 정보 (항목|내용|1이면 빨강)',type:'area',def:'피해자|이장훈\n범죄경력|폭행 등 전과 3범|1\n현재 상태|징역 6월 집행유예 2년, 유예기간 중|1\n합의 여부|피해자 합의 거부|1'},
+{id:'c1pre',label:'3부 미리 적힌 조서',type:'area',def:'문: 피의자는 오늘 화장실에서 피해자 이장훈의 얼굴과 복부를 여러 차례 때린 사실이 있습니까?\n답: 네. 그쪽이 먼저 뺨을 때려서 화가 나 그랬습니다.'},
+{id:'c1type',label:'3부 타이핑 내용',type:'area',def:'문: 피해자가 맞는 동안 저항하거나 같이 때렸습니까?\n답: 아니요. 저항하지 않았습니다.\n문: 폭행 전과가 3회 있고 현재 집행유예 기간 중인 사실을 알고 있습니까?\n답: 네, 알고 있습니다.\n문: 피해자는 합의할 의사가 없고 법대로 처리해 달라고 합니다. 할 말이 있습니까?\n답: '},
+{id:'c2crime',label:'8부 21 죄명',def:'특수상해'},{id:'c2no',label:'8부 21 사건번호',def:'2027-018264'},{id:'c2date',label:'8부 21 일시',def:'2027-07-08  16:42'},{id:'c2info',label:'8부 21 사건 정보',type:'area',def:'피해자|박동전 (코인 유튜버)\n피해 정도|전치 4주\n합의 여부|합의 의사 없음, 처벌 희망|1\n담당|박기준'},{id:'c2body',label:'8부 21 기록 본문',type:'area',def:'피의자는 피해자 박동전의 코인 방송을 보고 헤븐코인에 3,010만 원을 투자했다가 2,780만 원의 손실을 입자, 아파트 지하 주차장에서 피해자를 쇠파이프로 때려 전치 4주의 상해를 입게 하였다.\n\n피의자는 범행을 모두 인정하고 반성문을 제출하였다. 동종 전과 없음.'},{id:'c2type',label:'8부 21 타이핑',def:'불구속 송치'},
+{id:'c3crime',label:'8부 49 죄명',def:'사기, 가상자산이용자보호법 위반'},{id:'c3no',label:'8부 49 사건번호',def:'2027-021930'},{id:'c3date',label:'8부 49 일시',def:'2027-08-12  22:17'},{id:'c3info',label:'8부 49 사건 정보',type:'area',def:'전력|특수상해 (불구속 송치)|1\n대상 코인|파크코인\n운영 기간|약 1개월\n담당|박기준'},{id:'c3body',label:'8부 49 본문',type:'area',def:'피의자는 코인 리딩방 방송을 운영하며 시청자들에게 파크코인 매수를 권유한 뒤, 가격이 오르자 자신이 보유한 물량을 매도하여 시청자들에게 손해를 입혔다.\n\n피의자는 코인 투자로 잃은 돈을 되찾기 위해 같은 방식으로 범행하였다고 진술하였다.'},{id:'c3type',label:'8부 49 타이핑',def:'구속 송치'},
+{id:'rname',label:'기록 이름',def:'이장훈'},{id:'rinfo',label:'이장훈 기록 정보',type:'area',def:'현 직책|파라오 본부장\n전 직업|국가수사본부 수사관\n전과|징역 3년 (만기 출소)\n관련 인물|송경필, 김도희\n수사 상태|내사 중'},{id:'rhist',label:'이장훈 수사 경과 (일자|내용)',type:'area',def:'2026. 12.|파라오 압수수색\n2026. 12.|용남동 건물 붕괴 사건 관련 수사\n2027. 04.|뇌물 공여 혐의 현행범 체포\n2027. 07.|헤븐코인 시세 조작 의혹, 피라밋 지역 대표 회합 참석 확인'}],
+actions:[{label:'3부 13 파출소',fn:()=>go('3-13')},{label:'8부 21 불구속',fn:()=>go('8-21')},{label:'8부 21 이장훈 기록',fn:()=>{go('8-21');n=steps.length;rec()}},{label:'8부 49 구속',fn:()=>go('8-49')},{label:'자동 타이핑',fn:()=>autoType()},{label:'전부 입력된 상태',fn:()=>{n=steps.length;draw()}}],
+onChange:render,reset:()=>go(sc),onKey:e=>{if($('#ok').classList.contains('on')){if(e.key==='Enter')$('#ok').classList.remove('on');return true}if(e.key==='Backspace'){type(-1);return true}if(/^F\d/.test(e.key)||['Shift','Control','Alt','Tab','CapsLock','HangulMode','HanjaMode'].includes(e.key)||/^Arrow/.test(e.key))return false;type(get('per')||1);return true},
+help:'<b>아무 키나 치면</b> 준비된 글이 실제 한글 타자처럼 한 타씩 입력됩니다. 백스페이스는 한 타 지우기.<br>타이핑에 키를 모두 쓰기 때문에 이 화면에서는 R·F 단축키가 없습니다. 설정창의 버튼을 쓰세요.<br>8부 21씬: 타이핑 후 왼쪽 ‘이장훈 수사기록’을 클릭하면 파일이 열립니다.'});
+go(H());
+</script></body></html>

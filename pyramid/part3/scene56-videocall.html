@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><title>영상통화</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#000;color:#fff;display:flex;justify-content:center}
+.ph{position:relative;width:100%;max-width:460px;height:100dvh;overflow:hidden;background:#111317}
+.v{position:absolute;inset:0;display:none}.v.on{display:flex;flex-direction:column}
+/* 연락처 */
+#contact{background:#f4f5f7;color:#15171c;padding:max(56px,env(safe-area-inset-top)) 22px 30px;align-items:center}
+#contact .top{position:absolute;left:18px;right:18px;top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;font-size:16px;color:#3a62e8}
+.av{width:112px;height:112px;border-radius:50%;background:#8797a8;color:#fff;display:grid;place-items:center;font-size:42px;font-weight:600;margin:34px 0 16px;flex:none}
+#contact h1{font-size:28px;font-weight:700;letter-spacing:-.02em}#contact .sub{color:#747b87;font-size:15px;margin-top:6px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:28px 0 22px}
+.acts3 button{background:#fff;border-radius:16px;padding:14px 0 12px;font-size:13px;color:#2f3540;display:flex;flex-direction:column;align-items:center;gap:7px}
+.acts3 svg{width:26px;height:26px;stroke:#2e9a57;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.list{width:100%;background:#fff;border-radius:16px;padding:4px 18px}.list div{display:flex;justify-content:space-between;padding:15px 0;font-size:15px}.list div+div{border-top:1px solid #eceef2}.list span{color:#747b87}
+/* 통화 */
+#call{background:#1a1d23}
+#call .remote{position:absolute;inset:0}
+#dial{position:absolute;inset:0;background:linear-gradient(#28303a,#14171c);display:flex;flex-direction:column;align-items:center;padding-top:19vh;transition:opacity .35s}
+#dial h2{font-size:27px;font-weight:600}#dial p{margin-top:9px;color:#b7c0cc;font-size:16px}
+#call.live #dial{opacity:0;pointer-events:none}
+.pip{position:absolute;right:16px;top:max(66px,calc(env(safe-area-inset-top) + 54px));width:29%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35);background:#2b3038}
+.pip video,.pip .pk-slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pip video.mir{transform:scaleX(-1)}
+.pip .off{position:absolute;inset:0;display:grid;place-items:center}.pip .off svg{width:34px;stroke:#9aa4b1;fill:none;stroke-width:1.8}
+.hd{position:absolute;left:0;right:0;top:0;padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 20px 44px;background:linear-gradient(rgba(0,0,0,.5),transparent);transition:opacity .3s}
+.hd b{display:block;font-size:19px;font-weight:600}.hd span{font-size:14px;color:#e5e8ec}
+.ct{position:absolute;left:0;right:0;bottom:0;padding:50px 24px max(34px,calc(env(safe-area-inset-bottom) + 22px));display:flex;justify-content:space-around;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:opacity .3s}
+.ct button{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.ct svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ct .end{background:#ec3b3b}.ct .end svg{fill:#fff;stroke:none}.ct button.act{background:#fff}.ct button.act svg{stroke:#15171c}
+#call.clean.live .ct,#call.clean.live .hd{opacity:0;pointer-events:none}
+.live .remote:has(.pk-mk)~.hd,.live .remote:has(.pk-mk)~.ct{background:none}.live .remote:has(.pk-mk)~.ct button:not(.end):not(.act){background:#3b4149}
+#end{background:#14171c;align-items:center;justify-content:center;gap:10px}#end b{font-size:24px;font-weight:600}#end p{color:#aab2bd}
+#black{background:#000}
+</style></head><body><div class="ph">
+<section class="v" id="contact"><div class="top"><span>‹ 최근 기록</span><span>편집</span></div><div class="av" data-i></div><h1 data-n></h1><p class="sub" data-s></p>
+<div class="acts3"><button><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>음성통화</button><button><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>메시지</button><button id="go"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>영상통화</button></div>
+<div class="list"><div>휴대전화<span class="num" data-p></span></div><div>최근 통화<span data-r></span></div></div></section>
+<section class="v" id="call"><div class="remote pk-slot" data-slot="remote"></div>
+<div id="dial"><div class="av" data-i></div><h2 data-n></h2><p id="st"></p></div>
+<div class="hd"><b data-n></b><span class="num" id="tm">00:00</span></div><div class="pip" id="pip"></div>
+<div class="ct"><button data-tg><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3"/></svg></button><button data-tg><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></button><button><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 2M20 4v4h-4M20 15a8 8 0 01-14 3l-2-2M4 20v-4h4"/></svg></button><button class="end" id="hang"><svg viewBox="0 0 24 24"><path d="M12 9c-3 0-5.600.7-8 2.200-.8.5-1.200 1.400-1 2.300l.4 1.900c.2.8.9 1.300 1.700 1.100l2.700-.6c.7-.2 1.200-.8 1.200-1.500v-1.700c2-.6 4-.6 6 0v1.700c0 .7.5 1.300 1.200 1.500l2.700.6c.8.2 1.500-.3 1.700-1.100l.4-1.900c.2-.9-.2-1.800-1-2.300C17.600 9.700 15 9 12 9z"/></svg></button></div></section>
+<section class="v" id="end"><b>통화 종료</b><p class="num" id="et"></p></section><section class="v" id="black"></section></div>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,$$,get}=PK;let t0=0,tick,tms=[],stream=null,cur='contact';
+const show=v=>{cur=v;$$('.v').forEach(n=>n.classList.toggle('on',n.id===v))},later=(f,ms)=>tms.push(setTimeout(f,ms)),clr=()=>{tms.forEach(clearTimeout);tms=[];clearInterval(tick)};
+const mm=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function texts(){$$('[data-n]').forEach(n=>n.textContent=get('name'));$$('[data-i]').forEach(n=>n.textContent=(get('name')||' ')[0]);$('[data-p]').textContent=get('phone');$('[data-s]').textContent=get('sub');$('[data-r]').textContent=get('recent')}
+async function pip(){const p=$('#pip'),m=get('pip');p.style.display=m==='hide'?'none':'';p.innerHTML='';
+ const off=()=>p.innerHTML='<div class="off"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.500l6-3.500v10l-6-3.500M3 3l18 18"/></svg></div>';
+ if(m==='slot'){p.innerHTML='<div class="pk-slot" data-slot="self"></div>';PK.paint('self')}else if(m==='cam'){off();try{stream=stream||await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=document.createElement('video');v.className='mir';v.muted=v.autoplay=v.playsInline=true;v.srcObject=stream;p.innerHTML='';p.append(v)}catch(e){off()}}else off()}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function dial(){clr();texts();$('#call').classList.remove('live','clean');$('#tm').textContent='';$('#st').textContent='영상통화 거는 중…';show('call');pip();const v=PK.video('remote');if(v)v.pause();if(get('auto'))later(live,get('ring')*1000)}
+function live(){if(cur!=='call'||$('#call').classList.contains('live'))return;$('#st').textContent='연결됨';$('#call').classList.add('live');const v=PK.video('remote');if(v){v.currentTime=0;v.play().catch(()=>{})}t0=Date.now();const u=()=>$('#tm').textContent=mm((Date.now()-t0)/1000|0);u();tick=setInterval(u,250);later(()=>$('#call').classList.add('clean'),3500)}
+function hang(){const was=$('#call').classList.contains('live');clr();$('#et').textContent=was?mm((Date.now()-t0)/1000|0):'';stopCam();show('end');later(()=>show('black'),get('hold')*1000)}
+function reset(){clr();stopCam();texts();show('contact')}
+$('#go').onclick=dial;$('#hang').onclick=e=>{e.stopPropagation();hang()};$$('[data-tg]').forEach(b=>b.onclick=e=>{e.stopPropagation();b.classList.toggle('act')});
+$('#call').onclick=()=>{if($('#call').classList.contains('live'))$('#call').classList.toggle('clean');else live()};$('#black').ondblclick=reset;
+PK.init({key:'dw-p3s56-call',title:'3부 56씬 영상통화',slots:[{id:'remote',label:'상대 화면 (교도소 운동장)'},{id:'self',label:'내 화면 (작은 창)'}],
+fields:[{id:'name',label:'상대 이름',def:'박 교도관'},{id:'sub',label:'이름 아래 글',def:'휴대전화'},{id:'phone',label:'전화번호',def:'010-••••-3172'},{id:'recent',label:'최근 통화',def:'어제 오후 4:12'},{id:'pip',label:'작은 창 (장훈 얼굴)',type:'select',def:'cam',opts:[['cam','실제 전면 카메라'],['slot','그린 · 넣은 영상'],['off','카메라 꺼짐 표시'],['hide','숨김']]},{id:'auto',label:'자동으로 연결',type:'check',def:true},{id:'ring',label:'연결까지 (초)',type:'num',def:3},{id:'hold',label:'종료 표시 후 꺼지기까지 (초)',type:'num',def:1.2}],
+actions:[{label:'연락처 화면',fn:()=>reset()},{label:'전화 걸기',fn:()=>dial()},{label:'바로 연결된 화면',fn:()=>{dial();live()}},{label:'통화 종료',fn:()=>hang()}],
+onChange:f=>{texts();if(f==='pip'&&cur==='call')pip()},reset,onKey:e=>{if(e.code==='Space'){cur==='contact'?dial():cur==='call'&&!$('#call').classList.contains('live')?live():hang();return true}},
+help:'영상통화 버튼 → 연결 → 빨간 버튼으로 종료 → 화면 꺼짐.<br>연결 중 화면을 누르면 바로 연결됩니다. 통화 중 화면을 누르면 버튼이 숨거나 나타납니다. 꺼진 화면을 두 번 누르면 처음으로.<br>Space: 다음 단계'});
+reset();
+</script></body></html>

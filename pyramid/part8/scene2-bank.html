@@ -1,0 +1,568 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><title>하늘은행</title><style>/* 촬영용 앱 웹 프리뷰 - 공용 폰 프레임 · DisolveWorks */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at 16% 0,rgba(80,105,190,.13),transparent 28%),
+    #0b0f19;
+  color:#eef2ff;
+  font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  min-height:100vh;
+}
+a{color:#8fa8ff}
+
+.pv-top{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 26px;border-bottom:1px solid #1b2334;
+}
+.pv-back{font-size:13px;text-decoration:none}
+.pv-title{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.pv-title span{font-size:11px;font-weight:700;color:#7d8aa4;margin-left:7px;letter-spacing:.08em}
+.pv-top .pv-links{margin-left:auto;display:flex;gap:8px}
+.pv-top .pv-links a{
+  font-size:12px;font-weight:800;text-decoration:none;border-radius:10px;padding:9px 13px;
+  background:#1c2743;color:#b7c5ff;border:1px solid #30436e;
+}
+.pv-top .pv-links a.solid{background:#7590ff;color:#fff;border-color:#7590ff}
+
+.pv-main{
+  max-width:1120px;margin:0 auto;padding:28px 22px 60px;
+  display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;
+}
+.pv-stage{display:flex;justify-content:center}
+.pv-side h2{margin:2px 0 12px;font-size:14px;letter-spacing:.04em;color:#c3cde4}
+.pv-scenes{display:flex;flex-direction:column;gap:7px}
+.pv-scenes button{
+  text-align:left;cursor:pointer;font:inherit;font-size:13px;
+  background:#111827;border:1px solid #263244;border-radius:11px;color:#cbd5ea;
+  padding:11px 13px;transition:.15s;display:flex;gap:9px;align-items:center;
+}
+.pv-scenes button:hover{border-color:#5878de;background:#151e30}
+.pv-scenes button.on{border-color:#7590ff;background:#1a2440;color:#fff}
+.pv-scenes button i{
+  font-style:normal;font-size:10px;font-weight:800;color:#8b9ac2;
+  background:#1c2743;border:1px solid #30436e;border-radius:999px;padding:3px 7px;flex:0 0 auto;
+}
+.pv-scenes button.on i{color:#cdd8ff}
+.pv-note{color:#6a7691;font-size:11px;line-height:1.75;margin-top:16px}
+.pv-note b{color:#9fb0d4}
+.pv-cap{
+  margin:14px auto 0;max-width:360px;text-align:center;
+  font-size:12px;color:#8a97b2;line-height:1.7;
+}
+
+/* ── 폰 프레임 ───────────────────────────────── */
+.phone{
+  width:412px;max-width:100%;
+  border-radius:44px;padding:11px;
+  background:linear-gradient(160deg,#2b3446,#171d2a 45%,#0e131d);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset;
+}
+.phone-shell{
+  border-radius:34px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 2px #05080d;
+}
+.phone-screen{
+  position:relative;width:390px;height:800px;max-width:100%;
+  background:#fff;overflow:hidden;
+  font-size:14px;line-height:1.35;color:#132a32;
+  display:flex;flex-direction:column;
+}
+@media(max-width:480px){
+  .phone{width:100%;border-radius:0;padding:0;box-shadow:none;background:none}
+  .phone-shell{border-radius:0;box-shadow:none}
+  .phone-screen{width:100%;height:calc(100vh - 210px);min-height:560px}
+}
+
+/* 상태바 */
+.sbar{
+  height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 15px;font-size:11px;font-weight:700;letter-spacing:.02em;
+  background:#132a32;color:#dbe8e5;
+}
+.sbar.light{background:#fff;color:#4a5560}
+.sbar.dim{background:#10262e;color:#9dc0ba}
+.sbar em{font-style:normal;letter-spacing:1px}
+
+/* 화면 본문 */
+.app{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{width:0}
+
+/* 공용 유틸 */
+.row{display:flex;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between}
+.grow{flex:1;min-width:0}
+.tap{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+
+/* 스크린샷 모드 */
+body.shot{background:#fff}
+body.shot .pv-top,body.shot .pv-side,body.shot .pv-cap{display:none}
+body.shot .pv-main{padding:0;display:block;max-width:none}
+body.shot .phone{width:390px;padding:0;border-radius:0;background:none;box-shadow:none}
+body.shot .phone-shell{border-radius:0;box-shadow:none}
+body.shot .pv-stage{display:block}
+/* 하늘은행 웹 체험 · 앱(Compose) 화면을 그대로 옮김 · DisolveWorks */
+#app,.bk{--navy:#132B47;--blue:#326FB0;--dep:#315FE7;--pale:#EAF2FB;--sub:#687384;--div:#E7EBF0;--bg:#F4F7FA;--ink:#15191F;
+  font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',sans-serif;color:var(--ink);letter-spacing:-.01em}
+.bk .scroll{padding:0 20px}
+.bk.pale{background:var(--pale)}
+.bk.white{background:#fff}
+.bk-home-top{display:flex;align-items:center;margin-top:16px}
+.bk-home-top h1{flex:1;margin:0;display:flex;align-items:center;gap:8px;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.bk-home-top .bk-logo{width:40px;height:36px;border-radius:11px}
+.bk-pill{background:#DCE7F5;border-radius:24px;padding:8px 14px;color:var(--sub);font-weight:700;font-size:14px}
+.bk-bell{width:38px;height:38px;margin-left:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--navy)}
+.bk-bell i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:9px;background:#FF5364}
+.bk-card{border-radius:28px;background:#fff;margin-top:18px}
+.bk-promo{background:#F9FBFE;border-radius:26px;padding:22px;display:flex;align-items:center;margin-top:20px}
+.bk-sym{width:48px;height:48px;border-radius:16px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:800;font-size:21px;flex:0 0 auto}
+.bk-sym.big{width:54px;height:54px}
+.bk-promo b{display:block;font-size:17px}
+.bk-promo span{color:var(--sub);font-size:14px}
+.bk-acct{padding:24px}
+.bk-acct .t{display:flex;align-items:center;gap:8px}
+.bk-acct .t b{font-size:16px;font-weight:700}
+.bk-acct .t span{color:var(--sub);font-size:13px}
+.bk-acct .t em{margin-left:auto;font-style:normal;color:var(--sub);font-size:26px;line-height:1}
+.bk-bal{font-size:34px;font-weight:800;color:var(--navy);margin-top:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bk-btns{display:flex;gap:10px;margin-top:26px}
+.bk-btn{flex:1;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;background:#F0F3F8;color:var(--navy)}
+.bk-btn.dark{background:var(--navy);color:#fff}
+.bk-shortcuts{display:flex;justify-content:space-around;padding:20px 12px}
+.bk-shortcuts div{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.bk-asset{padding:24px}
+.bk-asset .h{display:flex;align-items:center}
+.bk-asset .h b{flex:1;font-size:21px}
+.bk-asset .h span{color:var(--sub)}
+.bk-asset .k{color:var(--sub);font-size:14px;margin:25px 0 8px}
+.bk-asset .r{display:flex;align-items:center;gap:13px}
+.bk-logo,.bk-push .lg,.bk-lock .nt .lg{background:#fff;box-shadow:inset 0 0 0 1px #dce8e8;display:grid;place-items:center;flex:0 0 auto}
+.bk-logo{width:42px;height:42px;border-radius:14px}
+.bk-brand-mark{display:block;width:68%;height:auto}
+.bk-asset .r div b{display:block}
+.bk-asset .r div span{color:var(--sub);font-size:13px}
+.bk-asset .r>b{margin-left:auto}
+.bk-nav{flex:0 0 auto;background:#fff;border-top:1px solid var(--div);height:76px;display:flex;align-items:center;justify-content:space-around;padding:0 8px}
+.bk-nav div{flex:1;text-align:center;font-size:12px;color:var(--sub);font-weight:500}
+.bk-nav div i{display:block;font-style:normal;font-size:24px;font-weight:800;color:#B7C3D2;line-height:1.1}
+.bk-nav div.on{color:var(--navy);font-weight:800}
+.bk-nav div.on i{color:var(--navy)}
+.bk-head{flex:0 0 auto;height:64px;display:flex;align-items:center;padding:0 18px;margin-top:6px}
+.bk-head .back{width:42px;font-size:44px;line-height:40px;color:var(--navy);text-align:center}
+.bk-head h2{flex:1;text-align:center;margin:0;font-size:20px;font-weight:700}
+.bk-head span{width:42px;text-align:center;color:var(--sub);font-size:14px}
+.bk-list-top{padding:0 22px}
+.bk-list-top h1{margin:0;font-size:28px;font-weight:800}
+.bk-list-top .no{color:var(--sub);font-size:16px;margin-top:5px}
+.bk-list-top .bk-bal{text-align:right;margin-top:26px}
+.bk-band{height:12px;background:var(--bg);margin-top:24px}
+.bk-chips{display:flex;gap:9px;padding:20px 22px;white-space:nowrap;overflow:hidden}
+.bk-chips span{background:#F3F5F8;color:var(--sub);border-radius:20px;padding:10px 18px;font-weight:700;font-size:14px}
+.bk-chips span.on{background:var(--navy);color:#fff}
+.bk-chips em{font-style:normal;color:var(--sub);font-size:14px;padding:10px 8px}
+.bk-row{padding:0 22px}
+.bk-row .in{border-top:1px solid var(--div);padding:20px 0}
+.bk-row .d{color:var(--sub);font-size:14px}
+.bk-row .m{display:flex;align-items:flex-start;margin-top:13px}
+.bk-row .m .n{flex:1;min-width:0}
+.bk-row .m .n b{display:block;font-size:18px;font-weight:600}
+.bk-row .m .n span{color:var(--sub);font-size:13px}
+.bk-row .m .a{text-align:right}
+.bk-row .m .a b{display:block;font-size:23px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.bk-row .m .a b.dep{color:var(--dep)}
+.bk-row .m .a b.huge{font-size:20px}
+.bk-row .m .a span{color:var(--sub);font-size:13px}
+.bk-row.flash{animation:bkflash 2.4s ease-out}
+@keyframes bkflash{0%{background:#E3EFFF}100%{background:#fff}}
+.bk-detail{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 24px 28px}
+.bk-ico{width:58px;height:58px;border-radius:20px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-top:26px}
+.bk-detail .who{color:var(--sub);font-size:15px;margin-top:15px}
+.bk-detail .amt{font-size:36px;font-weight:800;margin-top:7px;text-align:center;font-variant-numeric:tabular-nums}
+.bk-detail .amt.huge{font-size:32px}
+.bk-detail hr{border:0;border-top:1px solid var(--div);width:100%;margin:35px 0 16px}
+.bk-line{display:flex;width:100%;padding:10px 0}
+.bk-line span{flex:.42;color:var(--sub);font-size:14px}
+.bk-line b{flex:.58;text-align:right;font-weight:500;font-size:15px}
+.bk-detail .txid{margin-top:auto;color:var(--sub);font-size:11px}
+.bk-detail .ok{width:100%;height:58px;border-radius:17px;background:var(--navy);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;margin-top:16px}
+/* 숨은 버튼 · 알림 · 선택창 */
+.bk-hot{position:absolute;right:0;bottom:0;width:84px;height:84px;z-index:20}
+.bk-hot.show{background:rgba(255,0,80,.25);outline:2px dashed #f05}
+.bk-push{position:absolute;left:8px;right:8px;top:6px;z-index:30;background:rgba(250,250,252,.98);border-radius:18px;box-shadow:0 8px 26px rgba(0,0,0,.22);padding:12px 14px;display:flex;gap:11px;transform:translateY(-150%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+.bk-push.on{transform:translateY(0)}
+.bk-push .lg{width:38px;height:38px;border-radius:10px}
+.bk-push .h{display:flex;font-size:13px;color:var(--sub)}
+.bk-push .h b{flex:1;color:#191F28}
+.bk-push p{margin:2px 0 0;font-size:14px;line-height:1.36;color:#191F28}
+.bk-dim{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:40;display:flex;align-items:center;justify-content:center}
+.bk-dialog{background:#fff;border-radius:28px;width:300px;padding:24px 22px 12px}
+.bk-dialog h3{margin:0 0 14px;font-size:18px}
+.bk-dialog .p{display:flex;align-items:center;padding:13px 14px;border-radius:12px;font-size:17px;color:var(--navy);font-weight:500}
+.bk-dialog .p.on{background:var(--pale);font-weight:800}
+.bk-dialog .p i{margin-left:auto;font-style:normal;color:var(--blue);font-weight:800}
+.bk-dialog .x{text-align:right;color:var(--blue);font-weight:700;padding:14px 8px 4px}
+.bk-toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(25,31,40,.9);color:#fff;font-size:13px;padding:9px 14px;border-radius:20px;z-index:50;white-space:nowrap}
+/* 잠금화면 */
+.bk-lock{position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#1d2a44,#05070c 70%);color:#fff;z-index:35;display:flex;flex-direction:column;align-items:center}
+.bk-lock .clk{font-size:76px;font-weight:300;margin-top:70px;letter-spacing:-.02em}
+.bk-lock .dt{font-size:16px;opacity:.85}
+.bk-lock .nt{margin-top:40px;width:calc(100% - 28px);background:rgba(255,255,255,.92);color:#191F28;border-radius:20px;padding:13px 14px;display:flex;gap:11px}
+.bk-lock .nt .lg{width:34px;height:34px;border-radius:50%}
+.bk-lock .nt .h{display:flex;font-size:12.5px;color:#55606e}
+.bk-lock .nt .h b{flex:1;color:#191F28}
+.bk-lock .nt p{margin:3px 0 0;font-size:14px;line-height:1.38}
+.bk-lock .hint{position:absolute;bottom:26px;font-size:12px;opacity:.55}
+/* 설정 */
+.bk-set h4{color:var(--blue);font-size:14px;margin:22px 0 6px}
+.bk-set .f{border:1px solid #c9cfd8;border-radius:6px;padding:7px 12px 8px;margin:6px 0}
+.bk-set .f small{display:block;color:var(--sub);font-size:11px}
+.bk-set .f div{font-size:15px}
+.bk-set .chips{display:flex;gap:6px;flex-wrap:wrap}
+.bk-set .chips span{border:1px solid var(--div);border-radius:20px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--sub)}
+.bk-set .chips span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bk-set .tx{background:var(--bg);border-radius:14px;padding:10px 12px;margin:6px 0;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.bk-set .tx b.dep{color:var(--dep)}
+.bk-set .hint{color:var(--sub);font-size:12px;line-height:1.5}
+.bk-foot{flex:0 0 auto;display:flex;gap:10px;padding:10px 16px;background:#fff}
+.bk-foot div{flex:1;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#F0F3F8;color:var(--navy)}
+.bk-foot div.dark{background:var(--navy);color:#fff}
+.pv-prof{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pv-prof button{font:inherit;font-size:12px;font-weight:800;cursor:pointer;border-radius:999px;padding:8px 12px;background:#111827;border:1px solid #263244;color:#cbd5ea}
+.pv-prof button.on{background:#7590ff;border-color:#7590ff;color:#fff}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#fff;min-height:0;display:flex;justify-content:center;overflow:hidden;user-select:none}.phone,.phone-shell,.phone-screen{width:100%!important;max-width:480px;height:100dvh!important;min-height:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:#fff}#side{display:none}.bk-lock .hint,.bk-toast{display:none!important}</style></head><body><div class="phone"><div class="phone-shell"><div class="phone-screen"><div class="sbar light"><span id="sb"></span><em>▮▮▮ ◗</em></div><div class="app" id="app"></div></div></div></div><div id="side"><div id="prof"></div><div id="scenes"></div><button id="hotShow"></button><button id="lockDemo"></button></div>
+<script>/* 공용 프리뷰 프레임워크 · DisolveWorks
+   각 앱 페이지는 PV.boot({ scenes, render }) 만 넘기면 된다.
+   ?shot=<sceneId> 으로 열면 화면만 남아 자동 캡처에 쓰인다. */
+(function () {
+  const PV = {};
+  const state = { scene: null, scenes: [], render: null };
+
+  PV.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+  PV.money = n => String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  PV.clock = s => { const n = Math.max(0, Math.ceil(s)); return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); };
+  PV.$ = sel => document.querySelector(sel);
+
+  /* 한 방향 드래그 슬라이더(앱의 SlideAction 재현) : 마우스·터치 모두 지원 */
+  PV.slider = function (node, opts) {
+    const dir = opts.direction === 'left' ? -1 : 1;
+    const knob = node.querySelector('.sl-knob');
+    const fill = node.querySelector('.sl-fill');
+    const label = node.querySelector('.sl-label');
+    const doneLabel = node.querySelector('.sl-done');
+    let value = 0, startValue = 0, startX = 0, dragging = false, fired = false, pointer = null;
+    const range = () => Math.max(1, node.clientWidth - knob.offsetWidth - 10);
+    function paint(v, animate) {
+      value = Math.max(0, Math.min(1, v));
+      const r = range();
+      const ease = animate ? 'transform .22s cubic-bezier(.2,.8,.3,1)' : 'none';
+      knob.style.transition = ease;
+      fill.style.transition = ease;
+      knob.style.transform = 'translateX(' + (dir * value * r) + 'px)';
+      fill.style.transform = 'translateX(' + (-dir * (1 - value) * node.clientWidth) + 'px)';
+      label.style.opacity = String(Math.max(0, 1 - value / 0.45));
+      doneLabel.style.opacity = String(Math.max(0, (value - 0.55) / 0.45));
+    }
+    paint(0, false);
+    function finish() {
+      if (fired) return; fired = true;
+      paint(1, true);
+      node.classList.add('sl-fired');
+      setTimeout(() => opts.onComplete && opts.onComplete(), 230);
+    }
+    function down(e) {
+      if (fired || node.dataset.locked === '1') return;
+      dragging = true; pointer = e.pointerId; startValue = value; startX = e.clientX;
+      try { node.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    }
+    function move(e) {
+      if (!dragging || e.pointerId !== pointer) return;
+      paint(startValue + dir * (e.clientX - startX) / range(), false);
+      e.preventDefault();
+    }
+    function up() {
+      if (!dragging) return;
+      dragging = false;
+      if (value >= 0.72) finish(); else paint(0, true);
+    }
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerup', up);
+    node.addEventListener('pointercancel', up);
+    node.addEventListener('lostpointercapture', up);
+    return { set: v => paint(v, false), reset: () => { fired = false; paint(0, false); } };
+  };
+
+  PV.go = function (id, silent) {
+    const found = state.scenes.find(s => s.id === id) || state.scenes[0];
+    if (!found) return;
+    state.scene = found.id;
+    document.querySelectorAll('.pv-scenes button').forEach(b => b.classList.toggle('on', b.dataset.id === found.id));
+    const cap = PV.$('.pv-cap');
+    if (cap) cap.textContent = found.cap || '';
+    if (state.render) state.render(found);
+    if (!silent && !document.body.classList.contains('shot')) {
+      try { history.replaceState(null, '', '#' + found.id); } catch (e) {}
+    }
+  };
+
+  PV.boot = function (config) {
+    state.scenes = config.scenes || [];
+    state.render = config.render;
+    const bar = PV.$('#scenes');
+    if (bar) {
+      bar.innerHTML = state.scenes.map((s, i) =>
+        '<button data-id="' + s.id + '"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + PV.esc(s.label) + '</span></button>').join('');
+      bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => PV.go(b.dataset.id)));
+    }
+    const params = new URLSearchParams(location.search);
+    const shot = params.get('shot');
+    if (shot) {
+      document.body.classList.add('shot');
+      PV.go(shot, true);
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { window.__pvReady = true; }, 260)));
+      return;
+    }
+    PV.go((location.hash || '').replace('#', '') || state.scenes[0].id);
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const i = state.scenes.findIndex(s => s.id === state.scene);
+      const next = e.key === 'ArrowRight' ? Math.min(state.scenes.length - 1, i + 1) : Math.max(0, i - 1);
+      PV.go(state.scenes[next].id);
+    });
+  };
+
+  window.PV = PV;
+})();
+</script><script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+</script><script>/* 하늘은행 웹 체험 · DisolveWorks
+   실제 APK(Compose) 화면과 같은 구성. 숨은 버튼·인물 전환·알림 동작도 같다. */
+(function () {
+  const PROFILES = [{"id": "eunju", "label": "최은주", "user": "최은주", "acctName": "하늘 자유입출금통장", "acctNo": "112-0482-••••07", "start": 2286910, "txs": [{"d": "2026-11-01", "t": "08:41", "n": "해맑은편의점", "a": -4300, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-01", "t": "11:20", "n": "행복마트 휘경점", "a": -38750, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-01", "t": "16:05", "n": "도레미피아노학원", "a": -150000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-01", "t": "21:13", "n": "빠른배송몰", "a": -27900, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-02", "t": "09:12", "n": "하늘정기적금 해지", "a": 10215400, "c": "적금해지", "m": "적금해지"}, {"d": "2026-11-02", "t": "10:34", "n": "에덴인베스트", "a": -10000000, "c": "인터넷뱅킹 이체", "m": "인터넷뱅킹 이체"}, {"d": "2026-11-02", "t": "14:22", "n": "푸른약국", "a": -8600, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-02", "t": "18:47", "n": "한우마을정육점", "a": -23000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-03", "t": "09:03", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-03", "t": "12:15", "n": "행복마트 휘경점", "a": -15480, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-03", "t": "17:40", "n": "크린세탁", "a": -9000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-04", "t": "07:55", "n": "한빛도시가스", "a": -46210, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-04", "t": "09:31", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-04", "t": "13:02", "n": "엄마손반찬", "a": -22000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-04", "t": "20:10", "n": "최은희", "a": -50000, "c": "모바일이체", "m": "모바일이체"}, {"d": "2026-11-05", "t": "09:17", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-05", "t": "10:48", "n": "하늘텔레콤", "a": -56300, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-05", "t": "15:36", "n": "미소헤어", "a": -25000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-05", "t": "19:22", "n": "해맑은편의점", "a": -6700, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-06", "t": "08:30", "n": "이장훈", "a": 500000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-06", "t": "09:48", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-06", "t": "11:05", "n": "행복마트 휘경점", "a": -61240, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-06", "t": "16:30", "n": "휘경동엄마모임", "a": -30000, "c": "모바일이체", "m": "모바일이체"}, {"d": "2026-11-07", "t": "09:06", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-07", "t": "10:12", "n": "한결생명", "a": -87000, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-07", "t": "14:44", "n": "빠른배송몰", "a": -19800, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-07", "t": "18:20", "n": "싱싱야채", "a": -7500, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-08", "t": "10:02", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-08", "t": "12:37", "n": "꼬마김밥", "a": -12000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-08", "t": "17:55", "n": "하늘카드", "a": -284350, "c": "카드대금", "m": "카드대금"}, {"d": "2026-11-09", "t": "09:21", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "타행입금"}, {"d": "2026-11-09", "t": "11:47", "n": "행복마트 휘경점", "a": -24900, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-09", "t": "13:30", "n": "용맹태권도", "a": -130000, "c": "체크카드", "m": "체크카드 승인"}], "live": {"d": "2026-11-10", "t": "09:15", "n": "에덴인베스트", "a": 30000, "c": "타행입금", "m": "이자 입금"}}, {"id": "dongjae", "label": "백동재", "user": "백동재", "acctName": "하늘 직장인 급여통장", "acctNo": "112-0731-••••46", "start": 5303300, "txs": [{"d": "2026-11-03", "t": "08:12", "n": "하늘교통", "a": -1550, "c": "후불교통", "m": "후불교통"}, {"d": "2026-11-03", "t": "12:20", "n": "든든한끼 백반", "a": -9000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-04", "t": "09:00", "n": "다솜빌 월세", "a": -550000, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-04", "t": "19:42", "n": "하늘마트 상도점", "a": -32400, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-05", "t": "10:48", "n": "하늘텔레콤", "a": -61200, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-06", "t": "12:31", "n": "든든한끼 백반", "a": -9000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-06", "t": "22:15", "n": "해맑은편의점", "a": -8900, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-07", "t": "18:03", "n": "김선배", "a": 50000, "c": "모바일입금", "m": "모바일입금"}, {"d": "2026-11-08", "t": "13:10", "n": "빠른배송몰", "a": -24800, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-09", "t": "20:30", "n": "골목포차", "a": -46000, "c": "체크카드", "m": "체크카드 승인"}], "live": {"d": "2026-11-10", "t": "09:00", "n": "(주)한빛물산", "a": 2850000, "c": "급여이체", "m": "급여"}}, {"id": "dohee", "label": "김도희", "user": "김도희", "acctName": "하늘 자유입출금통장", "acctNo": "112-0915-••••02", "start": 427800, "txs": [{"d": "2026-11-03", "t": "10:05", "n": "달빛카페", "a": -5800, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-03", "t": "15:40", "n": "하늘서점", "a": -16200, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-04", "t": "11:30", "n": "엄마", "a": 100000, "c": "모바일입금", "m": "용돈"}, {"d": "2026-11-04", "t": "19:10", "n": "봄날분식", "a": -11000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-05", "t": "10:48", "n": "하늘텔레콤", "a": -38500, "c": "자동이체", "m": "자동이체"}, {"d": "2026-11-06", "t": "14:22", "n": "소소옷가게", "a": -39000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-07", "t": "09:15", "n": "하늘교통", "a": -1450, "c": "후불교통", "m": "후불교통"}, {"d": "2026-11-08", "t": "17:55", "n": "달빛카페", "a": -6300, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-11-09", "t": "21:40", "n": "빠른배송몰", "a": -22900, "c": "체크카드", "m": "체크카드 승인"}], "live": {"d": "2026-11-10", "t": "10:20", "n": "엄마", "a": 50000, "c": "모바일입금", "m": "용돈"}}, {"id": "janghoon", "label": "이장훈 (기존)", "user": "이장훈", "acctName": "생활비 입출금통장", "acctNo": "312-08-••••-472", "start": 2363400, "txs": [{"d": "2026-09-08", "t": "19:40", "n": "더온 한정식 식당", "a": -470000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-09-10", "t": "09:16", "n": "이장훈", "a": 1000000, "c": "하늘은행 이체", "m": "생활비"}, {"d": "2026-09-11", "t": "23:08", "n": "UI 편의점", "a": -7800, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2026-09-12", "t": "18:42", "n": "한국KY주유소", "a": -100000, "c": "체크카드", "m": "체크카드 승인"}], "live": {"d": "2026-09-12", "t": "21:47", "n": "SPHINX HOLDINGS", "a": 3500000000, "c": "타행이체", "m": "투자금 입금"}}, {"id": "janghoon8", "label": "이장훈 (8부)", "user": "이장훈", "acctName": "생활비 입출금통장", "acctNo": "312-08-••••-472", "start": 1286402310, "txs": [{"d": "2027-06-29", "t": "12:48", "n": "더온 한정식 식당", "a": -386000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2027-06-30", "t": "09:00", "n": "스마일수학학원", "a": -450000, "c": "자동이체", "m": "학원비"}, {"d": "2027-07-01", "t": "18:22", "n": "한국KY주유소", "a": -120000, "c": "체크카드", "m": "체크카드 승인"}, {"d": "2027-07-02", "t": "10:05", "n": "아파트 관리비", "a": -684200, "c": "자동이체", "m": "관리비"}], "live": {"d": "2027-07-05", "t": "14:10", "n": "태백", "a": 500000000, "c": "타행이체", "m": "입금"}}];
+  const esc = PV.esc, won = n => Math.abs(n).toLocaleString('ko-KR');
+  const st = { pid: 'eunju', fired: false, screen: 'home', sel: null, picker: false, lock: false, push: false, toast: '', flash: false, hot: false };
+  const P = () => PROFILES.find(p => p.id === st.pid);
+  const lockDate = d => { const x = new Date(d + 'T00:00:00'); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일 ' + '일월화수목금토'[x.getDay()] + '요일'; };
+  const LOGO = '<img class="bk-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTQgMTIxIj4KICA8cGF0aCBmaWxsPSIjMkE2Rjc0IiBkPSJNMCAwaDM3djQ5aDQyVjBoMzV2MTIxSDc5VjczSDM3djQ4SDB6TTE3OSAwaDM1djEyMWgtMzV6Ii8+CiAgPHBhdGggZmlsbD0iIzRDQjlBOCIgZD0ibTExNCAwIDkxIDEyMWgtMzhsLTUzLTY4eiIvPgo8L3N2Zz4K" alt="">';
+
+  function computed() {
+    const p = P();
+    const rows = p.txs.map(t => ({ t, live: false })).concat(st.fired ? [{ t: p.live, live: true }] : []);
+    rows.sort((a, b) => (a.t.d + a.t.t < b.t.d + b.t.t ? -1 : 1));
+    let bal = p.start;
+    return rows.map((r, i) => { bal += r.t.a; const [y, m, d] = r.t.d.split('-');
+      return { ...r.t, live: r.live, bal, y, md: m + '.' + d, id: 'TX-' + r.t.d.replace(/-/g, '') + '-' + r.t.t.replace(':', '') + String(i).padStart(2, '0') }; });
+  }
+  const balance = () => { const c = computed(); return c.length ? c[c.length - 1].bal : P().start; };
+
+  function home() {
+    const p = P();
+    return `<div class="app bk pale"><div class="scroll">
+      <div class="bk-home-top"><h1 class="tap" id="homeTitle"><span class="bk-logo">${LOGO}</span>홈</h1><span class="bk-pill tap" id="pill">● ${esc(p.user)}님</span><span class="bk-bell">♧<i></i></span></div>
+      <div class="bk-promo"><div class="bk-sym big">S</div><div style="flex:1;margin-left:16px"><b>일상에 여유를 더하는 금융</b><span>하늘 라이프 혜택 확인하기</span></div><span style="color:#687384;font-size:24px">×</span></div>
+      <div class="bk-card bk-acct tap" data-go="list"><div class="t"><b>${esc(p.acctName)}</b><span>${esc(p.acctNo)}</span><em>⋮</em></div>
+        <div class="bk-bal">${won(balance())}원</div>
+        <div class="bk-btns"><div class="bk-btn">거래내역</div><div class="bk-btn dark">이체하기</div></div></div>
+      <div class="bk-card bk-shortcuts"><div><span class="bk-sym">₩</span>내 자산</div><div><span class="bk-sym">⇄</span>자동이체</div><div><span class="bk-sym">ϟ</span>자동충전</div><div><span class="bk-sym">▦</span>편집하기</div></div>
+      <div class="bk-card bk-asset"><div class="h"><b>내 자산</b><span>관리</span></div><div class="k">예금 · 입출금</div>
+        <div class="r"><span class="bk-logo">${LOGO}</span><div><b>하늘은행</b><span>${esc(p.acctName)}</span></div><b>${won(balance())}원</b></div></div>
+      <div style="height:24px"></div></div>
+      <div class="bk-nav"><div class="on"><i>⌂</i>홈</div><div><i>▰</i>상품</div><div><i>↗</i>이체</div><div><i>◇</i>자산</div><div><i>≡</i>전체</div></div></div>`;
+  }
+  function list() {
+    const p = P(), rows = computed().slice().reverse();
+    return `<div class="app bk white"><div class="bk-head"><span class="back tap" data-go="home">‹</span><h2></h2><span>관리</span></div><div class="scroll" style="padding:0">
+      <div class="bk-list-top"><h1>${esc(p.acctName)}</h1><div class="no">${esc(p.acctNo)}  ▣</div><div class="bk-bal">${won(balance())}원</div>
+      <div class="bk-btns" style="margin-top:28px"><div class="bk-btn">내역 받기</div><div class="bk-btn dark">이체하기</div></div></div>
+      <div class="bk-band"></div><div class="bk-chips"><span class="on">1개월</span><span>3개월</span><span>직접설정</span><em>입출금 · 최신순⌄</em></div>
+      ${rows.map(r => `<div class="bk-row tap${r.live && st.flash ? ' flash' : ''}" data-tx="${r.id}"><div class="in"><div class="d">${r.md}  |  ${r.t}</div>
+        <div class="m"><div class="n"><b>${esc(r.n)}</b><span>${r.a > 0 ? '입금' : '출금'}</span></div><div class="a"><b class="${r.a > 0 ? 'dep' : ''}${Math.abs(r.a) >= 1e9 ? ' huge' : ''}">${r.a > 0 ? '+' : '-'}${won(r.a)}원</b><span>잔액 ${won(r.bal)}원</span></div></div></div></div>`).join('')}
+      <div style="height:30px"></div></div></div>`;
+  }
+  function detail() {
+    const all = computed(), r = all.find(x => x.id === st.sel) || all[all.length - 1], dep = r.a > 0;
+    return `<div class="app bk white"><div class="bk-head"><span class="back tap" data-go="list">‹</span><h2>거래 상세</h2><span></span></div>
+      <div class="bk-detail"><div class="bk-ico" style="color:${dep ? '#315FE7' : '#132B47'}">${dep ? '↓' : '↑'}</div><div class="who">${esc(r.n)}</div>
+      <div class="amt${Math.abs(r.a) >= 1e9 ? ' huge' : ''}" style="color:${dep ? '#315FE7' : '#132B47'}">${dep ? '+' : '-'}${won(r.a)}원</div><hr>
+      ${[['거래일시', r.y + '.' + r.md + '  ' + r.t], ['거래구분', dep ? '입금' : '출금'], ['거래처명', r.n], ['거래 후 잔액', won(r.bal) + '원'], ['적요', r.m], ['거래유형', r.c]]
+        .map(([k, v]) => `<div class="bk-line"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+      <div class="txid">거래번호 ${r.id}</div><div class="ok tap" data-go="list">확인</div></div></div>`;
+  }
+  function settings() {
+    const p = P();
+    return `<div class="app bk white"><div class="bk-head"><span class="back tap" data-go="home">‹</span><h2>소품 설정</h2><span></span></div><div class="scroll bk-set">
+      <h4>계좌 선택 (선택하면 바로 바뀌어요)</h4><div class="chips">${PROFILES.map(x => `<span class="tap${x.id === st.pid ? ' on' : ''}" data-pid="${x.id}">${esc(x.label)}</span>`).join('')}</div>
+      <p class="hint">촬영 중 바꾸기: 홈 화면 오른쪽 위 '○○님' 표시를 빠르게 5번 누르기</p>
+      <h4>계좌 정보</h4>${[['홈 화면 이름 (○○님)', p.user], ['통장 이름', p.acctName], ['계좌번호', p.acctNo], ['시작 잔액', won(p.start)]].map(([k, v]) => `<div class="f"><small>${k}</small><div>${esc(v)}</div></div>`).join('')}
+      <h4>거래내역 (${p.txs.length}건)</h4>${p.txs.slice(-4).map(t => `<div class="tx"><span>${t.d.slice(5)} ${t.t} · ${esc(t.n)}</span><b class="${t.a > 0 ? 'dep' : ''}">${t.a > 0 ? '+' : '-'}${won(t.a)}</b></div>`).join('')}
+      <p class="hint">APK에서는 거래를 추가·삭제·수정하고 날짜를 한 번에 옮길 수 있어요.</p>
+      <h4>숨은 버튼 거래 (탭하면 들어옴)</h4><div class="tx"><span>${esc(p.live.n)} · ${esc(p.live.c)}</span><b class="${p.live.a > 0 ? 'dep' : ''}">${p.live.a > 0 ? '+' : '-'}${won(p.live.a)}</b></div>
+      <p class="hint">화면 끈 상태로 받기: 초(예: 10)를 적고 저장 → 숨은 버튼 탭 → 전원 버튼으로 화면 끄기. 정한 시간 뒤 잠금화면에 하늘은행 알림이 떠요.</p>
+      <h4>숨은 버튼</h4><div class="chips"><span class="on">오른쪽 아래</span><span>왼쪽 아래</span><span>오른쪽 위</span></div><p class="hint">탭 = 거래 들어옴 · 길게 누르기 = 되돌리기</p><div style="height:20px"></div></div>
+      <div class="bk-foot"><div>기본값 복원</div><div class="dark tap" data-go="home">저장하고 닫기</div></div></div>`;
+  }
+  function pushText() {
+    const p = P(), t = p.live, dg = p.acctNo.replace(/\D/g, '');
+    const masked = dg.length >= 5 ? dg.slice(0, 3) + '-****-**' + dg.slice(-2) : p.acctNo;
+    return `[${t.a > 0 ? '입금' : '출금'}] ${won(t.a)}원 ${t.n} ${t.a > 0 ? '→' : '←'} ${masked} 잔액 ${won(balance())}원`;
+  }
+  function overlays() {
+    let h = `<div class="bk-push${st.push ? ' on' : ''}"><div class="lg">${LOGO}</div><div style="flex:1;min-width:0"><div class="h"><b>하늘은행</b><span>지금</span></div><p>${esc(st.fired ? pushText() : '')}</p></div></div>`;
+    if (st.lock) {
+      const lt = P().live.t;
+      h += `<div class="bk-lock tap" id="lock"><div class="clk">${lt}</div><div class="dt">${lockDate(P().live.d)}</div>
+        ${st.fired ? `<div class="nt"><div class="lg">${LOGO}</div><div style="flex:1"><div class="h"><b>하늘은행</b><span>지금</span></div><p>${esc(pushText())}</p></div></div>` : ''}
+        <div class="hint">${st.fired ? '알림을 누르면 앱으로 돌아가요' : '화면 꺼짐 · 잠시 뒤 알림이 와요'}</div></div>`;
+    }
+    if (st.picker) h += `<div class="bk-dim" id="dim"><div class="bk-dialog"><h3>계좌 선택</h3>${PROFILES.map(x => `<div class="p tap${x.id === st.pid ? ' on' : ''}" data-pick="${x.id}">${esc(x.label)}${x.id === st.pid ? '<i>✓</i>' : ''}</div>`).join('')}<div class="x tap" id="pickClose">닫기</div></div></div>`;
+    if (st.toast) h += `<div class="bk-toast">${esc(st.toast)}</div>`;
+    if (!st.lock && st.screen !== 'settings') h += `<div class="bk-hot${st.hot ? ' show' : ''}" id="hot"></div>`;
+    return h;
+  }
+  const VIEWS = { home, list, detail, settings };
+  function draw() {
+    const root = document.getElementById('app');
+    root.innerHTML = VIEWS[st.screen]() + overlays();
+    root.querySelectorAll('[data-go]').forEach(n => n.onclick = () => { st.screen = n.dataset.go; st.flash = false; draw(); });
+    root.querySelectorAll('[data-tx]').forEach(n => n.onclick = () => { st.sel = n.dataset.tx; st.screen = 'detail'; draw(); });
+    root.querySelectorAll('[data-pid],[data-pick]').forEach(n => n.onclick = () => pick(n.dataset.pid || n.dataset.pick));
+    const pill = root.querySelector('#pill');
+    if (pill) { let c = 0, last = 0; pill.onclick = () => { const now = Date.now(); c = now - last < 700 ? c + 1 : 1; last = now; if (c >= 5) { c = 0; st.picker = true; draw(); } }; }
+    const ht = root.querySelector('#homeTitle'); if (ht) longPress(ht, 700, () => { st.screen = 'settings'; draw(); });
+    const hot = root.querySelector('#hot'); if (hot) longPress(hot, 600, undo, fire);
+    const dim = root.querySelector('#dim'); if (dim) root.querySelector('#pickClose').onclick = () => { st.picker = false; draw(); };
+    const lock = root.querySelector('#lock'); if (lock && st.fired) lock.onclick = () => { st.lock = false; st.screen = 'list'; st.flash = true; draw(); };
+    renderSide();
+  }
+  function longPress(node, ms, onLong, onTap) {
+    let tm = null, long = false;
+    node.addEventListener('pointerdown', e => { long = false; tm = setTimeout(() => { long = true; onLong(); }, ms); });
+    node.addEventListener('pointerup', () => { clearTimeout(tm); if (!long && onTap) onTap(); });
+    node.addEventListener('pointerleave', () => clearTimeout(tm));
+  }
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function fire() {
+    if (st.fired) return;
+    st.push = false; st.fired = true; st.flash = true; draw(); if (window.BKding) BKding();
+    requestAnimationFrame(() => { st.push = true; draw(); });
+    later(() => { st.push = false; draw(); }, 4200);
+  }
+  function undo() { clearTimers(); st.fired = false; st.push = false; st.lock = false; st.flash = false; if (st.screen === 'detail') st.screen = 'list'; toast('되돌림 (다음 테이크 준비)'); }
+  function toast(m) { st.toast = m; draw(); later(() => { st.toast = ''; draw(); }, 1400); }
+  function pick(id) { clearTimers(); st.pid = id; st.fired = false; st.push = false; st.picker = false; st.lock = false; st.screen = st.screen === 'settings' ? 'settings' : 'home'; toast(P().label + ' 계좌'); }
+  function lockDemo() { clearTimers(); st.fired = false; st.lock = true; st.screen = 'home'; draw(); later(() => { st.fired = true; draw(); }, 3000); }
+
+  function renderSide() {
+    const box = document.getElementById('prof'); if (!box) return;
+    box.innerHTML = PROFILES.map(x => `<button data-id="${x.id}" class="${x.id === st.pid ? 'on' : ''}">${esc(x.label)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => pick(b.dataset.id));
+    const hb = document.getElementById('hotShow'); if (hb) hb.textContent = st.hot ? '숨은 버튼 위치 숨기기' : '숨은 버튼 위치 보기';
+  }
+  document.getElementById('hotShow').onclick = () => { st.hot = !st.hot; draw(); };
+  document.getElementById('lockDemo').onclick = lockDemo;
+
+  const S = (id, label, cap, set) => ({ id, label, cap, set });
+  const scenes = [
+    S('home', '최은주 · 홈', '홈 화면. 오른쪽 위 이름표를 빠르게 5번 누르면 계좌 선택창이 떠요.', { pid: 'eunju', screen: 'home' }),
+    S('list', '최은주 · 거래내역', '계좌 카드를 누르면 거래내역. 잔액은 거래마다 자동 계산돼요.', { pid: 'eunju', screen: 'list' }),
+    S('deposit', '숨은 버튼 · 입금 들어옴', '오른쪽 아래 구석을 탭하면 푸시 알림과 함께 에덴인베스트 3만원이 들어와요. 길게 누르면 되돌리기.', { pid: 'eunju', screen: 'list', fired: true, push: true, flash: true }),
+    S('detail', '거래 상세', '거래를 누르면 상세 화면이 열려요.', { pid: 'eunju', screen: 'detail', fired: true }),
+    S('lock', '화면 꺼짐 · 잠금화면 알림', '숨은 버튼을 누르고 화면을 끄면, 정한 시간 뒤 잠금화면에 입금 알림이 떠요.', { pid: 'eunju', screen: 'home', fired: true, lock: true }),
+    S('picker', '계좌 선택창', '최은주 · 백동재 · 김도희 · 이장훈 중 하나를 고르면 이름·계좌·잔액·거래내역이 모두 바뀌어요.', { pid: 'eunju', screen: 'home', picker: true }),
+    S('dongjae', '백동재 · 홈', '백동재 급여통장. 숨은 버튼을 누르면 급여가 들어와요.', { pid: 'dongjae', screen: 'home' }),
+    S('dohee', '김도희 · 거래내역', '김도희 자유입출금통장.', { pid: 'dohee', screen: 'list' }),
+    S('janghoon', '이장훈 · 35억 입금', '기존 촬영분. 숨은 버튼을 누르면 SPHINX HOLDINGS 35억이 들어와요.', { pid: 'janghoon', screen: 'list', fired: true }),
+    S('janghoon8', '이장훈 · 8부 5억 입금', '8부 2씬. 숨은 버튼을 누르면 5억이 들어와요.', { pid: 'janghoon8', screen: 'list', fired: true }),
+    S('settings', '소품 설정', "'홈' 글자를 길게 누르면 열리는 설정. 인물별 이름·계좌·거래내역·숨은 거래를 현장에서 고쳐요.", { pid: 'eunju', screen: 'settings' })
+  ];
+  window.BK = { PROFILES, st, draw, fire, undo, lockDemo, clearTimers };
+  PV.boot({ scenes, render: s => {
+    clearTimers();
+    Object.assign(st, { fired: false, push: false, picker: false, lock: false, flash: false, toast: '', sel: null }, s.set);
+    if (s.id === 'detail') st.sel = computed().slice(-1)[0].id;
+    draw();
+  } });
+})();
+</script><script>
+let AC;const ding=()=>{if(!PK.get('snd'))return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume();[[1318,0],[1760,.11]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.start(t);o.stop(t+.6)})}catch(e){}};window.BKding=ding;const B=BK,pr=B.PROFILES.find(x=>x.id==='janghoon8');let tm;
+function apply(){const g=PK.get;pr.user=g('user');pr.start=(+g('bal')||0)-pr.txs.reduce((a,t)=>a+t.a,0);pr.live.n=g('from');pr.live.a=+g('amt')||0;pr.live.d=g('date');pr.live.t=g('time');document.getElementById('sb').textContent=g('time')}
+function go(o){clearTimeout(tm);B.clearTimers();apply();Object.assign(B.st,{pid:'janghoon8',fired:false,push:false,picker:false,lock:false,flash:false,toast:'',sel:null,screen:'home'},o);B.draw()}
+PK.init({key:'dw-p8s2-bank',title:'8부 2씬 5억 입금',fields:[{id:'from',label:'보낸 사람',def:'태백'},{id:'amt',label:'입금액',type:'num',def:500000000},{id:'bal',label:'입금 전 잔액',type:'num',def:1284762110},{id:'user',label:'이름',def:'이장훈'},{id:'date',label:'날짜 (2027-07-05 형식)',def:'2027-07-05'},{id:'time',label:'시각',def:'14:10'},{id:'wait',label:'잠금화면 알림까지 (초)',type:'num',def:4},{id:'snd',label:'알림음 (딩)',type:'check',def:true}],
+actions:[{label:'앱 켜진 상태',fn:()=>go({})},{label:'거래내역 화면',fn:()=>go({screen:'list'})},{label:'잠금화면에서 알림',fn:()=>{go({lock:true});tm=setTimeout(()=>{B.st.fired=true;B.draw();ding()},PK.get('wait')*1000)}},{label:'지금 입금',fn:()=>B.fire()}],
+onChange:()=>{apply();B.draw()},reset:()=>go({}),onKey:e=>{if(e.code==='Space'){B.fire();return true}},help:'오른쪽 아래 구석 누르기: 5억 입금 알림 · 길게 누르기: 되돌리기<br>잠금화면 알림을 누르면 거래내역이 열립니다.'});
+go({});</script></body></html>

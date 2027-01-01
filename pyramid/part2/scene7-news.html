@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><title>대영뉴스</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.pk-slot{position:relative;overflow:hidden;background:#00ff00}
+.pk-slot video,.pk-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-slot.contain video,.pk-slot.contain img{object-fit:contain;background:#000}
+.pk-mk{position:absolute;inset:0;pointer-events:none}
+.pk-mk i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+.pk-mk i:before,.pk-mk i:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:12%;background:#00b400;transform:translate(-50%,-50%)}
+.pk-mk i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pk{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17181d;color:#e9eaf0;z-index:9999;display:none;flex-direction:column;font-size:13px;box-shadow:-12px 0 40px rgba(0,0,0,.4);user-select:text}
+#pk.on{display:flex}
+#pk header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #2b2d36;font-weight:700;font-size:14px}
+#pk header button{margin-left:auto;padding:8px 14px;background:#2b2d36;border-radius:8px;font-size:13px}
+#pk .b{flex:1;overflow:auto;padding:14px 16px 40px}
+#pk h4{font-size:12px;color:#9a9dab;margin:16px 0 8px;font-weight:600}#pk h4:first-child{margin-top:0}
+#pk label.f{display:block;margin-bottom:10px;color:#b9bcc9;font-size:12px}
+#pk label.f>*{display:block;width:100%;margin-top:4px}
+#pk label.c{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+#pk input[type=text],#pk input[type=number],#pk textarea,#pk select{background:#0e0f13;border:1px solid #343743;border-radius:7px;color:#fff;padding:9px 10px;font:inherit;font-size:14px}
+#pk textarea{min-height:110px;resize:vertical;line-height:1.5}
+#pk .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#pk .acts button,#pk .sl button{background:#2b2d36;border-radius:8px;padding:11px 8px;font-size:13px}
+#pk .acts button.on{background:#3d63ff}
+#pk .sl{display:flex;gap:7px;align-items:center;margin-bottom:8px}#pk .sl span{flex:1}
+#pk p{color:#9a9dab;line-height:1.65;font-size:12px}
+
+body{background:#dfe2e7;display:flex;justify-content:center;color:#16191f}
+.ph{width:100%;max-width:460px;height:100dvh;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{height:54px;flex:none;display:flex;align-items:center;padding:0 16px;gap:10px;margin-top:env(safe-area-inset-top)}
+.lg{font-weight:900;font-size:21px;letter-spacing:-.05em;color:#0b3a7e}.lg i{font-style:normal;color:#d5212e;margin-left:3px}
+header svg{width:24px;height:24px;stroke:#16191f;fill:none;stroke-width:1.9;stroke-linecap:round}header svg:first-of-type{margin-left:auto}
+.pl{position:relative;width:100%;aspect-ratio:16/9;background:#000;flex:none;overflow:hidden}.pl .pk-slot{position:absolute;inset:0}
+.bug{position:absolute;right:3.2%;top:5%;font-weight:900;color:#fff;font-size:calc(var(--w)*.034);letter-spacing:-.04em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.l3{position:absolute;left:0;right:0;bottom:0;padding:0 4% 5.5%}.l3 .k{display:inline-block;background:#d5212e;color:#fff;font-weight:800;font-size:calc(var(--w)*.03);padding:.28em .7em}
+.l3 .t{background:#0b2f68;color:#fff;font-weight:800;font-size:calc(var(--w)*.05);letter-spacing:-.045em;padding:.32em .55em;line-height:1.25;white-space:nowrap;overflow:hidden}
+.nm{position:absolute;right:4%;bottom:calc(var(--w)*.147);background:rgba(255,255,255,.94);color:#101c30;font-size:calc(var(--w)*.031);font-weight:700;padding:.35em .7em}.nm span{color:#40506b;font-weight:500;margin-left:.5em}
+.ui{position:absolute;inset:0;background:rgba(0,0,0,.34);opacity:0;transition:opacity .2s;pointer-events:none}.ui.on{opacity:1;pointer-events:auto}
+.ui .pp{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center}.ui .pp svg{width:30px;fill:#fff}
+.ui .br{position:absolute;left:14px;right:14px;bottom:9px;display:flex;align-items:center;gap:10px;color:#fff;font-size:12px}.ui .tr{flex:1;height:3px;background:rgba(255,255,255,.4);position:relative}.ui .tr i{position:absolute;left:0;top:0;bottom:0;background:#e53340}
+.ui .fs{width:30px;height:30px;display:grid;place-items:center}.ui .fs svg{width:20px;stroke:#fff;fill:none;stroke-width:2}
+.sc{flex:1;overflow-y:auto;padding-bottom:30px}.sc::-webkit-scrollbar{width:0}
+.ar{padding:18px 18px 20px}.ar h1{font-size:22px;line-height:1.38;letter-spacing:-.035em;font-weight:800;word-break:keep-all}.meta{color:#767d89;font-size:13px;margin:11px 0 16px}
+.bt{display:flex;gap:8px;margin-bottom:18px}.bt span{border:1px solid #d9dde4;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600}
+.tx{font-size:17px;line-height:1.75;letter-spacing:-.02em;color:#272b33;white-space:pre-line;word-break:keep-all}
+.rl{border-top:8px solid #f1f3f6;padding:18px}.rl h3{font-size:17px;margin-bottom:6px}.ri{display:flex;gap:13px;padding:12px 0}.ri+.ri{border-top:1px solid #eef0f3}.ri .th{width:118px;aspect-ratio:16/9;background:linear-gradient(135deg,var(--a),var(--b));border-radius:5px;flex:none;position:relative}.ri .th b{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:1px 5px;border-radius:3px;font-weight:600}.ri p{font-size:15px;line-height:1.42;font-weight:600;letter-spacing:-.02em}.ri small{display:block;color:#858c98;margin-top:5px;font-size:12px;font-weight:400}
+.pk-slot:has(.pk-mk)~.ui{background:none}.ph.wide .pl{position:fixed;inset:0;z-index:20;aspect-ratio:auto;height:100dvh;width:100vw}
+.ph.wide.rot .pl{width:100dvh;height:100vw;left:100%;right:auto;bottom:auto;transform-origin:0 0;transform:rotate(90deg);position:absolute}
+</style></head><body><div class="ph"><header><div class="lg"><span data-t="brand"></span><i>뉴스</i></div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></header>
+<div class="pl" id="pl"><div class="pk-slot" data-slot="v" data-hold></div><div class="bug"><span data-t="brand"></span>뉴스</div><div class="nm" id="nm"></div><div class="l3" id="l3"><div class="k" data-t="kick"></div><div class="t" data-t="sup"></div></div>
+<div class="ui on" id="ui"><div class="pp" id="pp"></div><div class="br num"><span id="c">00:00</span><div class="tr"><i id="bar"></i></div><span id="d"></span><span class="fs" id="fs"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></div></div></div>
+<div class="sc"><article class="ar"><h1 data-t="title"></h1><div class="meta"><span data-t="date"></span> · 조회 <span data-t="views"></span></div><div class="bt"><span>공유</span><span>저장</span><span>가가</span></div><div class="tx" data-t="body"></div></article><section class="rl"><h3>관련 뉴스</h3><div id="rel"></div></section></div></div>
+<script>/* 촬영용 공통 기능: 숨은 설정창 · 그린/영상 교체 · 한글 자동 타이핑 */
+const PK=(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let cfg,V={},media={},db=null;
+const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(V))}catch(e){}};
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('dw-prop-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const tx=(mode,fn)=>new Promise(r=>{if(!db)return r();try{const q=fn(db.transaction('m',mode).objectStore('m'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const MK=[[12,12],[88,12],[50,50],[12,88],[88,88]];
+function paint(id){$$(`.pk-slot[data-slot="${id}"]`).forEach(n=>{[...n.querySelectorAll(':scope>.pk-m,:scope>.pk-mk')].forEach(x=>x.remove());const m=media[id];let e;
+  if(m){e=document.createElement(m.v?'video':'img');e.className='pk-m';e.src=m.u;if(m.v){e.loop=true;e.playsInline=true;e.muted=!V.__sound;if(!n.hasAttribute('data-hold'))e.play().catch(()=>{})}}
+  else{e=document.createElement('div');e.className='pk-mk';if(V.__mk!==false)e.innerHTML=MK.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}
+  n.prepend(e)})}
+const paintAll=()=>(cfg.slots||[]).forEach(s=>paint(s.id));
+function setMedia(id,blob){if(media[id])URL.revokeObjectURL(media[id].u);if(blob)media[id]={u:URL.createObjectURL(blob),v:/^video/.test(blob.type)};else delete media[id];paint(id);if(cfg.onMedia)cfg.onMedia(id,!!blob)}
+function build(){const p=document.createElement('div');p.id='pk';p.innerHTML=`<header>${esc(cfg.title)} · 촬영 설정<button data-x>닫기</button></header><div class="b">
+  ${cfg.actions?`<h4>장면 · 조작</h4><div class="acts">${cfg.actions.map((a,i)=>`<button data-a="${i}">${esc(a.label)}</button>`).join('')}<button data-fs>전체화면</button><button data-rs>처음부터 (R)</button></div>`:''}
+  ${(cfg.slots||[]).length?`<h4>영상 · 사진 넣기 (이 기기에만 저장)</h4>${cfg.slots.map(s=>`<div class="sl"><span>${esc(s.label)}</span><button data-pick="${s.id}">선택</button><button data-clr="${s.id}">그린</button></div>`).join('')}<label class="c"><input type="checkbox" data-sys="__mk">그린에 마킹 포인트 표시</label><label class="c"><input type="checkbox" data-sys="__sound">영상 소리 켜기</label>`:''}
+  <h4>내용</h4>${(cfg.fields||[]).map(f=>f.type==='check'?`<label class="c"><input type="checkbox" data-f="${f.id}">${esc(f.label)}</label>`:`<label class="f">${esc(f.label)}${f.type==='area'?`<textarea data-f="${f.id}"></textarea>`:f.type==='select'?`<select data-f="${f.id}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input type="${f.type==='num'?'number':'text'}" data-f="${f.id}">`}</label>`).join('')}
+  <div class="acts"><button data-def>내용 기본값으로</button></div><h4>조작법</h4><p>${cfg.help||''}<br>설정 열기: 화면 왼쪽 위 구석 1초 누르기 · PC는 F2 또는 \` 키<br>R 처음부터 · F 전체화면</p></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('x' in d)open(false);if('fs' in d)full();if('rs' in d){open(false);cfg.reset&&cfg.reset()}if(d.a){open(false);cfg.actions[+d.a].fn()}
+    if('def' in d){(cfg.fields||[]).forEach(f=>V[f.id]=f.def);save();sync();cfg.onChange&&cfg.onChange()}
+    if(d.pick){const i=document.createElement('input');i.type='file';i.accept='video/*,image/*';i.onchange=()=>{const f=i.files[0];if(f){setMedia(d.pick,f);tx('readwrite',s=>s.put(f,cfg.key+':'+d.pick))}};i.click()}
+    if(d.clr){setMedia(d.clr,null);tx('readwrite',s=>s.delete(cfg.key+':'+d.clr))}});
+  p.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.sys){V[d.sys]=t.checked;save();paintAll();return}if(!d.f)return;V[d.f]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save();cfg.onChange&&cfg.onChange(d.f)})}
+function sync(){$$('#pk [data-f]').forEach(n=>{n.type==='checkbox'?n.checked=!!V[n.dataset.f]:n.value=V[n.dataset.f]});$$('#pk [data-sys]').forEach(n=>n.checked=n.dataset.sys==='__mk'?V.__mk!==false:!!V[n.dataset.sys])}
+const isOpen=()=>$('#pk').classList.contains('on');
+function open(v){$('#pk').classList.toggle('on',v===undefined?!isOpen():v);sync()}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+async function init(c){cfg=c;let s={};try{s=JSON.parse(localStorage.getItem(c.key))||{}}catch(e){}(c.fields||[]).forEach(f=>V[f.id]=f.def);Object.assign(V,s);build();sync();paintAll();
+  let tm,sx,sy;document.addEventListener('pointerdown',e=>{clearTimeout(tm);if(e.clientX<90&&e.clientY<90&&!isOpen()){sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>open(true),950)}},true);
+  ['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),true));document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>14)clearTimeout(tm)},true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#pk'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{if(e.key==='F2'||e.code==='Backquote'){e.preventDefault();return open()}if(e.target.closest&&e.target.closest('#pk')){if(e.key==='Escape')open(false);return}if(e.key==='Escape')return open(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c.onKey&&c.onKey(e)===true){e.preventDefault();return}if(e.code==='KeyF')full();if(e.code==='KeyR'&&c.reset)c.reset()});
+  db=await openDB();for(const sl of c.slots||[]){const b=await tx('readonly',s=>s.get(c.key+':'+sl.id));if(b)setMedia(sl.id,b)}}
+/* 한글을 실제 타자처럼 자모 단위로 쪼갠 단계 목록 */
+function typeSteps(t){const V2={9:[8,0],10:[8,1],11:[8,20],14:[13,4],15:[13,5],16:[13,20],19:[18,20]},T2={3:[1,19],5:[4,22],6:[4,27],9:[8,1],10:[8,16],11:[8,17],12:[8,19],13:[8,25],14:[8,26],15:[8,27],18:[17,19]};
+  const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',out=[];let pre='';for(const c of t){const k=c.charCodeAt(0)-0xAC00;if(k>=0&&k<11172){const a=k/588|0,b=(k%588)/28|0,d=k%28,mk=(x,y)=>String.fromCharCode(0xAC00+a*588+x*28+y);out.push(pre+CH[a]);if(V2[b])out.push(pre+mk(V2[b][0],0));out.push(pre+mk(b,0));if(d){if(T2[d])out.push(pre+mk(b,T2[d][0]));out.push(pre+c)}}else out.push(pre+c);pre+=c}return out}
+return{init,$,$$,esc,get:id=>V[id],set:(id,v)=>{V[id]=v;save()},open,isOpen,full,paint,hasMedia:id=>!!media[id],typeSteps,video:id=>$(`.pk-slot[data-slot="${id}"]>video`)}
+})();
+
+const {$,$$,get,esc}=PK;let play=false,t=0,last=0,hide;const IC={p:'<svg viewBox="0 0 24 24"><path d="M7 4.500l13 7.500-13 7.500z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+const mm=s=>String(s/60|0).padStart(2,'0')+':'+String((s|0)%60).padStart(2,'0');
+function texts(){$$('[data-t]').forEach(n=>n.textContent=get(n.dataset.t));$('#nm').innerHTML=get('who')?esc(get('who'))+`<span>${esc(get('job'))}</span>`:'';$('#nm').style.display=get('gfx')&&get('who')?'':'none';$('#l3').style.display=$('.bug').style.display=get('gfx')?'':'none';
+ $('#rel').innerHTML=get('rel').split('\n').filter(Boolean).map((l,i)=>{const[a,b,c]=l.split('|');return`<div class="ri"><div class="th" style="--a:${['#4a6079','#7b6b58','#556a5c'][i%3]};--b:${['#1f2c3c','#3a3129','#26332a'][i%3]}"><b>${esc(c||'1:32')}</b></div><p>${esc(a)}<small>${esc(b||'')}</small></p></div>`}).join('');draw()}
+const dur=()=>{const v=PK.video('v');return v&&v.duration?v.duration:get('dur')};
+function draw(){$('#pp').innerHTML=play?IC.s:IC.p;$('#c').textContent=mm(t);$('#d').textContent=mm(dur());$('#bar').style.width=Math.min(100,t/dur()*100)+'%'}
+function setPlay(p){play=p;last=performance.now();const v=PK.video('v');if(v)p?v.play().catch(()=>{}):v.pause();draw();ui(true)}
+function ui(on){$('#ui').classList.toggle('on',on);clearTimeout(hide);if(on&&play)hide=setTimeout(()=>$('#ui').classList.remove('on'),1600)}
+setInterval(()=>{const v=PK.video('v');if(play){const n=performance.now();t=v?v.currentTime:Math.min(dur(),t+(n-last)/1000);last=n;if(!v&&t>=dur())setPlay(false)}draw()},200);
+function size(){$('#pl').style.setProperty('--w',$('#pl').offsetWidth+'px')}new ResizeObserver(size).observe($('#pl'));
+function wide(on){const p=$('.ph');p.classList.toggle('wide',on??!p.classList.contains('wide'));p.classList.toggle('rot',p.classList.contains('wide')&&innerHeight>innerWidth);size()}
+$('#pl').onclick=e=>{if(e.target.closest('#fs'))return wide();if(e.target.closest('#pp'))return setPlay(!play);ui(!$('#ui').classList.contains('on'))};
+addEventListener('resize',()=>$('.ph').classList.contains('wide')&&wide(true));
+function reset(){t=0;const v=PK.video('v');if(v)v.currentTime=0;wide(false);$('.sc').scrollTop=0;setPlay(false)}
+PK.init({key:'dw-p2s7-news',title:'2부 7씬 뉴스 영상',slots:[{id:'v',label:'뉴스 영상 (윤종길 회견)'}],
+fields:[{id:'brand',label:'언론사 이름',def:'대영'},{id:'kick',label:'자막 위 꼭지',def:'국가수사본부 긴급 회견'},{id:'sup',label:'영상 자막',def:'용남동 부동산 사기 일당 6명 체포'},{id:'who',label:'이름 자막 (비우면 숨김)',def:'윤종길'},{id:'job',label:'직함',def:'국가수사본부장'},{id:'gfx',label:'방송 자막 표시',type:'check',def:true},{id:'title',label:'기사 제목',type:'area',def:'국수본, 용남동 집값 띄운 일당 6명 체포… “서로 사고판 자전거래”'},{id:'date',label:'날짜',def:'2026.12.17. 오후 2:08'},{id:'views',label:'조회수',def:'48,217'},{id:'dur',label:'영상 길이 (초, 그린일 때)',type:'num',def:94},
+{id:'body',label:'본문',type:'area',def:'국가수사본부가 용남동 일대 부동산 가격을 불법으로 끌어올린 혐의로 일당 6명을 체포했습니다.\n\n국수본은 이들이 실제 거래가 아니라 서로 매물을 주고받는 자전거래로 용남동 일대의 가격을 폭등시켰다고 밝혔습니다.\n\n윤종길 국가수사본부장은 오늘 오후 기자회견을 열고 수사 경과를 설명했습니다.'},
+{id:'rel',label:'관련 뉴스 (제목|정보|길이)',type:'area',def:'10년째 멈춘 용남동 재개발, 주민들 “언제까지 기다리나”|대영뉴스 · 3일 전|2:14\n용남동 빌라 실거래가 석 달 새 급등… 거래 기록 살펴보니|대영뉴스 · 5일 전|1:47\n부동산 자전거래, 어떻게 가격을 부풀리나|대영뉴스 · 1주 전|3:02'}],
+actions:[{label:'재생 / 멈춤',fn:()=>setPlay(!play)},{label:'가로 전체 영상',fn:()=>wide()}],onChange:texts,onMedia:()=>{const v=PK.video('v');if(v){v.loop=false;v.onended=()=>setPlay(false)}draw()},reset,
+onKey:e=>{if(e.code==='Space'){setPlay(!play);return true}},help:'영상을 누르면 버튼이 나타나고, 가운데 버튼이 재생·멈춤입니다. Space도 같습니다.'});
+texts();reset();
+</script></body></html>
