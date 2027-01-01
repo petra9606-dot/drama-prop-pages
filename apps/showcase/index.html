@@ -147,13 +147,13 @@ const APPS = [
     ]
   },
   {
-    id: 'phone', name: '촬영용 전화', meta: 'v7 · 실제 통화 · 수신 예약 · 0.1MB',
+    id: 'phone', name: '촬영용 전화', meta: 'v8 · 실제 통화 · 수신 예약 · 0.1MB',
     desc: '인물과 부수를 고르면 연락처와 최근기록이 함께 바뀌는 촬영용 전화 앱입니다. 정한 시간 뒤에 전화가 오게 하거나, 기본 전화 앱으로 지정해 소품폰끼리 실제로 통화할 수 있습니다. 통화 화면에는 저장명만 나옵니다.',
-    preview: '../preview/phone-app.html', apk: '../pyramid-phone-v7.apk', qr: '../qr/pyramid-phone-v7.png',
+    preview: '../preview/phone-app.html?v=8', apk: '../pyramid-phone-v8.apk', qr: '../qr/pyramid-phone-v8.png',
     note: '실제 통화는 APK에서만 됩니다. 촬영 설정 → 실제 번호 연결표에 번호를 등록하고 기본 전화 앱으로 지정하세요. 지정한 동안 그 폰의 모든 전화를 이 앱이 받으므로 촬영이 끝나면 삼성 전화 앱으로 되돌려 주세요. 진짜 긴급 전화는 삼성 전화 앱으로 거세요.',
     shots: [
-      ['01-recent', '최근기록', '인물·부수마다 따로 저장됩니다. 대본 추천에서 필요한 씬만 골라 넣고 날짜와 시간을 고칩니다.'],
-      ['02-keypad', '키패드', '번호를 누르면 저장된 연락처를 찾아 줍니다.'],
+      ['01-recent', '최근기록', '인물·부수마다 따로 저장되고, 답하지 않은 부재중 전화는 위쪽 카드로 나옵니다. 대본 추천에서 필요한 씬만 골라 넣고 날짜와 시간을 고칩니다.'],
+      ['02-keypad', '키패드', '번호를 누르면 저장된 연락처와 최근 번호를 찾아 줍니다.'],
       ['03-contacts', '연락처', '이름을 누르면 번호가 펼쳐지고 바로 전화를 걸 수 있습니다.'],
       ['04-settings', '촬영 설정', '인물과 부수를 고르면 전화번호부와 최근기록이 함께 바뀝니다.'],
       ['05-reserve', '수신 전화 예약', '상대와 몇 초 뒤에 울릴지를 정합니다. 다음 테이크는 아래쪽 탭을 빠르게 두 번 누르면 다시 예약됩니다.'],
@@ -199,7 +199,7 @@ $('tabs').innerHTML = APPS.map(a => '<button data-app="' + a.id + '">' + esc(a.n
 $('tabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(b.dataset.app, 0)));
 
 function shotSrc(i) {
-  const version = { rider: '16', mail: '8', bank: 'hn1' }[app.id];
+  const version = { rider: '16', mail: '8', bank: 'hn1', phone: '8' }[app.id];
   return 'shots/' + app.id + '/' + app.shots[i][0] + '.png' + (version ? '?v=' + version : '');
 }
 
