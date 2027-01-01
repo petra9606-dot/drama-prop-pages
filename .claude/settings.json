@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git pull --ff-only 2>&1; git status -sb",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
